@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Library">
-<meta name="theme-color" content="#0e0f12">
+<meta name="theme-color" content="#f4f4f1">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <title>Agent Library</title>
 <style>
 :root{
-  --bg:#0e0f12; --surface:#16181d; --line:#2a2e37; --ink:#ecedef; --muted:#9aa0ac; --faint:#6f7580;
-  --accent:#c6f432; --accent-soft:rgba(198,244,50,.12); --on-accent:#0e0f12;
-  --blue:#7cc4ff; --warn:#ffb547; --danger:#ff6b6b; --violet:#c9a7ff; --pink:#ff9ecf;
+  --bg:#f4f4f1; --surface:#fff; --line:#e6e6e1; --ink:#151515; --muted:#606060; --faint:#9a9a95;
+  --accent:#3b5bfd; --dark:#151515;
+  --c-company:#dfe7ff; --c-news:#e3f3e6; --c-ideas:#ffe8c7; --c-apartments:#ffe0ea; --c-ielts:#efe4ff; --c-plan:#efe4ff; --c-other:#ececea;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
 }
@@ -22,41 +22,46 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)
 body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .wrap{max-width:720px;margin:0 auto;padding:16px}
 header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:8px 0 14px}
-h1.brand{font-size:26px;letter-spacing:-.02em;margin:0}
+h1.brand{font-size:28px;letter-spacing:-.02em;margin:0;font-weight:800}
 h1.brand span{color:var(--accent)}
 .count{color:var(--faint);font:12px var(--mono)}
-.search{width:100%;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:16px;outline:none}
-.search:focus{border-color:var(--accent)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px;-webkit-overflow-scrolling:touch}
-.chip{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 13px;font-size:14px;font-family:var(--font)}
-.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
-.day{color:var(--faint);font:12px var(--mono);text-transform:uppercase;letter-spacing:.08em;margin:20px 2px 8px}
-.card{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px;color:var(--ink);font-family:var(--font)}
-.card:active{border-color:var(--accent)}
-.tag{display:inline-block;font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:3px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent);margin-bottom:8px}
-.t-news{color:var(--blue);background:rgba(124,196,255,.12)}
-.t-ideas{color:var(--warn);background:rgba(255,181,71,.12)}
-.t-apartments{color:var(--pink);background:rgba(255,158,207,.12)}
-.t-ielts,.t-plan{color:var(--violet);background:rgba(201,167,255,.12)}
-.card h2{font-size:17px;line-height:1.3;margin:0 0 6px}
-.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
-.empty,.err{color:var(--muted);text-align:center;padding:40px 10px;line-height:1.5}
-.err{color:var(--warn)}
+.search{width:100%;background:var(--surface);border:0;color:var(--ink);border-radius:16px;padding:13px 15px;font-size:16px;outline:none;-webkit-appearance:none}
+.search:focus{box-shadow:0 0 0 2px var(--accent)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;margin:0 -16px;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:14px;font-family:var(--font)}
+.chip.on{background:var(--dark);border-color:var(--dark);color:#fff;font-weight:600}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.day{grid-column:1/-1;color:var(--faint);font:12px var(--mono);text-transform:uppercase;letter-spacing:.08em;margin:14px 2px 0}
+.card{display:block;width:100%;text-align:left;border:0;border-radius:22px;padding:14px;margin:0;color:var(--ink);font-family:var(--font);background:var(--c-other);min-height:140px}
+.card.wide{grid-column:1/-1;min-height:0}
+.card.big{grid-column:1/-1;background:var(--dark);color:#fff;padding:18px;min-height:0}
+.card.big h2{font-size:21px}
+.card.big p{color:#bdbdb8}
+.card:active{opacity:.85}
+.k-company{background:var(--c-company)}.k-news{background:var(--c-news)}.k-ideas{background:var(--c-ideas)}
+.k-apartments{background:var(--c-apartments)}.k-ielts{background:var(--c-ielts)}.k-plan{background:var(--c-plan)}
+.tag{display:inline-block;font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:rgba(127,127,127,.18);color:inherit;margin-bottom:8px}
+.card h2{font-size:17px;line-height:1.25;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.empty,.err{grid-column:1/-1;color:var(--muted);text-align:center;padding:40px 10px;line-height:1.5}
+.err{color:#c0392b}
 .back{background:none;border:0;color:var(--accent);font-size:16px;padding:6px 0;font-family:var(--font)}
+#postView{background:var(--surface);border-radius:24px;padding:16px 18px 22px;margin-top:4px}
 article{line-height:1.6;font-size:16px;overflow-wrap:break-word}
-article h1{font-size:24px;line-height:1.25;margin:10px 0 4px;letter-spacing:-.01em}
-article h2{font-size:19px;margin:26px 0 8px;color:var(--accent)}
+article h1{font-size:25px;line-height:1.2;margin:10px 0 4px;letter-spacing:-.02em;font-weight:800}
+article h2{font-size:19px;margin:26px 0 8px;color:var(--accent);font-weight:800}
 article h3{font-size:16px;margin:18px 0 6px}
 article p{margin:10px 0}
 article ul,article ol{padding-left:22px;margin:8px 0}
 article li{margin:4px 0}
-article a{color:var(--blue)}
-article strong{color:#fff}
+article a{color:var(--accent)}
+article strong{color:#000}
 article em{color:var(--muted)}
 article hr{border:0;border-top:1px solid var(--line);margin:20px 0}
-article code{font-family:var(--mono);font-size:14px;background:var(--surface);padding:1px 5px;border-radius:5px}
-article blockquote{margin:12px 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0;color:var(--muted)}
+article code{font-family:var(--mono);font-size:14px;background:var(--bg);padding:1px 5px;border-radius:5px}
+article blockquote{margin:12px 0;padding:10px 14px;background:var(--c-company);border-radius:14px;color:var(--ink)}
 .meta{color:var(--faint);font:12px var(--mono);margin-bottom:6px}
+.meta .tag{margin:0}
 .hidden{display:none}
 </style>
 </head>
@@ -164,11 +169,21 @@ article blockquote{margin:12px 0;padding:8px 12px;border-left:3px solid var(--ac
     });
     $('count').textContent = posts.length + ' posts';
     if(!shown.length){ $('list').innerHTML = '<div class="empty">'+(posts.length ? 'Nothing matches.' : 'No posts yet. The agents will add them every morning.')+'</div>'; return; }
-    var html = '', last = '';
+    // Bento layout: per day, the newest post is a big dark tile; the rest pair up
+    // in half-width tiles coloured by type; an odd one out goes full width.
+    var html = '', groups = [], cur = null;
     shown.forEach(function(p){
-      if(p.date !== last){ html += '<div class="day">'+fmtDay(p.date)+'</div>'; last = p.date; }
-      html += '<button class="card" data-p="'+esc(p.name)+'"><span class="tag t-'+p.type+'">'+LABEL[p.type]+'</span>'+
-              '<h2>'+esc(p.title)+'</h2>'+(p.summary?'<p>'+esc(p.summary)+'</p>':'')+'</button>';
+      if(!cur || cur.date !== p.date){ cur = {date:p.date, items:[]}; groups.push(cur); }
+      cur.items.push(p);
+    });
+    groups.forEach(function(g){
+      html += '<div class="day">'+fmtDay(g.date)+'</div>';
+      var rest = g.items.length - 1;
+      g.items.forEach(function(p, i){
+        var size = i === 0 ? 'big' : ((rest % 2 === 1 && i === g.items.length - 1) ? 'wide' : 'half');
+        html += '<button class="card '+size+' k-'+p.type+'" data-p="'+esc(p.name)+'"><span class="tag">'+LABEL[p.type]+'</span>'+
+                '<h2>'+esc(p.title)+'</h2>'+(p.summary?'<p>'+esc(p.summary)+'</p>':'')+'</button>';
+      });
     });
     $('list').innerHTML = html;
   }
@@ -176,7 +191,7 @@ article blockquote{margin:12px 0;padding:8px 12px;border-left:3px solid var(--ac
   function showPost(name){
     var p = null; posts.forEach(function(x){ if(x.name===name) p = x; });
     if(!p){ showList(); return; }
-    $('pmeta').innerHTML = '<span class="tag t-'+p.type+'">'+LABEL[p.type]+'</span> &nbsp;'+fmtDay(p.date);
+    $('pmeta').innerHTML = '<span class="tag">'+LABEL[p.type]+'</span> &nbsp;'+fmtDay(p.date);
     var body = p.body;
     if(!/^\s*#\s/.test(body)) body = '# '+p.title+'\n\n'+body;
     $('post').innerHTML = md(body);
