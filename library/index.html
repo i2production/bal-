@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Library">
+<meta name="theme-color" content="#0e0f12">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Agent Library</title>
+<style>
+:root{
+  --bg:#0e0f12; --surface:#16181d; --line:#2a2e37; --ink:#ecedef; --muted:#9aa0ac; --faint:#6f7580;
+  --accent:#c6f432; --accent-soft:rgba(198,244,50,.12); --on-accent:#0e0f12;
+  --blue:#7cc4ff; --warn:#ffb547; --danger:#ff6b6b; --violet:#c9a7ff; --pink:#ff9ecf;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:8px 0 14px}
+h1.brand{font-size:26px;letter-spacing:-.02em;margin:0}
+h1.brand span{color:var(--accent)}
+.count{color:var(--faint);font:12px var(--mono)}
+.search{width:100%;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:16px;outline:none}
+.search:focus{border-color:var(--accent)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 13px;font-size:14px;font-family:var(--font)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.day{color:var(--faint);font:12px var(--mono);text-transform:uppercase;letter-spacing:.08em;margin:20px 2px 8px}
+.card{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px;color:var(--ink);font-family:var(--font)}
+.card:active{border-color:var(--accent)}
+.tag{display:inline-block;font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:3px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent);margin-bottom:8px}
+.t-news{color:var(--blue);background:rgba(124,196,255,.12)}
+.t-ideas{color:var(--warn);background:rgba(255,181,71,.12)}
+.t-apartments{color:var(--pink);background:rgba(255,158,207,.12)}
+.t-ielts,.t-plan{color:var(--violet);background:rgba(201,167,255,.12)}
+.card h2{font-size:17px;line-height:1.3;margin:0 0 6px}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.empty,.err{color:var(--muted);text-align:center;padding:40px 10px;line-height:1.5}
+.err{color:var(--warn)}
+.back{background:none;border:0;color:var(--accent);font-size:16px;padding:6px 0;font-family:var(--font)}
+article{line-height:1.6;font-size:16px;overflow-wrap:break-word}
+article h1{font-size:24px;line-height:1.25;margin:10px 0 4px;letter-spacing:-.01em}
+article h2{font-size:19px;margin:26px 0 8px;color:var(--accent)}
+article h3{font-size:16px;margin:18px 0 6px}
+article p{margin:10px 0}
+article ul,article ol{padding-left:22px;margin:8px 0}
+article li{margin:4px 0}
+article a{color:var(--blue)}
+article strong{color:#fff}
+article em{color:var(--muted)}
+article hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+article code{font-family:var(--mono);font-size:14px;background:var(--surface);padding:1px 5px;border-radius:5px}
+article blockquote{margin:12px 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0;color:var(--muted)}
+.meta{color:var(--faint);font:12px var(--mono);margin-bottom:6px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="listView">
+    <header>
+      <h1 class="brand">Agent <span>Library</span></h1>
+      <div class="count" id="count"></div>
+    </header>
+    <input id="q" class="search" type="search" placeholder="Search news, companies, ideas…" autocomplete="off">
+    <div class="chips" id="chips"></div>
+    <div id="list"><div class="empty">Loading…</div></div>
+  </div>
+  <div id="postView" class="hidden">
+    <button class="back" id="back">‹ Library</button>
+    <div class="meta" id="pmeta"></div>
+    <article id="post"></article>
+    <button class="back" id="back2" style="margin-top:20px">‹ Back to library</button>
+  </div>
+</div>
+<script>
+(function(){
+  var OWNER = 'i2production', REPO = 'bal-', DIR = 'library/posts';
+  var TYPES = [
+    ['all','All'],['news','News'],['company','Companies'],['ideas','Ideas'],
+    ['apartments','Apartments'],['ielts','IELTS'],['plan','Plans'],['other','Other']
+  ];
+  var LABEL = {}; TYPES.forEach(function(t){ LABEL[t[0]] = t[1]; });
+  var posts = [], filter = 'all', query = '';
+  var $ = function(id){ return document.getElementById(id); };
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  // --- tiny Markdown renderer (headings, lists, bold/italic, links, quotes, hr, code) ---
+  function inline(s){
+    s = esc(s);
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+    s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+    return s;
+  }
+  function md(src){
+    var lines = src.replace(/\r/g,'').split('\n'), out = [], list = null, para = [];
+    function flushP(){ if(para.length){ out.push('<p>'+inline(para.join(' '))+'</p>'); para = []; } }
+    function closeL(){ if(list){ out.push('</'+list+'>'); list = null; } }
+    for(var i=0;i<lines.length;i++){
+      var l = lines[i], m;
+      if(/^\s*$/.test(l)){ flushP(); closeL(); continue; }
+      if((m = l.match(/^(#{1,3})\s+(.*)$/))){ flushP(); closeL(); var n = m[1].length; out.push('<h'+n+'>'+inline(m[2])+'</h'+n+'>'); continue; }
+      if(/^\s*(---|\*\*\*)\s*$/.test(l)){ flushP(); closeL(); out.push('<hr>'); continue; }
+      if((m = l.match(/^>\s?(.*)$/))){ flushP(); closeL(); out.push('<blockquote>'+inline(m[1])+'</blockquote>'); continue; }
+      if((m = l.match(/^\s*[-*•]\s+(.*)$/))){ flushP(); if(list!=='ul'){ closeL(); out.push('<ul>'); list='ul'; } out.push('<li>'+inline(m[1])+'</li>'); continue; }
+      if((m = l.match(/^\s*\d+[.)]\s+(.*)$/))){ flushP(); if(list!=='ol'){ closeL(); out.push('<ol>'); list='ol'; } out.push('<li>'+inline(m[1])+'</li>'); continue; }
+      if(list && /^\s{2,}\S/.test(l)){ out[out.length-1] = out[out.length-1].replace(/<\/li>$/, ' '+inline(l.trim())+'</li>'); continue; }
+      closeL(); para.push(l.trim());
+    }
+    flushP(); closeL();
+    return out.join('\n');
+  }
+
+  function parse(name, text){
+    var meta = {}, body = text;
+    var m = text.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
+    if(m){
+      body = text.slice(m[0].length);
+      m[1].split('\n').forEach(function(line){
+        var k = line.match(/^(\w+):\s*(.*)$/);
+        if(k) meta[k[1]] = k[2].replace(/^["']|["']$/g,'');
+      });
+    }
+    var date = meta.date || name.slice(0,10);
+    var type = (meta.type || 'other').toLowerCase();
+    if(!LABEL[type]) type = 'other';
+    return { name:name, title: meta.title || name, type:type, date:date,
+             summary: meta.summary || '', body: body, text: (meta.title+' '+meta.summary+' '+body).toLowerCase() };
+  }
+
+  function cacheGet(){ try{ return JSON.parse(localStorage.getItem('lib-cache') || 'null'); }catch(e){ return null; } }
+  function cacheSet(v){ try{ localStorage.setItem('lib-cache', JSON.stringify(v)); }catch(e){} }
+
+  function fmtDay(d){
+    var p = d.split('-'); if(p.length<3) return d;
+    var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var dt = new Date(+p[0], +p[1]-1, +p[2]);
+    var W = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    return W[dt.getDay()]+' · '+(+p[2])+' '+M[+p[1]-1]+' '+p[0];
+  }
+
+  function renderChips(){
+    var counts = {all: posts.length};
+    posts.forEach(function(p){ counts[p.type] = (counts[p.type]||0)+1; });
+    $('chips').innerHTML = TYPES.filter(function(t){ return t[0]==='all' || counts[t[0]]; }).map(function(t){
+      return '<button class="chip'+(filter===t[0]?' on':'')+'" data-f="'+t[0]+'">'+t[1]+' '+(counts[t[0]]||0)+'</button>';
+    }).join('');
+  }
+
+  function renderList(){
+    renderChips();
+    var q = query.trim().toLowerCase();
+    var shown = posts.filter(function(p){
+      return (filter==='all' || p.type===filter) && (!q || p.text.indexOf(q) !== -1);
+    });
+    $('count').textContent = posts.length + ' posts';
+    if(!shown.length){ $('list').innerHTML = '<div class="empty">'+(posts.length ? 'Nothing matches.' : 'No posts yet. The agents will add them every morning.')+'</div>'; return; }
+    var html = '', last = '';
+    shown.forEach(function(p){
+      if(p.date !== last){ html += '<div class="day">'+fmtDay(p.date)+'</div>'; last = p.date; }
+      html += '<button class="card" data-p="'+esc(p.name)+'"><span class="tag t-'+p.type+'">'+LABEL[p.type]+'</span>'+
+              '<h2>'+esc(p.title)+'</h2>'+(p.summary?'<p>'+esc(p.summary)+'</p>':'')+'</button>';
+    });
+    $('list').innerHTML = html;
+  }
+
+  function showPost(name){
+    var p = null; posts.forEach(function(x){ if(x.name===name) p = x; });
+    if(!p){ showList(); return; }
+    $('pmeta').innerHTML = '<span class="tag t-'+p.type+'">'+LABEL[p.type]+'</span> &nbsp;'+fmtDay(p.date);
+    var body = p.body;
+    if(!/^\s*#\s/.test(body)) body = '# '+p.title+'\n\n'+body;
+    $('post').innerHTML = md(body);
+    $('listView').className = 'hidden'; $('postView').className = '';
+    window.scrollTo(0,0);
+  }
+  function showList(){
+    $('postView').className = 'hidden'; $('listView').className = '';
+    renderList();
+  }
+  function route(){
+    var h = decodeURIComponent(location.hash.replace(/^#/,''));
+    if(h.indexOf('p=')===0) showPost(h.slice(2)); else showList();
+  }
+
+  function load(){
+    var cached = cacheGet();
+    if(cached && cached.length){ posts = cached; route(); }
+    // List the folder via GitHub API, then read each post from this same site.
+    fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+DIR+'?t='+Date.now())
+      .then(function(r){ if(!r.ok) throw new Error('GitHub '+r.status); return r.json(); })
+      .then(function(items){
+        var files = items.filter(function(i){ return /\.md$/.test(i.name); })
+                         .sort(function(a,b){ return a.name < b.name ? 1 : -1; });
+        var have = {}; (cached||[]).forEach(function(p){ have[p.name] = p; });
+        return Promise.all(files.map(function(f){
+          var n = f.name;
+          if(have[n] && have[n].sha === f.sha) return have[n];
+          return fetch(f.download_url || ('posts/'+encodeURIComponent(n)))
+            .then(function(r){ return r.ok ? r.text() : null; })
+            .then(function(t){ if(!t) return null; var p = parse(n, t); p.sha = f.sha; return p; })
+            .catch(function(){ return null; });
+        }));
+      })
+      .then(function(list){
+        posts = list.filter(Boolean);
+        cacheSet(posts);
+        route();
+      })
+      .catch(function(e){
+        if(!posts.length) $('list').innerHTML = '<div class="err">Could not load the library ('+esc(e.message)+').<br>Check your internet and pull to refresh.</div>';
+      });
+  }
+
+  $('chips').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.chip') : null; if(!b) return;
+    filter = b.getAttribute('data-f'); renderList();
+  });
+  $('list').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.card') : null; if(!b) return;
+    location.hash = 'p=' + encodeURIComponent(b.getAttribute('data-p'));
+  });
+  $('q').addEventListener('input', function(){ query = this.value; renderList(); });
+  function goBack(){ if(history.length > 1 && location.hash) history.back(); else location.hash = ''; }
+  $('back').addEventListener('click', goBack);
+  $('back2').addEventListener('click', goBack);
+  window.addEventListener('hashchange', route);
+  load();
+})();
+</script>
+</body>
+</html>
