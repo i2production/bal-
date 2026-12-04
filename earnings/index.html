@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Earnings">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0e0f12">
+<title>BAL · My Earnings</title>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../icon-192.png">
+<style>
+:root{
+  --bg:#0e0f12; --surface:#16181d; --surface-2:#1e2128; --line:#2a2e37;
+  --ink:#ecedef; --muted:#9aa0ac; --faint:#6f7580;
+  --accent:#c6f432; --accent-soft:rgba(198,244,50,.12); --on-accent:#0e0f12;
+  --danger:#ff6b6b;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}
+body{padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 32px)}
+.wrap{max-width:480px;margin:0 auto}
+h1{font-size:22px;margin:4px 0 2px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+label{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.inrow{display:flex;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.inrow input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font-size:30px;font-weight:700;padding:12px 0;font-family:var(--font)}
+.inrow span{color:var(--faint);font-size:22px;font-weight:600}
+input[type=date]{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:16px;padding:10px 12px;font-family:var(--font);-webkit-appearance:none}
+.result{text-align:center;padding:20px 16px;background:var(--accent-soft);border:1px solid rgba(198,244,50,.35)}
+.result .lbl{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.result .big{font-size:44px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px;color:var(--accent)}
+.steps{font-family:var(--mono);font-size:13px;color:var(--muted);line-height:1.7;margin-top:10px}
+.steps b{color:var(--ink);font-weight:600}
+button{font-family:var(--font);cursor:pointer}
+.save{width:100%;border:0;border-radius:14px;background:var(--accent);color:var(--on-accent);font-size:17px;font-weight:700;padding:15px;margin-top:12px}
+.save:disabled{opacity:.35}
+.grid{display:-webkit-box;display:flex;gap:10px;margin-bottom:12px}
+.stat{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stat .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.stat .v{font-size:19px;font-weight:700;margin-top:4px}
+.stat .s{font-size:11px;color:var(--faint);margin-top:2px}
+h2{font-size:15px;margin:18px 4px 8px;color:var(--muted);font-weight:600}
+.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .d{flex:1}
+.item .d1{font-weight:600;font-size:15px}
+.item .d2{font-size:12px;color:var(--faint);margin-top:2px}
+.item .m{font-weight:700;color:var(--accent);font-size:16px;text-align:right}
+.del{background:transparent;border:1px solid var(--line);color:var(--faint);border-radius:10px;width:34px;height:34px;font-size:16px}
+.del.armed{border-color:var(--danger);color:var(--danger);width:auto;padding:0 10px;font-size:12px}
+.empty{color:var(--faint);text-align:center;padding:18px 0;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.formula{font-size:12px;color:var(--faint);text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>My Earnings</h1>
+  <div class="sub">How much I make from each shift at Bal</div>
+
+  <div class="card">
+    <label for="sales">Sales this shift</label>
+    <div class="inrow"><input id="sales" inputmode="numeric" placeholder="0" autocomplete="off"><span>₸</span></div>
+    <div style="height:12px"></div>
+    <label for="date">Date</label>
+    <input id="date" type="date">
+  </div>
+
+  <div class="card result">
+    <div class="lbl">You earned</div>
+    <div class="big" id="earn">0 ₸</div>
+    <div class="steps" id="steps">Sales − 10% → × 6.5%</div>
+    <button class="save" id="save" disabled>Save shift</button>
+  </div>
+
+  <div class="grid">
+    <div class="stat"><div class="k">This month</div><div class="v" id="mTotal">0 ₸</div><div class="s" id="mCount">0 shifts</div></div>
+    <div class="stat"><div class="k">Avg / shift</div><div class="v" id="avg">0 ₸</div><div class="s">this month</div></div>
+  </div>
+  <div class="grid">
+    <div class="stat"><div class="k">All time</div><div class="v" id="aTotal">0 ₸</div><div class="s" id="aCount">0 shifts</div></div>
+    <div class="stat"><div class="k">Best shift</div><div class="v" id="best">0 ₸</div><div class="s" id="bestD">—</div></div>
+  </div>
+
+  <h2>Shift history</h2>
+  <div class="card" id="list"></div>
+
+  <div class="formula">Formula: (sales − 10%) × 6.5% = sales × 0.0585</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var KEY = 'bal_earnings_v1';
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var $ = function(id){ return document.getElementById(id); };
+
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return []; } }
+  function store(a){ try { localStorage.setItem(KEY, JSON.stringify(a)); } catch(e){} }
+  var shifts = load();
+
+  function calc(n){ var base = n * 0.9; return { base: base, earn: base * 0.065 }; }
+  function fmt(n){
+    var r = Math.round(n);
+    return String(r).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+  }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function today(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+  function nice(iso){ var p = iso.split('-'); return parseInt(p[2],10) + ' ' + MONTHS[parseInt(p[1],10)-1] + ' ' + p[0]; }
+  function getN(){ var v = $('sales').value.replace(/[^\d.,]/g,'').replace(',', '.'); var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+
+  $('date').value = today();
+
+  function update(){
+    var raw = $('sales').value.replace(/\D/g,'');
+    $('sales').value = raw ? String(parseInt(raw,10)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : '';
+    var n = getN() || parseInt(raw || '0', 10);
+    var c = calc(n);
+    $('earn').textContent = fmt(c.earn);
+    $('steps').innerHTML = n
+      ? '<b>' + fmt(n) + '</b> − 10% = <b>' + fmt(c.base) + '</b><br>' + fmt(c.base) + ' × 6.5% = <b>' + fmt(c.earn) + '</b>'
+      : 'Sales − 10% → × 6.5%';
+    $('save').disabled = !n;
+  }
+
+  function render(){
+    shifts.sort(function(a,b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : b.t - a.t; });
+    var ym = today().slice(0,7), mT = 0, mC = 0, aT = 0, best = null;
+    for (var i = 0; i < shifts.length; i++){
+      var s = shifts[i], e = calc(s.sales).earn;
+      aT += e;
+      if (s.date.slice(0,7) === ym){ mT += e; mC++; }
+      if (!best || e > best.e) best = { e: e, d: s.date };
+    }
+    $('mTotal').textContent = fmt(mT);
+    $('mCount').textContent = mC + (mC === 1 ? ' shift' : ' shifts');
+    $('avg').textContent = fmt(mC ? mT / mC : 0);
+    $('aTotal').textContent = fmt(aT);
+    $('aCount').textContent = shifts.length + (shifts.length === 1 ? ' shift' : ' shifts');
+    $('best').textContent = best ? fmt(best.e) : '0 ₸';
+    $('bestD').textContent = best ? nice(best.d) : '—';
+
+    var list = $('list');
+    if (!shifts.length){ list.innerHTML = '<div class="empty">No shifts yet. Enter your sales and tap “Save shift”.</div>'; return; }
+    var html = '';
+    for (var j = 0; j < shifts.length; j++){
+      var x = shifts[j];
+      html += '<div class="item"><div class="d"><div class="d1">' + nice(x.date) + '</div><div class="d2">Sales ' + fmt(x.sales) + '</div></div>'
+            + '<div class="m">' + fmt(calc(x.sales).earn) + '</div>'
+            + '<button class="del" data-t="' + x.t + '">✕</button></div>';
+    }
+    list.innerHTML = html;
+  }
+
+  function toast(msg){ var t = $('toast'); t.textContent = msg; t.className = 'toast on'; setTimeout(function(){ t.className = 'toast'; }, 1600); }
+
+  $('sales').addEventListener('input', update);
+  $('save').addEventListener('click', function(){
+    var n = parseInt($('sales').value.replace(/\D/g,'') || '0', 10);
+    if (!n) return;
+    shifts.push({ t: Date.now(), date: $('date').value || today(), sales: n });
+    store(shifts);
+    toast('Saved: ' + fmt(calc(n).earn));
+    $('sales').value = ''; update(); render();
+  });
+  $('list').addEventListener('click', function(ev){
+    var b = ev.target;
+    if (!b.classList || !b.classList.contains('del')) return;
+    if (!b.classList.contains('armed')){
+      b.classList.add('armed'); b.textContent = 'Delete?';
+      setTimeout(function(){ if (b.parentNode){ b.classList.remove('armed'); b.textContent = '✕'; } }, 2500);
+      return;
+    }
+    var t = Number(b.getAttribute('data-t'));
+    shifts = shifts.filter(function(s){ return s.t !== t; });
+    store(shifts); render();
+  });
+
+  update(); render();
+})();
+</script>
+</body>
+</html>
