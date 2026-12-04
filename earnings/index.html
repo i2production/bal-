@@ -58,119 +58,149 @@ h2{font-size:15px;margin:18px 4px 8px;color:var(--muted);font-weight:600}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 .formula{font-size:12px;color:var(--faint);text-align:center;margin-top:16px}
+.two{display:flex;gap:10px}
+.two .tb{width:92px;flex:none}
+.two .tb .inrow input{font-size:24px}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 4px;border-top:1px solid var(--line)}
+.dayhead:first-child{border-top:0;padding-top:0}
+.dayhead .dh1{font-weight:700;font-size:15px}
+.dayhead .dh2{font-size:12px;color:var(--muted)}
+.dayhead .dh3{font-weight:800;color:var(--accent);font-size:17px}
+.item.sub{padding:9px 0 9px 10px;border-top:1px dashed var(--line)}
+.todaytot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.todaytot .big2{font-size:28px;font-weight:800;color:var(--accent);letter-spacing:-.02em}
+.todaytot .meta{font-size:12px;color:var(--muted);text-align:right}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>My Earnings</h1>
-  <div class="sub">How much I make from each shift at Bal</div>
+  <div class="sub">How much I make from each table at Bal</div>
 
   <div class="card">
-    <label for="sales">Sales this shift</label>
-    <div class="inrow"><input id="sales" inputmode="numeric" placeholder="0" autocomplete="off"><span>₸</span></div>
+    <div class="two">
+      <div class="tb"><label for="table">Table</label><div class="inrow"><input id="table" inputmode="numeric" placeholder="№" autocomplete="off" maxlength="4"></div></div>
+      <div style="flex:1;min-width:0"><label for="sales">Table's bill</label><div class="inrow"><input id="sales" inputmode="numeric" placeholder="0" autocomplete="off"><span>₸</span></div></div>
+    </div>
     <div style="height:12px"></div>
     <label for="date">Date</label>
     <input id="date" type="date">
   </div>
 
   <div class="card result">
-    <div class="lbl">You earned</div>
+    <div class="lbl">From this table</div>
     <div class="big" id="earn">0 ₸</div>
-    <div class="steps" id="steps">Sales − 10% → × 6.5%</div>
-    <button class="save" id="save" disabled>Save shift</button>
+    <div class="steps" id="steps">Bill − 10% → × 6.5%</div>
+    <button class="save" id="save" disabled>Add table</button>
+  </div>
+
+  <h2 id="dayTitle">Today</h2>
+  <div class="card">
+    <div class="todaytot"><div class="big2" id="dTotal">0 ₸</div><div class="meta" id="dMeta">0 tables</div></div>
+    <div id="dayList"></div>
   </div>
 
   <div class="grid">
-    <div class="stat"><div class="k">This month</div><div class="v" id="mTotal">0 ₸</div><div class="s" id="mCount">0 shifts</div></div>
-    <div class="stat"><div class="k">Avg / shift</div><div class="v" id="avg">0 ₸</div><div class="s">this month</div></div>
+    <div class="stat"><div class="k">This month</div><div class="v" id="mTotal">0 ₸</div><div class="s" id="mCount">0 tables</div></div>
+    <div class="stat"><div class="k">Avg / table</div><div class="v" id="avg">0 ₸</div><div class="s">this month</div></div>
   </div>
   <div class="grid">
-    <div class="stat"><div class="k">All time</div><div class="v" id="aTotal">0 ₸</div><div class="s" id="aCount">0 shifts</div></div>
-    <div class="stat"><div class="k">Best shift</div><div class="v" id="best">0 ₸</div><div class="s" id="bestD">—</div></div>
+    <div class="stat"><div class="k">All time</div><div class="v" id="aTotal">0 ₸</div><div class="s" id="aCount">0 tables</div></div>
+    <div class="stat"><div class="k">Best table</div><div class="v" id="best">0 ₸</div><div class="s" id="bestD">—</div></div>
   </div>
 
-  <h2>Shift history</h2>
+  <h2>History by day</h2>
   <div class="card" id="list"></div>
 
-  <div class="formula">Formula: (sales − 10%) × 6.5% = sales × 0.0585</div>
+  <div class="formula">Formula for each table: (bill − 10%) × 6.5% = bill × 0.0585</div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
 (function(){
-  var KEY = 'bal_earnings_v1';
+  var KEY = 'bal_earnings_v1'; // same storage: old shift records stay
   var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var $ = function(id){ return document.getElementById(id); };
-
   function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return []; } }
   function store(a){ try { localStorage.setItem(KEY, JSON.stringify(a)); } catch(e){} }
-  var shifts = load();
+  var items = load();
 
-  function calc(n){ var base = n * 0.9; return { base: base, earn: base * 0.065 }; }
-  function fmt(n){
-    var r = Math.round(n);
-    return String(r).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
-  }
+  function earn(n){ return n * 0.9 * 0.065; }
+  function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸'; }
   function pad(n){ return n < 10 ? '0' + n : '' + n; }
   function today(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
   function nice(iso){ var p = iso.split('-'); return parseInt(p[2],10) + ' ' + MONTHS[parseInt(p[1],10)-1] + ' ' + p[0]; }
-  function getN(){ var v = $('sales').value.replace(/[^\d.,]/g,'').replace(',', '.'); var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+  function hm(t){ var d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function label(x){ return x.table ? 'Table ' + esc(x.table) : (x.table === undefined ? 'Shift total' : 'Table'); }
+  function plural(n){ return n + (n === 1 ? ' table' : ' tables'); }
+  function salesN(){ return parseInt($('sales').value.replace(/\D/g,'') || '0', 10); }
 
   $('date').value = today();
 
   function update(){
-    var raw = $('sales').value.replace(/\D/g,'');
-    $('sales').value = raw ? String(parseInt(raw,10)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : '';
-    var n = getN() || parseInt(raw || '0', 10);
-    var c = calc(n);
-    $('earn').textContent = fmt(c.earn);
+    var n = salesN();
+    $('sales').value = n ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : '';
+    $('earn').textContent = fmt(earn(n));
     $('steps').innerHTML = n
-      ? '<b>' + fmt(n) + '</b> − 10% = <b>' + fmt(c.base) + '</b><br>' + fmt(c.base) + ' × 6.5% = <b>' + fmt(c.earn) + '</b>'
-      : 'Sales − 10% → × 6.5%';
+      ? '<b>' + fmt(n) + '</b> − 10% = <b>' + fmt(n*0.9) + '</b><br>' + fmt(n*0.9) + ' × 6.5% = <b>' + fmt(earn(n)) + '</b>'
+      : 'Bill − 10% → × 6.5%';
     $('save').disabled = !n;
   }
 
-  function render(){
-    shifts.sort(function(a,b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : b.t - a.t; });
-    var ym = today().slice(0,7), mT = 0, mC = 0, aT = 0, best = null;
-    for (var i = 0; i < shifts.length; i++){
-      var s = shifts[i], e = calc(s.sales).earn;
-      aT += e;
-      if (s.date.slice(0,7) === ym){ mT += e; mC++; }
-      if (!best || e > best.e) best = { e: e, d: s.date };
-    }
-    $('mTotal').textContent = fmt(mT);
-    $('mCount').textContent = mC + (mC === 1 ? ' shift' : ' shifts');
-    $('avg').textContent = fmt(mC ? mT / mC : 0);
-    $('aTotal').textContent = fmt(aT);
-    $('aCount').textContent = shifts.length + (shifts.length === 1 ? ' shift' : ' shifts');
-    $('best').textContent = best ? fmt(best.e) : '0 ₸';
-    $('bestD').textContent = best ? nice(best.d) : '—';
+  function row(x, cls){
+    return '<div class="item' + (cls||'') + '"><div class="d"><div class="d1">' + label(x) + '</div><div class="d2">Bill ' + fmt(x.sales) + ' · ' + hm(x.t) + '</div></div>'
+      + '<div class="m">' + fmt(earn(x.sales)) + '</div><button class="del" data-t="' + x.t + '">✕</button></div>';
+  }
 
-    var list = $('list');
-    if (!shifts.length){ list.innerHTML = '<div class="empty">No shifts yet. Enter your sales and tap “Save shift”.</div>'; return; }
+  function render(){
+    items.sort(function(a,b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : b.t - a.t; });
+    var day = $('date').value || today(), ym = today().slice(0,7);
+    var mT = 0, mTT = 0, mC = 0, aT = 0, best = null, dT = 0, dS = 0, dHtml = '', dC = 0, days = {}, order = [];
+    items.forEach(function(x){
+      var e = earn(x.sales);
+      aT += e;
+      if (x.date.slice(0,7) === ym){ mT += e; if (x.table !== undefined){ mTT += e; mC++; } }
+      if (x.table !== undefined && (!best || e > best.e)) best = { e: e, x: x };
+      if (x.date === day){ dT += e; dS += x.sales; dC++; dHtml += row(x); }
+      if (!days[x.date]){ days[x.date] = []; order.push(x.date); }
+      days[x.date].push(x);
+    });
+    $('dayTitle').textContent = day === today() ? 'Today' : nice(day);
+    $('dTotal').textContent = fmt(dT);
+    $('dMeta').innerHTML = plural(dC) + '<br>bills ' + fmt(dS);
+    $('dayList').innerHTML = dHtml || '<div class="empty">No tables yet. Enter a bill and tap “Add table”.</div>';
+    $('mTotal').textContent = fmt(mT); $('mCount').textContent = plural(mC);
+    $('avg').textContent = fmt(mC ? mTT / mC : 0);
+    $('aTotal').textContent = fmt(aT); $('aCount').textContent = plural(items.filter(function(x){ return x.table !== undefined; }).length);
+    $('best').textContent = best ? fmt(best.e) : '0 ₸';
+    $('bestD').textContent = best ? (best.x.table ? 'Table ' + best.x.table + ' · ' : '') + nice(best.x.date) : '—';
+
+    if (!items.length){ $('list').innerHTML = '<div class="empty">Nothing saved yet.</div>'; return; }
     var html = '';
-    for (var j = 0; j < shifts.length; j++){
-      var x = shifts[j];
-      html += '<div class="item"><div class="d"><div class="d1">' + nice(x.date) + '</div><div class="d2">Sales ' + fmt(x.sales) + '</div></div>'
-            + '<div class="m">' + fmt(calc(x.sales).earn) + '</div>'
-            + '<button class="del" data-t="' + x.t + '">✕</button></div>';
-    }
-    list.innerHTML = html;
+    order.forEach(function(d){
+      var arr = days[d], tot = 0, bills = 0;
+      arr.forEach(function(x){ tot += earn(x.sales); bills += x.sales; });
+      html += '<div class="dayhead"><div><div class="dh1">' + nice(d) + '</div><div class="dh2">' + plural(arr.length) + ' · bills ' + fmt(bills) + '</div></div><div class="dh3">' + fmt(tot) + '</div></div>';
+      arr.forEach(function(x){ html += row(x, ' sub'); });
+    });
+    $('list').innerHTML = html;
   }
 
   function toast(msg){ var t = $('toast'); t.textContent = msg; t.className = 'toast on'; setTimeout(function(){ t.className = 'toast'; }, 1600); }
 
   $('sales').addEventListener('input', update);
+  $('table').addEventListener('input', function(){ this.value = this.value.replace(/[^\dA-Za-zА-Яа-я]/g,'').slice(0,4); });
+  $('date').addEventListener('change', render);
   $('save').addEventListener('click', function(){
-    var n = parseInt($('sales').value.replace(/\D/g,'') || '0', 10);
-    if (!n) return;
-    shifts.push({ t: Date.now(), date: $('date').value || today(), sales: n });
-    store(shifts);
-    toast('Saved: ' + fmt(calc(n).earn));
-    $('sales').value = ''; update(); render();
+    var n = salesN(); if (!n) return;
+    items.push({ t: Date.now(), date: $('date').value || today(), sales: n, table: $('table').value.trim() });
+    store(items);
+    toast((($('table').value.trim()) ? 'Table ' + $('table').value.trim() + ': +' : '+') + fmt(earn(n)));
+    $('sales').value = ''; $('table').value = ''; update(); render();
+    $('table').focus();
   });
-  $('list').addEventListener('click', function(ev){
+  function onDel(ev){
     var b = ev.target;
     if (!b.classList || !b.classList.contains('del')) return;
     if (!b.classList.contains('armed')){
@@ -179,9 +209,11 @@ h2{font-size:15px;margin:18px 4px 8px;color:var(--muted);font-weight:600}
       return;
     }
     var t = Number(b.getAttribute('data-t'));
-    shifts = shifts.filter(function(s){ return s.t !== t; });
-    store(shifts); render();
-  });
+    items = items.filter(function(s){ return s.t !== t; });
+    store(items); render();
+  }
+  $('list').addEventListener('click', onDel);
+  $('dayList').addEventListener('click', onDel);
 
   update(); render();
 })();
