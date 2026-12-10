@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Patterns">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0e0f12">
+<title>Patterns</title>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../icon-192.png">
+<style>
+:root{
+  --bg:#0e0f12; --surface:#16181d; --surface-2:#1e2128; --line:#2a2e37;
+  --ink:#ecedef; --muted:#9aa0ac; --faint:#6f7580;
+  --accent:#c6f432; --accent-soft:rgba(198,244,50,.12); --on-accent:#0e0f12;
+  --danger:#ff6b6b;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}
+body{padding:calc(env(safe-area-inset-top) + 14px) 0 calc(env(safe-area-inset-bottom) + 96px)}
+body.lock{overflow:hidden}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+button{font-family:var(--font);cursor:pointer;color:inherit}
+input,textarea,select{font-family:var(--font)}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:28px;margin:2px 0;letter-spacing:-.03em}
+h1 b{color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 14px}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center}
+
+/* search */
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 12px;margin-bottom:12px}
+.search span{color:var(--faint);font-size:16px}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font-size:16px;padding:11px 0}
+
+/* tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 16px 4px;margin:0 -16px 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--muted)}
+.tab .n{font-weight:500;color:var(--faint);margin-left:4px;font-size:12px}
+.tab.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tab.on .n{color:rgba(14,15,18,.6)}
+.tab.add{color:var(--accent);border-style:dashed}
+
+/* list */
+.list{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
+.pc .ph{width:100%;padding-top:72%;background:var(--surface-2) center/cover no-repeat;position:relative}
+.pc .ph .cnt{position:absolute;right:8px;bottom:8px;background:rgba(14,15,18,.75);color:var(--ink);font-size:11px;font-weight:700;padding:3px 7px;border-radius:8px}
+.pc .ph.none{padding-top:0;height:0}
+.pc .bd{padding:11px 12px 12px}
+.pc .cat{font-size:11px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.pc .tt{font-size:15px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.pc .ds{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.empty{text-align:center;color:var(--faint);padding:48px 20px;font-size:15px;line-height:1.5}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+
+/* fab */
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 18px);border:0;background:var(--accent);color:var(--on-accent);font-size:17px;font-weight:800;padding:15px 28px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:5}
+
+/* sheets */
+.sheet-bg{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:20;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:94vh;background:var(--bg);border-top:1px solid var(--line);border-radius:22px 22px 0 0;z-index:21;display:none;flex-direction:column;max-width:560px;margin:0 auto}
+.sheet.on,.sheet-bg.on{display:flex}
+.sheet-bg.on{display:block}
+.sh-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.sh-head h2{font-size:17px;margin:0}
+.sh-head .x{background:transparent;border:0;color:var(--muted);font-size:15px;padding:6px}
+.sh-head .ok{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;font-weight:800;font-size:15px;padding:8px 14px}
+.sh-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px calc(env(safe-area-inset-bottom) + 24px)}
+label.l{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px}
+label.l:first-child{margin-top:0}
+.fld{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:16px;padding:12px;outline:0;-webkit-appearance:none}
+.fld:focus{border-color:var(--accent)}
+textarea.fld{min-height:120px;resize:vertical;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600;color:var(--muted)}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pv{position:relative;padding-top:100%;border-radius:12px;background:var(--surface-2) center/cover no-repeat;border:1px solid var(--line)}
+.pv .rm{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(14,15,18,.8);color:var(--ink);font-size:14px;line-height:26px;padding:0}
+.addph{position:relative;padding-top:100%;border-radius:12px;border:1.5px dashed var(--line);background:transparent;color:var(--accent)}
+.addph span{position:absolute;inset:0;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;gap:4px}
+.addph span i{font-style:normal;font-size:26px;line-height:1}
+.hint{font-size:12px;color:var(--faint);margin-top:6px}
+.danger{width:100%;margin-top:22px;background:transparent;border:1px solid var(--line);color:var(--danger);border-radius:12px;padding:13px;font-size:15px;font-weight:600}
+.danger.armed{border-color:var(--danger);background:rgba(255,107,107,.1)}
+
+/* detail */
+.det-ph{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}
+.det-ph::-webkit-scrollbar{display:none}
+.det-ph img{flex:none;width:86%;max-height:52vh;object-fit:cover;border-radius:16px;border:1px solid var(--line);scroll-snap-align:center;background:var(--surface-2)}
+.det-ph img:only-child{width:100%;object-fit:contain}
+.det-cat{font-size:12px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.det-tt{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:4px 0 10px;line-height:1.2}
+.det-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.det-box .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.det-box .v{font-size:15.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.det-box a{color:var(--accent)}
+.det-date{font-size:12px;color:var(--faint);margin-top:4px}
+
+/* menu + categories */
+.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .nm{flex:1;font-size:16px;font-weight:600}
+.row .nm small{display:block;color:var(--faint);font-weight:500;font-size:12px;margin-top:2px}
+.sm{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;color:var(--muted)}
+.sm.red{color:var(--danger)}
+.sm.armed{border-color:var(--danger);color:var(--danger)}
+.menu-btn{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:16px;font-weight:600;margin-bottom:8px}
+.menu-btn small{display:block;color:var(--faint);font-weight:500;font-size:12.5px;margin-top:3px}
+.addrow{display:flex;gap:8px;margin-top:14px}
+.addrow .fld{flex:1}
+.addrow button{border:0;background:var(--accent);color:var(--on-accent);border-radius:12px;font-weight:800;padding:0 16px;font-size:15px}
+
+/* viewer */
+.viewer{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:#000;z-index:40;display:none;align-items:center;justify-content:center}
+.viewer.on{display:flex}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain}
+.viewer .x{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:18px}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;white-space:nowrap}
+.toast.on{opacity:1}
+.busy{opacity:.5;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Patterns<b>.</b></h1>
+    <button class="icon-btn" id="menuBtn" aria-label="Menu">⋯</button>
+  </div>
+  <div class="sub" id="sub">Your collection of patterns</div>
+  <div class="search"><span>⌕</span><input id="q" type="search" placeholder="Search patterns" autocomplete="off"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"></div>
+</div>
+<button class="fab" id="fab">+ New pattern</button>
+
+<div class="sheet-bg" id="bg"></div>
+
+<!-- edit sheet -->
+<div class="sheet" id="edit">
+  <div class="sh-head">
+    <button class="x" data-close>Cancel</button>
+    <h2 id="editTitle">New pattern</h2>
+    <button class="ok" id="saveBtn">Save</button>
+  </div>
+  <div class="sh-body">
+    <label class="l">Name</label>
+    <input class="fld" id="fTitle" placeholder="e.g. Open loop hook" autocomplete="off">
+    <label class="l">Classification</label>
+    <div class="chips" id="fCats"></div>
+    <label class="l">The pattern</label>
+    <textarea class="fld" id="fText" placeholder="What is it, how does it work, when to use it…"></textarea>
+    <label class="l">Source</label>
+    <input class="fld" id="fSource" placeholder="Video, book + page, link…" autocomplete="off">
+    <label class="l">Screenshots &amp; photos</label>
+    <div class="photos" id="fPhotos"></div>
+    <div class="hint">Photos are compressed and stored on this phone.</div>
+    <button class="danger" id="delBtn">Delete pattern</button>
+  </div>
+</div>
+
+<!-- detail sheet -->
+<div class="sheet" id="detail">
+  <div class="sh-head">
+    <button class="x" data-close>Close</button>
+    <h2></h2>
+    <button class="ok" id="editBtn">Edit</button>
+  </div>
+  <div class="sh-body" id="detBody"></div>
+</div>
+
+<!-- menu sheet -->
+<div class="sheet" id="menu">
+  <div class="sh-head">
+    <button class="x" data-close>Close</button>
+    <h2>Menu</h2>
+    <span style="width:50px"></span>
+  </div>
+  <div class="sh-body">
+    <button class="menu-btn" id="mCats">Classifications<small>Add, rename or delete tabs</small></button>
+    <button class="menu-btn" id="mExport">Export backup<small>Save all patterns and photos as one file</small></button>
+    <button class="menu-btn" id="mImport">Import backup<small>Restore from a backup file</small></button>
+    <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+    <div class="hint" id="stats" style="text-align:center;margin-top:14px"></div>
+  </div>
+</div>
+
+<!-- categories sheet -->
+<div class="sheet" id="cats">
+  <div class="sh-head">
+    <button class="x" data-close>Close</button>
+    <h2>Classifications</h2>
+    <span style="width:50px"></span>
+  </div>
+  <div class="sh-body">
+    <div id="catList"></div>
+    <div class="addrow">
+      <input class="fld" id="newCat" placeholder="New classification" autocomplete="off">
+      <button id="addCat">Add</button>
+    </div>
+    <div class="hint">Deleting a classification keeps its patterns — they move to “No classification”.</div>
+  </div>
+</div>
+
+<div class="viewer" id="viewer"><img id="vImg" alt=""><button class="x" id="vX">✕</button></div>
+<input type="file" id="photoInput" accept="image/*" multiple style="display:none">
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- storage (IndexedDB) ---------- */
+  var DB_NAME = 'patterns-app', db = null;
+  function openDB(){
+    return new Promise(function(res, rej){
+      var r = indexedDB.open(DB_NAME, 1);
+      r.onupgradeneeded = function(){
+        var d = r.result;
+        if (!d.objectStoreNames.contains('patterns')) d.createObjectStore('patterns', {keyPath:'id'});
+        if (!d.objectStoreNames.contains('cats')) d.createObjectStore('cats', {keyPath:'id'});
+      };
+      r.onsuccess = function(){ res(r.result); };
+      r.onerror = function(){ rej(r.error); };
+    });
+  }
+  function all(store){
+    return new Promise(function(res, rej){
+      var r = db.transaction(store,'readonly').objectStore(store).getAll();
+      r.onsuccess = function(){ res(r.result || []); };
+      r.onerror = function(){ rej(r.error); };
+    });
+  }
+  function put(store, obj){
+    return new Promise(function(res, rej){
+      var t = db.transaction(store,'readwrite'); t.objectStore(store).put(obj);
+      t.oncomplete = function(){ res(); }; t.onerror = function(){ rej(t.error); };
+    });
+  }
+  function del(store, id){
+    return new Promise(function(res, rej){
+      var t = db.transaction(store,'readwrite'); t.objectStore(store).delete(id);
+      t.oncomplete = function(){ res(); }; t.onerror = function(){ rej(t.error); };
+    });
+  }
+
+  /* ---------- state ---------- */
+  var cats = [], pats = [], activeTab = 'all', query = '';
+  var editing = null, draftPhotos = [], draftCat = null, openId = null;
+
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function catById(id){ for (var i=0;i<cats.length;i++) if (cats[i].id===id) return cats[i]; return null; }
+  function sortCats(){ cats.sort(function(a,b){ return a.order - b.order; }); }
+  function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(function(){ t.classList.remove('on'); }, 1800); }
+  function fmtDate(ts){ var d=new Date(ts); return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
+  function linkify(s){ return esc(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>'); }
+
+  /* ---------- render main ---------- */
+  function countIn(catId){ var n=0; pats.forEach(function(p){ if (catId==='all' || p.cat===catId || (catId==='none' && !catById(p.cat))) n++; }); return n; }
+  function renderTabs(){
+    var h = '<button class="tab'+(activeTab==='all'?' on':'')+'" data-tab="all">All<span class="n">'+pats.length+'</span></button>';
+    cats.forEach(function(c){
+      h += '<button class="tab'+(activeTab===c.id?' on':'')+'" data-tab="'+c.id+'">'+esc(c.name)+'<span class="n">'+countIn(c.id)+'</span></button>';
+    });
+    var orphans = countIn('none');
+    if (orphans) h += '<button class="tab'+(activeTab==='none'?' on':'')+'" data-tab="none">No classification<span class="n">'+orphans+'</span></button>';
+    h += '<button class="tab add" data-tab="__add">+ Add</button>';
+    $('tabs').innerHTML = h;
+  }
+  function visible(){
+    var q = query.trim().toLowerCase();
+    return pats.filter(function(p){
+      if (activeTab==='none' && catById(p.cat)) return false;
+      if (activeTab!=='all' && activeTab!=='none' && p.cat!==activeTab) return false;
+      if (!q) return true;
+      var c = catById(p.cat);
+      return ((p.title||'')+' '+(p.text||'')+' '+(p.source||'')+' '+(c?c.name:'')).toLowerCase().indexOf(q) > -1;
+    }).sort(function(a,b){ return b.created - a.created; });
+  }
+  function renderList(){
+    var v = visible(), h = '';
+    if (!v.length){
+      if (query) h = '<div class="empty"><b>Nothing found</b>Try another word.</div>';
+      else if (!pats.length) h = '<div class="empty"><b>No patterns yet</b>Tap “+ New pattern” to save your first one — with a screenshot or photo.</div>';
+      else h = '<div class="empty"><b>Empty tab</b>No patterns in this classification yet.</div>';
+      $('list').innerHTML = h; return;
+    }
+    h = '<div class="list">';
+    v.forEach(function(p){
+      var c = catById(p.cat), ph = p.photos && p.photos.length ? p.photos[0].thumb : null;
+      h += '<button class="pc" data-open="'+p.id+'">';
+      h += ph ? '<div class="ph" style="background-image:url(\''+ph+'\')">'+(p.photos.length>1?'<span class="cnt">'+p.photos.length+' photos</span>':'')+'</div>' : '';
+      h += '<div class="bd">'+(activeTab==='all' && c ? '<div class="cat">'+esc(c.name)+'</div>' : '')+'<div class="tt">'+esc(p.title)+'</div>';
+      if (p.text) h += '<div class="ds">'+esc(p.text)+'</div>';
+      h += '</div></button>';
+    });
+    $('list').innerHTML = h + '</div>';
+  }
+  function render(){ renderTabs(); renderList(); $('sub').textContent = pats.length + (pats.length===1?' pattern':' patterns') + ' · ' + cats.length + ' classifications'; }
+
+  $('tabs').addEventListener('click', function(e){
+    var b = e.target.closest('[data-tab]'); if (!b) return;
+    var t = b.getAttribute('data-tab');
+    if (t==='__add'){ openSheet('cats'); renderCatList(); setTimeout(function(){ $('newCat').focus(); }, 250); return; }
+    activeTab = t; render();
+  });
+  $('q').addEventListener('input', function(){ query = this.value; renderList(); });
+  $('list').addEventListener('click', function(e){ var b=e.target.closest('[data-open]'); if (b) openDetail(b.getAttribute('data-open')); });
+
+  /* ---------- sheets ---------- */
+  var stack = [];
+  function openSheet(id){ $(id).classList.add('on'); $('bg').classList.add('on'); document.body.classList.add('lock'); stack.push(id); $(id).querySelector('.sh-body').scrollTop = 0; }
+  function closeSheet(){ var id = stack.pop(); if (id) $(id).classList.remove('on'); if (!stack.length){ $('bg').classList.remove('on'); document.body.classList.remove('lock'); } }
+  $('bg').addEventListener('click', closeSheet);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function(b){ b.addEventListener('click', closeSheet); });
+
+  /* ---------- edit ---------- */
+  function openEdit(p){
+    editing = p || null;
+    $('editTitle').textContent = p ? 'Edit pattern' : 'New pattern';
+    $('fTitle').value = p ? p.title : '';
+    $('fText').value = p ? (p.text||'') : '';
+    $('fSource').value = p ? (p.source||'') : '';
+    draftPhotos = p && p.photos ? p.photos.slice() : [];
+    draftCat = p ? p.cat : (activeTab!=='all' && activeTab!=='none' ? activeTab : (cats[0] ? cats[0].id : null));
+    $('delBtn').style.display = p ? '' : 'none';
+    $('delBtn').classList.remove('armed'); $('delBtn').textContent = 'Delete pattern';
+    renderCatChips(); renderDraftPhotos();
+    openSheet('edit');
+  }
+  function renderCatChips(){
+    var h = '';
+    cats.forEach(function(c){ h += '<button class="chip'+(draftCat===c.id?' on':'')+'" data-c="'+c.id+'">'+esc(c.name)+'</button>'; });
+    h += '<button class="chip" data-c="__new" style="color:var(--accent);border-style:dashed">+ New</button>';
+    $('fCats').innerHTML = h;
+  }
+  $('fCats').addEventListener('click', function(e){
+    var b = e.target.closest('[data-c]'); if (!b) return;
+    var c = b.getAttribute('data-c');
+    if (c==='__new'){
+      var name = prompt('New classification name:');
+      if (name && name.trim()){ var nc = makeCat(name.trim()); draftCat = nc.id; }
+    } else draftCat = (draftCat===c ? null : c);
+    renderCatChips();
+  });
+  function renderDraftPhotos(){
+    var h = '';
+    draftPhotos.forEach(function(ph, i){ h += '<div class="pv" style="background-image:url(\''+ph.thumb+'\')"><button class="rm" data-rm="'+i+'">✕</button></div>'; });
+    h += '<button class="addph" id="addPh"><span><i>+</i>Add photo</span></button>';
+    $('fPhotos').innerHTML = h;
+  }
+  $('fPhotos').addEventListener('click', function(e){
+    var rm = e.target.closest('[data-rm]');
+    if (rm){ draftPhotos.splice(+rm.getAttribute('data-rm'),1); renderDraftPhotos(); return; }
+    if (e.target.closest('#addPh')) $('photoInput').click();
+  });
+  $('photoInput').addEventListener('change', function(){
+    var files = Array.prototype.slice.call(this.files || []); this.value = '';
+    if (!files.length) return;
+    $('fPhotos').classList.add('busy');
+    files.reduce(function(chain, f){
+      return chain.then(function(){ return processImage(f).then(function(ph){ draftPhotos.push(ph); renderDraftPhotos(); }).catch(function(){ toast('Could not read one photo'); }); });
+    }, Promise.resolve()).then(function(){ $('fPhotos').classList.remove('busy'); });
+  });
+  function processImage(file){
+    return new Promise(function(res, rej){
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function(){
+        try { res({ full: shrink(img, 1600, 0.82), thumb: shrink(img, 420, 0.75) }); } catch(err){ rej(err); }
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('bad image')); };
+      img.src = url;
+    });
+  }
+  function shrink(img, max, q){
+    var w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+    var c = document.createElement('canvas'); c.width = Math.round(w*k); c.height = Math.round(h*k);
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', q);
+  }
+  $('saveBtn').addEventListener('click', function(){
+    var title = $('fTitle').value.trim();
+    if (!title){ toast('Give the pattern a name'); $('fTitle').focus(); return; }
+    var p = editing ? editing : { id: uid(), created: Date.now() };
+    p.title = title; p.text = $('fText').value.trim(); p.source = $('fSource').value.trim();
+    p.cat = draftCat; p.photos = draftPhotos.slice(); p.updated = Date.now();
+    put('patterns', p).then(function(){
+      if (!editing) pats.push(p);
+      closeSheet(); render(); toast(editing ? 'Saved' : 'Pattern added');
+      if (editing && openId===p.id) renderDetail();
+    }).catch(function(){ toast('Not saved — phone storage full?'); });
+  });
+  $('delBtn').addEventListener('click', function(){
+    var b = this;
+    if (!b.classList.contains('armed')){ b.classList.add('armed'); b.textContent = 'Tap again to delete'; return; }
+    var id = editing.id;
+    del('patterns', id).then(function(){
+      pats = pats.filter(function(p){ return p.id!==id; });
+      stack.slice().forEach(function(){ closeSheet(); });
+      openId = null; render(); toast('Deleted');
+    });
+  });
+
+  /* ---------- detail ---------- */
+  function openDetail(id){ openId = id; renderDetail(); openSheet('detail'); }
+  function renderDetail(){
+    var p = null; pats.forEach(function(x){ if (x.id===openId) p = x; }); if (!p) return;
+    var c = catById(p.cat), h = '';
+    if (p.photos && p.photos.length){
+      h += '<div class="det-ph">';
+      p.photos.forEach(function(ph, i){ h += '<img src="'+ph.full+'" data-v="'+i+'" alt="">'; });
+      h += '</div>';
+    }
+    h += '<div class="det-cat">'+esc(c ? c.name : 'No classification')+'</div>';
+    h += '<div class="det-tt">'+esc(p.title)+'</div>';
+    if (p.text) h += '<div class="det-box"><div class="k">The pattern</div><div class="v">'+linkify(p.text)+'</div></div>';
+    if (p.source) h += '<div class="det-box"><div class="k">Source</div><div class="v">'+linkify(p.source)+'</div></div>';
+    h += '<div class="det-date">Added '+fmtDate(p.created)+'</div>';
+    $('detBody').innerHTML = h;
+  }
+  $('detBody').addEventListener('click', function(e){
+    var im = e.target.closest('[data-v]'); if (!im) return;
+    $('vImg').src = im.getAttribute('src'); $('viewer').classList.add('on');
+  });
+  $('vX').addEventListener('click', function(){ $('viewer').classList.remove('on'); });
+  $('viewer').addEventListener('click', function(e){ if (e.target===this) this.classList.remove('on'); });
+  $('editBtn').addEventListener('click', function(){ var p=null; pats.forEach(function(x){ if (x.id===openId) p=x; }); if (p) openEdit(p); });
+  $('fab').addEventListener('click', function(){ openEdit(null); });
+
+  /* ---------- categories ---------- */
+  function makeCat(name){
+    var c = { id: uid(), name: name, order: cats.length ? cats[cats.length-1].order + 1 : 0 };
+    cats.push(c); put('cats', c); render(); return c;
+  }
+  function renderCatList(){
+    var h = '';
+    if (!cats.length) h = '<div class="empty" style="padding:20px">No classifications yet.</div>';
+    cats.forEach(function(c, i){
+      h += '<div class="row"><div class="nm">'+esc(c.name)+'<small>'+countIn(c.id)+' patterns</small></div>';
+      if (i>0) h += '<button class="sm" data-up="'+c.id+'">↑</button>';
+      h += '<button class="sm" data-ren="'+c.id+'">Rename</button><button class="sm red" data-del="'+c.id+'">Delete</button></div>';
+    });
+    $('catList').innerHTML = h;
+  }
+  $('catList').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var id;
+    if ((id = b.getAttribute('data-ren'))){
+      var c = catById(id), n = prompt('Rename classification:', c.name);
+      if (n && n.trim()){ c.name = n.trim(); put('cats', c); renderCatList(); render(); }
+    } else if ((id = b.getAttribute('data-up'))){
+      var i = -1; cats.forEach(function(x, k){ if (x.id===id) i = k; });
+      if (i>0){ var a = cats[i-1], cur = cats[i], t = a.order; a.order = cur.order; cur.order = t; put('cats', a); put('cats', cur); sortCats(); renderCatList(); render(); }
+    } else if ((id = b.getAttribute('data-del'))){
+      if (!b.classList.contains('armed')){ b.classList.add('armed'); b.textContent = 'Sure?'; return; }
+      del('cats', id).then(function(){
+        cats = cats.filter(function(x){ return x.id!==id; });
+        if (activeTab===id) activeTab = 'all';
+        renderCatList(); render(); toast('Classification deleted');
+      });
+    }
+  });
+  function addCatFromInput(){
+    var n = $('newCat').value.trim(); if (!n) return;
+    var c = makeCat(n); $('newCat').value = ''; activeTab = c.id; renderCatList(); render(); toast('“'+n+'” added');
+  }
+  $('addCat').addEventListener('click', addCatFromInput);
+  $('newCat').addEventListener('keydown', function(e){ if (e.key==='Enter'){ e.preventDefault(); addCatFromInput(); } });
+
+  /* ---------- menu, backup ---------- */
+  $('menuBtn').addEventListener('click', function(){
+    var n = 0; pats.forEach(function(p){ n += (p.photos||[]).length; });
+    $('stats').textContent = pats.length+' patterns · '+n+' photos · stored on this phone';
+    openSheet('menu');
+  });
+  $('mCats').addEventListener('click', function(){ renderCatList(); openSheet('cats'); });
+  $('mExport').addEventListener('click', function(){
+    var data = JSON.stringify({ app:'patterns', version:1, exported: Date.now(), cats: cats, patterns: pats });
+    var name = 'patterns-backup-' + new Date().toISOString().slice(0,10) + '.json';
+    var blob = new Blob([data], {type:'application/json'});
+    try {
+      var file = new File([blob], name, {type:'application/json'});
+      if (navigator.canShare && navigator.canShare({files:[file]})){
+        navigator.share({files:[file], title:name}).catch(function(){});
+        return;
+      }
+    } catch(err){}
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 1000);
+  });
+  $('mImport').addEventListener('click', function(){ $('importFile').click(); });
+  $('importFile').addEventListener('change', function(){
+    var f = this.files && this.files[0]; this.value = ''; if (!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      var d; try { d = JSON.parse(r.result); } catch(e){ toast('Not a backup file'); return; }
+      if (!d || d.app!=='patterns'){ toast('Not a Patterns backup'); return; }
+      var jobs = [], have = {}, haveP = {};
+      cats.forEach(function(c){ have[c.id] = 1; }); pats.forEach(function(p){ haveP[p.id] = 1; });
+      (d.cats||[]).forEach(function(c){ if (!have[c.id]){ cats.push(c); jobs.push(put('cats', c)); } });
+      var added = 0;
+      (d.patterns||[]).forEach(function(p){ if (!haveP[p.id]){ pats.push(p); added++; jobs.push(put('patterns', p)); } });
+      Promise.all(jobs).then(function(){ sortCats(); render(); closeSheet(); toast(added+' patterns imported'); });
+    };
+    r.readAsText(f);
+  });
+
+  /* ---------- start ---------- */
+  openDB().then(function(d){
+    db = d;
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function(){});
+    return Promise.all([all('cats'), all('patterns')]);
+  }).then(function(r){
+    cats = r[0]; pats = r[1];
+    if (!cats.length && !pats.length){
+      ['YouTube','Books','Other'].forEach(function(n, i){ var c = {id: uid()+i, name:n, order:i}; cats.push(c); put('cats', c); });
+    }
+    sortCats(); render();
+  }).catch(function(){
+    $('list').innerHTML = '<div class="empty"><b>Storage unavailable</b>Open this page in Safari (not a private tab).</div>';
+  });
+})();
+</script>
+</body>
+</html>

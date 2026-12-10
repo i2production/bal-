@@ -7,3 +7,7 @@
 ## Agent Library
 
 Все новости, разборы компаний и идеи от агентов: https://i2production.github.io/bal-/library/
+
+## Patterns
+
+Сохранённые паттерны по вкладкам (YouTube, книги и свои классификации) со скриншотами и фото: https://i2production.github.io/bal-/patterns/
