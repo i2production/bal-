@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing test</title>
+<style>body{font:17px -apple-system,sans-serif;padding:24px;background:#fff;color:#111}input,textarea{display:block;width:100%;font-size:17px;padding:12px;margin:8px 0 20px;border:2px solid #999;border-radius:10px;box-sizing:border-box}#log{color:#0a7;font-weight:600}</style>
+</head><body>
+<h2>Typing test</h2>
+<p>Tap each box and try to type.</p>
+<label>Box 1</label><input id="a" placeholder="Type here">
+<label>Box 2</label><textarea id="b" rows="4" placeholder="Type here too"></textarea>
+<p id="log">Nothing tapped yet.</p>
+<script>
+['a','b'].forEach(function(id){var el=document.getElementById(id);
+el.addEventListener('focus',function(){document.getElementById('log').textContent='Box '+(id==='a'?1:2)+' is active — the keyboard should be open.';});
+el.addEventListener('input',function(){document.getElementById('log').textContent='Typing works ✓';});});
+</script></body></html>

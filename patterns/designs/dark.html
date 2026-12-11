@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patterns — dark minimal</title>
+<style>
+@font-face{font-family:Elite;src:url(fonts/special-elite-latin-400-normal.woff2)}
+@font-face{font-family:SMono;src:url(fonts/space-mono-latin-400-normal.woff2)}
+@font-face{font-family:SMono;font-weight:700;src:url(fonts/space-mono-latin-700-normal.woff2)}
+@font-face{font-family:Archivo;src:url(fonts/archivo-black-latin-400-normal.woff2)}
+@font-face{font-family:Playfair;font-weight:700;src:url(fonts/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Playfair;font-style:italic;src:url(fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Bebas;src:url(fonts/bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:Mincho;font-weight:600;src:url(fonts/shippori-mincho-latin-600-normal.woff2)}
+@font-face{font-family:RubikMono;src:url(fonts/rubik-mono-one-latin-400-normal.woff2)}
+@font-face{font-family:Caveat;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}
+
+@font-face{font-family:Nunito;font-weight:400;src:url(fonts/nunito-latin-400-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:700;src:url(fonts/nunito-latin-700-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(fonts/nunito-latin-900-normal.woff2)}
+@font-face{font-family:Brico;font-weight:400;src:url(fonts/bricolage-grotesque-latin-400-normal.woff2)}
+@font-face{font-family:Brico;font-weight:800;src:url(fonts/bricolage-grotesque-latin-800-normal.woff2)}
+@font-face{font-family:DMSerif;src:url(fonts/dm-serif-display-latin-400-normal.woff2)}
+@font-face{font-family:Baloo;font-weight:700;src:url(fonts/baloo-2-latin-700-normal.woff2)}
+@font-face{font-family:Baloo;font-weight:800;src:url(fonts/baloo-2-latin-800-normal.woff2)}
+@font-face{font-family:Bangers;src:url(fonts/bangers-latin-400-normal.woff2)}
+@font-face{font-family:Pacifico;src:url(fonts/pacifico-latin-400-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#2a2a2c;font-family:Inter,-apple-system,sans-serif;color:#111;padding:28px 16px 60px}
+.page-h{max-width:1700px;margin:0 auto 26px;text-align:center}
+.page-h h1{color:#fff;font-size:30px;margin:0 0 6px;letter-spacing:-.02em}
+.page-h p{margin:0;color:#aaa;font-size:15px}
+.grid{display:flex;flex-wrap:wrap;gap:34px 26px;justify-content:center;max-width:1700px;margin:0 auto}
+.item{width:300px}
+.label{margin-top:12px}
+.label b{color:#fff;font-size:17px;display:block}
+.label b i{font-style:normal;color:#888;margin-right:6px}
+.label span{font-size:13.5px;color:#aaa;line-height:1.4;display:block;margin-top:3px}
+
+.phone{width:300px;height:600px;border-radius:40px;overflow:hidden;position:relative;border:7px solid #141414;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.scr{position:absolute;top:0;left:0;right:0;bottom:0;padding:40px 16px 16px;overflow:hidden}
+.hd{margin-bottom:14px;position:relative}
+.ttl{font-size:30px;line-height:1}
+.sub{font-size:12px;margin-top:6px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;white-space:nowrap;overflow:hidden}
+.tab{font-size:12px;padding:6px 10px;flex:none}
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{position:relative}
+.img{height:110px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:10px}
+.nm{font-size:17px;margin:3px 0 3px}
+.tx{font-size:12px;line-height:1.4}
+.fab{position:absolute;left:16px;right:16px;bottom:16px;text-align:center;padding:12px;font-size:14px;z-index:3}
+.x{display:none}
+
+
+
+/* shared minimal base */
+.dk .ttl{letter-spacing:-.03em}
+.dk .tabs{gap:14px}
+.dk .tab{padding:0 0 6px;background:none}
+
+/* 21 INK */
+.t21{background:#0b0b0c;color:#f2f2f0}
+.t21 .ttl{font-family:Inter;font-weight:700;font-size:34px}
+.t21 .sub{font-family:Inter;font-size:12px;color:#6d6d70}
+.t21 .tab{font-family:Inter;font-weight:700;font-size:13px;color:#5d5d60}
+.t21 .tab.on{color:#fff;border-bottom:2px solid #fff}
+.t21 .cards{gap:0}
+.t21 .card{padding:16px 0;border-top:1px solid #222}
+.t21 .img{height:110px;border-radius:10px;margin-bottom:12px;background:linear-gradient(135deg,#2a2a2e,#151517)}
+.t21 .cat{font-family:Inter;font-size:11px;color:#8a8a8e}
+.t21 .cat:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff6b5b;margin-right:6px}
+.t21 .c2 .cat:before{background:#5bc8ff}.t21 .c3 .cat:before{background:#ffd25b}
+.t21 .no{font-family:Inter;font-size:11px;color:#4a4a4e}
+.t21 .nm{font-family:Inter;font-weight:700;font-size:18px;margin-top:6px}
+.t21 .tx{font-family:Inter;font-size:12.5px;color:#8a8a8e;line-height:1.5}
+.t21 .fab{left:auto;width:56px;height:56px;padding:0;line-height:54px;border-radius:50%;background:#fff;color:#0b0b0c;font-family:Inter;font-size:26px}
+.t21 .fab span{display:none}
+
+/* 22 GRAPHITE */
+.t22{background:#18191c;color:#e8e8ea}
+.t22 .ttl{font-family:Brico;font-weight:800;font-size:34px}
+.t22 .sub{font-family:Plex;font-size:10.5px;color:#6f7177}
+.t22 .tab{font-family:Brico;font-weight:800;font-size:12.5px;color:#7a7c82;background:#222327!important;border-radius:9px;padding:6px 11px!important}
+.t22 .tab.on{background:#e8e8ea!important;color:#18191c}
+.t22 .tabs{gap:6px!important}
+.t22 .card{background:#222327;border-radius:16px;padding:12px}
+.t22 .img{height:100px;border-radius:10px;margin-bottom:10px;background:#2d2f34;background-image:linear-gradient(90deg,#3a2f2f 0 30%,transparent 30%)}
+.t22 .c3 .img{background-image:linear-gradient(90deg,#2f3a33 0 30%,transparent 30%)}
+.t22 .cat{font-family:Plex;font-size:10px;color:#9a9ca2;text-transform:uppercase;letter-spacing:.08em}
+.t22 .no{font-family:Plex;font-size:10px;color:#e07a5f}
+.t22 .c2 .no{color:#81b29a}.t22 .c3 .no{color:#f2cc8f}
+.t22 .nm{font-family:Brico;font-weight:800;font-size:18px;margin-top:5px}
+.t22 .tx{font-family:Brico;font-size:12px;color:#8e9096}
+.t22 .fab{background:#e8e8ea;color:#18191c;border-radius:14px;font-family:Brico;font-weight:800;font-size:15px}
+
+/* 23 MIDNIGHT */
+.t23{background:#0b1220;color:#e6edf7}
+.t23 .ttl{font-family:DMSerif;font-size:38px;letter-spacing:0}
+.t23 .sub{font-family:Inter;font-size:12px;color:#5d6b85}
+.t23 .tab{font-family:Inter;font-size:13px;color:#5d6b85}
+.t23 .tab.on{color:#9ccfff;border-bottom:1.5px solid #9ccfff}
+.t23 .card{background:#111a2c;border:1px solid #1b2740;border-radius:14px;padding:12px}
+.t23 .img{height:100px;border-radius:8px;margin-bottom:10px;background:radial-gradient(circle at 70% 30%,#2a4a7a,#0f1a30 70%)}
+.t23 .c3 .img{background:radial-gradient(circle at 30% 70%,#4a2f6a,#141a30 70%)}
+.t23 .cat{font-family:Inter;font-size:10.5px;color:#9ccfff;letter-spacing:.06em;text-transform:uppercase}
+.t23 .c2 .cat{color:#c9a7ff}.t23 .c3 .cat{color:#ffb3a0}
+.t23 .no{font-family:DMSerif;font-size:13px;color:#3d4c69}
+.t23 .nm{font-family:DMSerif;font-size:21px;margin-top:2px}
+.t23 .tx{font-family:Inter;font-size:12px;color:#7d8aa3;line-height:1.5}
+.t23 .fab{background:#9ccfff;color:#0b1220;border-radius:999px;font-family:Inter;font-weight:700;font-size:14px}
+
+/* 24 FOREST NIGHT */
+.t24{background:#0e1712;color:#e7eadf}
+.t24 .ttl{font-family:Fraunces;font-weight:600;font-size:36px}
+.t24 .sub{font-family:Inter;font-size:12px;color:#5f7365}
+.t24 .tab{font-family:Inter;font-weight:700;font-size:12.5px;color:#5f7365}
+.t24 .tab.on{color:#cfe8b8}
+.t24 .tab.on:before{content:"\25CF  ";font-size:8px;vertical-align:middle}
+.t24 .cards{gap:0}
+.t24 .card{padding:14px 0;border-bottom:1px solid #1d2b22}
+.t24 .img{height:104px;border-radius:4px;margin-bottom:10px;background:linear-gradient(160deg,#2c4433,#121e16)}
+.t24 .cat{font-family:Inter;font-size:10.5px;color:#9db88c;text-transform:uppercase;letter-spacing:.1em}
+.t24 .c2 .cat{color:#e3c88a}
+.t24 .no{font-family:Fraunces;font-weight:600;font-size:12px;color:#3c5243}
+.t24 .nm{font-family:Fraunces;font-weight:600;font-size:20px;margin-top:3px}
+.t24 .tx{font-family:Inter;font-size:12px;color:#829385;line-height:1.5}
+.t24 .fab{background:#cfe8b8;color:#0e1712;border-radius:6px;font-family:Inter;font-weight:700;font-size:14px}
+
+/* 25 ESPRESSO */
+.t25{background:#16110e;color:#f1e6da}
+.t25 .ttl{font-family:Fraunces;font-weight:600;font-size:36px;color:#f1e6da}
+.t25 .sub{font-family:Inter;font-size:12px;color:#7a6656}
+.t25 .tab{font-family:Inter;font-weight:700;font-size:12.5px;color:#7a6656;border:1px solid #2c221c!important;border-radius:999px;padding:6px 12px!important}
+.t25 .tab.on{background:#d9a066!important;border-color:#d9a066!important;color:#16110e}
+.t25 .tabs{gap:6px!important}
+.t25 .card{background:#201913;border-radius:18px;padding:12px}
+.t25 .img{height:100px;border-radius:12px;margin-bottom:10px;background:radial-gradient(circle at 50% 50%,#6b4a30 0 26px,#3a281b 27px 40px,#2a1e16 41px)}
+.t25 .c3 .img{background:linear-gradient(135deg,#3a281b,#5a3d28)}
+.t25 .cat{font-family:Inter;font-size:10.5px;color:#d9a066;text-transform:uppercase;letter-spacing:.08em}
+.t25 .c2 .cat{color:#c98b8b}.t25 .c3 .cat{color:#b9c08a}
+.t25 .no{font-family:Fraunces;font-weight:600;font-size:12px;color:#5a4637}
+.t25 .nm{font-family:Fraunces;font-weight:600;font-size:20px;margin-top:3px}
+.t25 .tx{font-family:Inter;font-size:12px;color:#a08c7a;line-height:1.5}
+.t25 .fab{background:#d9a066;color:#16110e;border-radius:999px;font-family:Inter;font-weight:700;font-size:14px}
+
+/* 26 PLUM */
+.t26{background:#141019;color:#ece6f5}
+.t26 .ttl{font-family:Nunito;font-weight:900;font-size:34px}
+.t26 .sub{font-family:Nunito;font-weight:700;font-size:12px;color:#6c5f80}
+.t26 .tab{font-family:Nunito;font-weight:900;font-size:13px;color:#6c5f80}
+.t26 .tab.on{color:#c7a8ff;border-bottom:2px solid #c7a8ff}
+.t26 .card{background:#1c1624;border-radius:20px;padding:12px;border-left:3px solid #c7a8ff}
+.t26 .c2{border-left-color:#ff9ecb}.t26 .c3{border-left-color:#8ee3d0}
+.t26 .img{height:100px;border-radius:14px;margin-bottom:10px;background:linear-gradient(135deg,#3a2a52,#221a30)}
+.t26 .c3 .img{background:linear-gradient(135deg,#1f3d3a,#1c1a2a)}
+.t26 .cat{font-family:Nunito;font-weight:900;font-size:10.5px;color:#a594c2}
+.t26 .no{font-family:Nunito;font-weight:700;font-size:10px;color:#4f4460}
+.t26 .nm{font-family:Nunito;font-weight:900;font-size:18px;margin-top:3px}
+.t26 .tx{font-family:Nunito;font-weight:700;font-size:12px;color:#8a7ea0;line-height:1.45}
+.t26 .fab{background:#c7a8ff;color:#141019;border-radius:999px;font-family:Nunito;font-weight:900;font-size:15px}
+
+/* 27 OLED TYPE */
+.t27{background:#000;color:#fff}
+.t27 .ttl{font-family:Inter;font-weight:700;font-size:48px;letter-spacing:-.06em}
+.t27 .sub{font-family:Plex;font-size:10.5px;color:#555}
+.t27 .tab{font-family:Plex;font-size:12px;color:#555}
+.t27 .tab.on{color:#fff}
+.t27 .tab.on:before{content:"[";}.t27 .tab.on:after{content:"]"}
+.t27 .cards{gap:0}
+.t27 .card{padding:14px 0 14px 46px;border-top:1px solid #1a1a1a}
+.t27 .card .img{display:none}
+.t27 .no{position:absolute;left:0;top:14px;font-family:Plex;font-size:12px;color:#fff}
+.t27 .c1 .no{color:#ff4d4d}.t27 .c2 .no{color:#4dd2ff}.t27 .c3 .no{color:#f5f5f5}
+.t27 .cat{font-family:Plex;font-size:10.5px;color:#555}
+.t27 .nm{font-family:Inter;font-weight:700;font-size:20px;letter-spacing:-.02em;margin-top:2px}
+.t27 .tx{font-family:Inter;font-size:12.5px;color:#777;line-height:1.5}
+.t27 .fab{background:transparent;border:1px solid #fff;color:#fff;font-family:Plex;font-size:13px;border-radius:0}
+
+/* 28 EMBER */
+.t28{background:#121212;color:#eee}
+.t28 .ttl{font-family:Brico;font-weight:800;font-size:34px}
+.t28 .ttl:after{content:"";display:block;width:34px;height:3px;background:#ff9a3c;margin-top:10px;box-shadow:0 0 12px #ff9a3c}
+.t28 .sub{font-family:Brico;font-size:12px;color:#666}
+.t28 .tab{font-family:Brico;font-weight:800;font-size:12.5px;color:#5c5c5c}
+.t28 .tab.on{color:#ff9a3c}
+.t28 .card{background:#191919;border-radius:14px;padding:12px;box-shadow:inset 0 1px 0 #262626}
+.t28 .card:before{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;background:linear-gradient(90deg,transparent,#ff9a3c,transparent)}
+.t28 .c2:before{background:linear-gradient(90deg,transparent,#ff5c8a,transparent)}
+.t28 .c3:before{background:linear-gradient(90deg,transparent,#5cc8ff,transparent)}
+.t28 .img{height:100px;border-radius:9px;margin-bottom:10px;background:radial-gradient(ellipse at 50% 120%,#5a2e10,#1a1a1a 70%)}
+.t28 .c3 .img{background:radial-gradient(ellipse at 50% 120%,#103a5a,#1a1a1a 70%)}
+.t28 .cat{font-family:Brico;font-size:10.5px;color:#888}
+.t28 .no{font-family:Plex;font-size:10px;color:#444}
+.t28 .nm{font-family:Brico;font-weight:800;font-size:18px;margin-top:4px}
+.t28 .tx{font-family:Brico;font-size:12px;color:#8a8a8a;line-height:1.5}
+.t28 .fab{background:#ff9a3c;color:#121212;border-radius:12px;font-family:Brico;font-weight:800;font-size:15px;box-shadow:0 0 24px rgba(255,154,60,.35)}
+
+/* 29 SLATE GLASS */
+.t29{background:radial-gradient(circle at 80% 0%,#2a3550,#0f131c 60%);color:#e9eef8}
+.t29 .ttl{font-family:Inter;font-weight:700;font-size:34px}
+.t29 .sub{font-family:Inter;font-size:12px;color:#6b7690}
+.t29 .tab{font-family:Inter;font-weight:700;font-size:12.5px;color:#6b7690;background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.07);border-radius:999px;padding:6px 12px!important}
+.t29 .tab.on{background:rgba(255,255,255,.14)!important;color:#fff}
+.t29 .tabs{gap:6px!important}
+.t29 .card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:12px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.t29 .img{height:100px;border-radius:12px;margin-bottom:10px;background:linear-gradient(135deg,rgba(120,160,255,.35),rgba(255,255,255,.04))}
+.t29 .c3 .img{background:linear-gradient(135deg,rgba(255,140,200,.3),rgba(255,255,255,.04))}
+.t29 .cat{font-family:Inter;font-size:10.5px;color:#9db4ff}
+.t29 .c2 .cat{color:#8ff0c8}.t29 .c3 .cat{color:#ffa8d8}
+.t29 .no{font-family:Inter;font-size:10px;color:#4a5570}
+.t29 .nm{font-family:Inter;font-weight:700;font-size:18px;margin-top:4px}
+.t29 .tx{font-family:Inter;font-size:12px;color:#8691aa;line-height:1.5}
+.t29 .fab{background:rgba(255,255,255,.92);color:#0f131c;border-radius:999px;font-family:Inter;font-weight:700;font-size:14px}
+
+/* 30 EDITORIAL NIGHT */
+.t30{background:#0d0d0d;color:#f3efe8}
+.t30 .ttl{font-family:Playfair;font-style:italic;font-weight:400;font-size:44px;letter-spacing:-.02em}
+.t30 .sub{font-family:Inter;font-size:10.5px;color:#666;text-transform:uppercase;letter-spacing:.14em;border-bottom:1px solid #2a2a2a;padding-bottom:12px}
+.t30 .tab{font-family:Inter;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#5a5a5a}
+.t30 .tab.on{color:#f3efe8}
+.t30 .tab.on:after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#e5484d;margin-left:5px;vertical-align:middle}
+.t30 .cards{gap:0}
+.t30 .card{padding:14px 0;border-bottom:1px solid #222}
+.t30 .img{height:110px;margin-bottom:10px;background:linear-gradient(180deg,#2b2b2b,#161616);filter:grayscale(1)}
+.t30 .cat{font-family:Inter;font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#e5484d}
+.t30 .c2 .cat{color:#d9b26b}.t30 .c3 .cat{color:#7fb4d9}
+.t30 .no{font-family:Playfair;font-style:italic;font-size:13px;color:#555}
+.t30 .nm{font-family:Playfair;font-weight:700;font-size:22px;margin-top:3px;line-height:1.15}
+.t30 .tx{font-family:Inter;font-size:12px;color:#8a8580;line-height:1.55}
+.t30 .fab{background:#f3efe8;color:#0d0d0d;border-radius:0;font-family:Inter;font-size:12px;text-transform:uppercase;letter-spacing:.14em}
+</style>
+</head>
+<body>
+<div class="page-h">
+  <h1>Patterns — 10 dark minimal designs</h1>
+  <p>Each pattern still gets its own colour — just quieter.</p>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+var themes = [
+  ['Ink','Near-black, white text, thin lines. Each pattern gets one small colour dot.'],
+  ['Graphite','Soft dark-grey cards, mono details, a muted colour per pattern.'],
+  ['Midnight','Deep navy, elegant serif titles, ice-blue accents.'],
+  ['Forest Night','Dark green-black, sage and cream text, calm list layout.'],
+  ['Espresso','Warm coffee-dark, caramel buttons, serif titles.'],
+  ['Plum','Dark violet with a thin coloured stripe on each pattern.'],
+  ['OLED Type','Pure black, typography only, numbered list \u2014 the most minimal.'],
+  ['Ember','Charcoal with a soft glowing line above each pattern.'],
+  ['Slate Glass','Dark blue-grey with quiet frosted-glass cards.'],
+  ['Editorial Night','Like a night-mode magazine: italic serif, red dot, clean rules.']
+];
+var data = [
+  {cat:'YouTube', nm:'Open loop hook', tx:'Ask a question in the first 5 seconds and answer it only at the end.', img:1},
+  {cat:'Books', nm:'Rule of three', tx:'Group ideas in threes \u2014 people remember them better.', img:0},
+  {cat:'YouTube', nm:'Pattern interrupt', tx:'Change the shot, sound or pace every 7\u201310 seconds.', img:1}
+];
+var h = '';
+themes.forEach(function(t, i){
+  var n = i+21;
+  h += '<div class="item"><div class="phone dk t'+n+'"><div class="scr">';
+  h += '<div class="hd"><div class="ttl">Patterns</div><div class="sub">12 patterns \u00b7 4 classifications</div></div>';
+  h += '<div class="tabs"><span class="tab on">All</span><span class="tab">YouTube</span><span class="tab">Books</span><span class="tab">Other</span></div><div class="cards">';
+  data.forEach(function(d, k){
+    h += '<div class="card c'+(k+1)+(d.img?'':' noimg')+'">'+(d.img?'<div class="img"></div>':'')+'<div class="meta"><span class="cat">'+d.cat+'</span><span class="no">\u2116 0'+(k+1)+'</span></div><div class="nm">'+d.nm+'</div><div class="tx">'+d.tx+'</div></div>';
+  });
+  h += '</div><div class="fab">+<span> New pattern</span></div></div></div>';
+  h += '<div class="label"><b><i>'+n+'</i>'+t[0]+'</b><span>'+t[1]+'</span></div></div>';
+});
+document.getElementById('grid').innerHTML = h;
+</script>
+</body>
+</html>

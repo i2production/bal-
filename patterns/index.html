@@ -315,7 +315,7 @@ textarea.fld{display:block;min-height:156px;resize:none;overflow:hidden;line-hei
     });
     $('list').innerHTML = h + '</div>';
   }
-  function render(){ renderTabs(); renderList(); $('sub').textContent = pats.length + (pats.length===1?' pattern':' patterns') + ' · ' + cats.length + ' classifications'; }
+  function render(){ renderTabs(); renderList(); $('sub').textContent = pats.length + (pats.length===1?' pattern':' patterns') + ' · ' + cats.length + ' classifications · v4'; }
 
   $('tabs').addEventListener('click', function(e){
     var b = e.target.closest('[data-tab]'); if (!b) return;
@@ -501,7 +501,7 @@ textarea.fld{display:block;min-height:156px;resize:none;overflow:hidden;line-hei
   /* ---------- menu, backup ---------- */
   $('menuBtn').addEventListener('click', function(){
     var n = 0; pats.forEach(function(p){ n += (p.photos||[]).length; });
-    $('stats').textContent = pats.length+' patterns · '+n+' photos · stored on this phone · version 3';
+    $('stats').textContent = pats.length+' patterns · '+n+' photos · stored on this phone · version 4';
     openSheet('menu');
   });
   $('mCats').addEventListener('click', function(){ renderCatList(); openSheet('cats'); });
