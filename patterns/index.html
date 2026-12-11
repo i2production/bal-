@@ -177,14 +177,9 @@ textarea.fld{min-height:140px;resize:none;overflow:hidden;line-height:1.5}
     <textarea class="fld" id="fText" placeholder="What is it, how does it work, when to use it…"></textarea>
     <label class="l" for="fSource">Source</label>
     <input class="fld" id="fSource" placeholder="Video, book + page, link…" autocomplete="off">
-    <label class="l">Design</label>
-    <div class="dprev" id="fPrev"></div>
-    <div class="swatches" id="fColors"></div>
-    <div class="covers" id="fCovers"></div>
-    <div class="emoji-row"><input class="fld" id="fEmoji" maxlength="4" placeholder="☺" autocomplete="off"><span>Icon for the cover (any emoji, optional)</span></div>
     <label class="l">Screenshots &amp; photos</label>
     <div class="photos" id="fPhotos"></div>
-    <div class="hint">If a pattern has a photo, the photo is used as its cover. Photos are stored on this phone.</div>
+    <div class="hint">If a pattern has a photo, it becomes the cover. Photos are stored on this phone.</div>
     <button class="danger" id="delBtn">Delete pattern</button>
   </div>
 </div>
@@ -296,11 +291,32 @@ textarea.fld{min-height:140px;resize:none;overflow:hidden;line-height:1.5}
     if (cover==='lines') return 'background-image:repeating-linear-gradient(-45deg,'+rgba(c,.45)+' 0 2px,transparent 2px 11px);';
     return 'background-image:linear-gradient(90deg,'+rgba(c,.42)+' 0 30%,transparent 30%);';
   }
+  var STYLES = {};
+  try { STYLES = JSON.parse(localStorage.getItem('patterns-styles') || '{}') || {}; } catch(e){}
+  function look(p){
+    var o = STYLES[String(p.num)] || STYLES[(p.title||'').trim().toLowerCase()] || {};
+    return {
+      color: o.color || p.color || COLORS[((p.num||1)-1) % COLORS.length],
+      cover: o.cover || p.cover || 'split',
+      emoji: o.emoji != null ? o.emoji : (p.emoji || ''),
+      bg: o.bg || '', card: o.card || ''
+    };
+  }
+  function loadStyles(){
+    if (!window.fetch) return;
+    fetch('styles.json?t=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if (!d) return; var m = {};
+      Object.keys(d).forEach(function(k){ if (k.charAt(0)!=='_') m[k.trim().toLowerCase()] = d[k]; });
+      STYLES = m; try { localStorage.setItem('patterns-styles', JSON.stringify(m)); } catch(e){}
+      render(); if (openId) renderDetail();
+    }).catch(function(){});
+  }
   function coverHtml(p, cls, big){
     var ph = p.photos && p.photos.length ? p.photos[0] : null;
     if (ph) return '<div class="'+cls+'" style="background-image:url(\''+(big?ph.full:ph.thumb)+'\')">'+(!big && p.photos.length>1?'<span class="cnt">'+p.photos.length+' photos</span>':'')+'</div>';
-    if (p.cover==='none') return '';
-    return '<div class="'+cls+'" style="'+coverCss(p.color, p.cover)+'">'+esc(p.emoji||'')+'</div>';
+    var L = look(p);
+    if (L.cover==='none') return '';
+    return '<div class="'+cls+'" style="'+(L.bg ? 'background:'+L.bg+';' : coverCss(L.color, L.cover))+'">'+esc(L.emoji)+'</div>';
   }
   function num(p){ return p.num ? '\u2116 '+(p.num<10?'0':'')+p.num : ''; }
   function linkify(s){ return esc(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>'); }
@@ -329,7 +345,8 @@ textarea.fld{min-height:140px;resize:none;overflow:hidden;line-height:1.5}
   }
   function cardHtml(p, attr){
     var c = catById(p.cat);
-    var h = '<button class="pc" '+attr+' style="--acc:'+(p.color||COLORS[9])+'">' + coverHtml(p, 'cover', false);
+    var L = look(p);
+    var h = '<button class="pc" '+attr+' style="--acc:'+L.color+';'+(L.card ? 'background:'+L.card+';' : '')+'">' + coverHtml(p, 'cover', false);
     h += '<div class="meta"><span class="cat">'+esc(c ? c.name : 'No classification')+'</span><span class="no">'+num(p)+'</span></div>';
     h += '<div class="tt">'+esc(p.title || 'Untitled')+'</div>';
     if (p.text) h += '<div class="ds">'+esc(p.text)+'</div>';
@@ -349,7 +366,7 @@ textarea.fld{min-height:140px;resize:none;overflow:hidden;line-height:1.5}
     });
     $('list').innerHTML = h + '</div>';
   }
-  function render(){ renderTabs(); renderList(); $('sub').textContent = pats.length + (pats.length===1?' pattern':' patterns') + ' · ' + cats.length + ' classifications · v5'; }
+  function render(){ renderTabs(); renderList(); $('sub').textContent = pats.length + (pats.length===1?' pattern':' patterns') + ' · ' + cats.length + ' classifications · v6'; }
 
   $('tabs').addEventListener('click', function(e){
     var b = e.target.closest('[data-tab]'); if (!b) return;
@@ -389,31 +406,10 @@ textarea.fld{min-height:140px;resize:none;overflow:hidden;line-height:1.5}
     draftCat = p ? p.cat : (activeTab!=='all' && activeTab!=='none' ? activeTab : (cats[0] ? cats[0].id : null));
     $('delBtn').style.display = p ? '' : 'none';
     $('delBtn').classList.remove('armed'); $('delBtn').textContent = 'Delete pattern';
-    draftColor = p && p.color ? p.color : COLORS[pats.length % COLORS.length];
-    draftCover = p && p.cover ? p.cover : 'split';
-    $('fEmoji').value = p ? (p.emoji||'') : '';
     renderCatChips(); renderDraftPhotos(); renderDesign();
     openSheet('edit'); grow($('fText'));
   }
-  var draftColor = null, draftCover = 'split';
-  function draftPattern(){
-    return { title: $('fTitle').value.trim() || 'Your pattern', text: $('fText').value.trim(), cat: draftCat, photos: draftPhotos,
-             color: draftColor, cover: draftCover, emoji: $('fEmoji').value.trim(), num: editing ? editing.num : nextNum() };
-  }
-  function renderDesign(){
-    var d = draftPattern();
-    $('fPrev').innerHTML = cardHtml(d, 'tabindex="-1"');
-    var h = '';
-    COLORS.forEach(function(c){ h += '<button class="sw'+(c===draftColor?' on':'')+'" data-col="'+c+'" style="background:'+c+'" aria-label="Colour"></button>'; });
-    $('fColors').innerHTML = h;
-    h = '';
-    COVERS.forEach(function(cv){ h += '<button class="cv'+(cv[0]===draftCover?' on':'')+'" data-cov="'+cv[0]+'"><i style="'+(cv[0]==='none'?'background:transparent;border:1px dashed #44464c':coverCss(draftColor, cv[0]))+'"></i>'+cv[1]+'</button>'; });
-    $('fCovers').innerHTML = h;
-  }
-  $('fColors').addEventListener('click', function(e){ var b=e.target.closest('[data-col]'); if (b){ draftColor = b.getAttribute('data-col'); renderDesign(); } });
-  $('fCovers').addEventListener('click', function(e){ var b=e.target.closest('[data-cov]'); if (b){ draftCover = b.getAttribute('data-cov'); renderDesign(); } });
-  $('fEmoji').addEventListener('input', renderDesign);
-  $('fTitle').addEventListener('input', function(){ $('fPrev').innerHTML = cardHtml(draftPattern(), 'tabindex="-1"'); });
+  function renderDesign(){}
   function nextNum(){ var m = 0; pats.forEach(function(p){ if (p.num > m) m = p.num; }); return m + 1; }
   function renderCatChips(){
     var h = '';
@@ -472,7 +468,6 @@ textarea.fld{min-height:140px;resize:none;overflow:hidden;line-height:1.5}
     var p = editing ? editing : { id: uid(), created: Date.now(), num: nextNum() };
     p.title = title; p.text = $('fText').value.trim(); p.source = $('fSource').value.trim();
     p.cat = draftCat; p.photos = draftPhotos.slice(); p.updated = Date.now();
-    p.color = draftColor; p.cover = draftCover; p.emoji = $('fEmoji').value.trim();
     put('patterns', p).then(function(){
       if (!editing) pats.push(p);
       closeSheet(); render(); toast(editing ? 'Saved' : 'Pattern added');
@@ -495,8 +490,9 @@ textarea.fld{min-height:140px;resize:none;overflow:hidden;line-height:1.5}
   function renderDetail(){
     var p = null; pats.forEach(function(x){ if (x.id===openId) p = x; }); if (!p) return;
     var c = catById(p.cat), h = '';
-    $('detBody').style.setProperty('--acc', p.color || COLORS[9]);
-    if (!(p.photos && p.photos.length) && p.cover!=='none') h += '<div class="det-cover" style="'+coverCss(p.color, p.cover)+'">'+esc(p.emoji||'')+'</div>';
+    var L = look(p);
+    $('detBody').style.setProperty('--acc', L.color);
+    if (!(p.photos && p.photos.length) && L.cover!=='none') h += '<div class="det-cover" style="'+(L.bg ? 'background:'+L.bg+';' : coverCss(L.color, L.cover))+'">'+esc(L.emoji)+'</div>';
     if (p.photos && p.photos.length){
       h += '<div class="det-ph">';
       p.photos.forEach(function(ph, i){ h += '<img src="'+ph.full+'" data-v="'+i+'" alt="">'; });
@@ -561,7 +557,7 @@ textarea.fld{min-height:140px;resize:none;overflow:hidden;line-height:1.5}
   /* ---------- menu, backup ---------- */
   $('menuBtn').addEventListener('click', function(){
     var n = 0; pats.forEach(function(p){ n += (p.photos||[]).length; });
-    $('stats').textContent = pats.length+' patterns · '+n+' photos · stored on this phone · version 5';
+    $('stats').textContent = pats.length+' patterns · '+n+' photos · stored on this phone · version 6';
     openSheet('menu');
   });
   $('mCats').addEventListener('click', function(){ renderCatList(); openSheet('cats'); });
@@ -609,7 +605,7 @@ textarea.fld{min-height:140px;resize:none;overflow:hidden;line-height:1.5}
     var n = 0; pats.slice().sort(function(a,b){ return a.created-b.created; }).forEach(function(p){
       if (!p.num){ p.num = 0; } });
     pats.slice().sort(function(a,b){ return a.created-b.created; }).forEach(function(p){ n++; if (!p.num){ p.num = n; put('patterns', p); } else n = Math.max(n, p.num); });
-    sortCats(); render();
+    sortCats(); render(); loadStyles();
   }).catch(function(){
     $('list').innerHTML = '<div class="empty"><b>Storage unavailable</b>Open this page in Safari (not a private tab).</div>';
   });

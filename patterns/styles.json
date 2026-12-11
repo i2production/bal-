@@ -1,0 +1,3 @@
+{
+  "_how": "Claude edits this file. Key = pattern number (\"3\") or exact pattern name. Fields: color, cover (split|solid|gradient|dots|lines|none), emoji, bg (any CSS background for the cover), card (CSS background for the whole card)."
+}
