@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patterns — 10 more designs</title>
+<style>
+@font-face{font-family:Elite;src:url(fonts/special-elite-latin-400-normal.woff2)}
+@font-face{font-family:SMono;src:url(fonts/space-mono-latin-400-normal.woff2)}
+@font-face{font-family:SMono;font-weight:700;src:url(fonts/space-mono-latin-700-normal.woff2)}
+@font-face{font-family:Archivo;src:url(fonts/archivo-black-latin-400-normal.woff2)}
+@font-face{font-family:Playfair;font-weight:700;src:url(fonts/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Playfair;font-style:italic;src:url(fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Bebas;src:url(fonts/bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:Mincho;font-weight:600;src:url(fonts/shippori-mincho-latin-600-normal.woff2)}
+@font-face{font-family:RubikMono;src:url(fonts/rubik-mono-one-latin-400-normal.woff2)}
+@font-face{font-family:Caveat;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}
+
+@font-face{font-family:Nunito;font-weight:400;src:url(fonts/nunito-latin-400-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:700;src:url(fonts/nunito-latin-700-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(fonts/nunito-latin-900-normal.woff2)}
+@font-face{font-family:Brico;font-weight:400;src:url(fonts/bricolage-grotesque-latin-400-normal.woff2)}
+@font-face{font-family:Brico;font-weight:800;src:url(fonts/bricolage-grotesque-latin-800-normal.woff2)}
+@font-face{font-family:DMSerif;src:url(fonts/dm-serif-display-latin-400-normal.woff2)}
+@font-face{font-family:Baloo;font-weight:700;src:url(fonts/baloo-2-latin-700-normal.woff2)}
+@font-face{font-family:Baloo;font-weight:800;src:url(fonts/baloo-2-latin-800-normal.woff2)}
+@font-face{font-family:Bangers;src:url(fonts/bangers-latin-400-normal.woff2)}
+@font-face{font-family:Pacifico;src:url(fonts/pacifico-latin-400-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#d9d6cf;font-family:Inter,-apple-system,sans-serif;color:#111;padding:28px 16px 60px}
+.page-h{max-width:1700px;margin:0 auto 26px;text-align:center}
+.page-h h1{font-size:30px;margin:0 0 6px;letter-spacing:-.02em}
+.page-h p{margin:0;color:#555;font-size:15px}
+.grid{display:flex;flex-wrap:wrap;gap:34px 26px;justify-content:center;max-width:1700px;margin:0 auto}
+.item{width:300px}
+.label{margin-top:12px}
+.label b{font-size:17px;display:block}
+.label b i{font-style:normal;color:#888;margin-right:6px}
+.label span{font-size:13.5px;color:#555;line-height:1.4;display:block;margin-top:3px}
+
+.phone{width:300px;height:600px;border-radius:40px;overflow:hidden;position:relative;border:7px solid #141414;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.scr{position:absolute;top:0;left:0;right:0;bottom:0;padding:40px 16px 16px;overflow:hidden}
+.hd{margin-bottom:14px;position:relative}
+.ttl{font-size:30px;line-height:1}
+.sub{font-size:12px;margin-top:6px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;white-space:nowrap;overflow:hidden}
+.tab{font-size:12px;padding:6px 10px;flex:none}
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{position:relative}
+.img{height:110px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:10px}
+.nm{font-size:17px;margin:3px 0 3px}
+.tx{font-size:12px;line-height:1.4}
+.fab{position:absolute;left:16px;right:16px;bottom:16px;text-align:center;padding:12px;font-size:14px;z-index:3}
+.x{display:none}
+
+
+
+/* 11 ICE CREAM */
+.t11{background:#fff7ef}
+.t11 .hd{background:#ff9ec4;margin:-40px -16px 18px;padding:46px 16px 22px;position:relative}
+.t11 .hd:after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:16px;background:radial-gradient(circle at 12px 0,#ff9ec4 0 12px,transparent 13px);background-size:24px 16px}
+.t11 .ttl{font-family:Baloo;font-weight:800;font-size:42px;color:#fff;text-shadow:0 3px 0 #e3739f}
+.t11 .sub{font-family:Baloo;font-weight:700;font-size:13px;color:#fff}
+.t11 .tab{font-family:Baloo;font-weight:800;font-size:13px;border-radius:999px;background:#ffe7c2;color:#8a5a2b;padding:4px 12px}
+.t11 .tab.on{background:#7ad9c0;color:#fff}
+.t11 .card{background:#c9f1e5;border-radius:26px;padding:12px}
+.t11 .c2{background:#ffe7c2}
+.t11 .c3{background:#ffd3e3}
+.t11 .img{height:96px;border-radius:999px 999px 18px 18px;margin-bottom:8px;background:#ff9ec4;background-image:radial-gradient(circle at 30% 40%,#fff 0 4px,transparent 5px),radial-gradient(circle at 60% 30%,#ffe066 0 4px,transparent 5px),radial-gradient(circle at 75% 60%,#7ad9c0 0 4px,transparent 5px)}
+.t11 .c3 .img{background-color:#8a5a2b}
+.t11 .cat{font-family:Baloo;font-weight:800;font-size:11px;color:#2f8f75}
+.t11 .c2 .cat{color:#c47a1f}.t11 .c3 .cat{color:#d6457f}
+.t11 .no{font-family:Baloo;font-size:11px;color:#a08a7a}
+.t11 .nm{font-family:Baloo;font-weight:800;font-size:20px;color:#4a2d18;line-height:1.1}
+.t11 .tx{font-family:Baloo;font-weight:700;font-size:12.5px;color:#6b5040;line-height:1.3}
+.t11 .fab{background:#ff6fa5;color:#fff;border-radius:999px;font-family:Baloo;font-weight:800;font-size:17px;padding:9px;box-shadow:0 6px 0 #d64f86}
+
+/* 12 PIXEL PARTY */
+.t12{background:#8fd3ff;background-image:linear-gradient(transparent 82%,#7ccf5a 82%);background-attachment:local}
+.t12 .ttl{font-family:SMono;font-weight:700;font-size:30px;color:#fff;text-shadow:3px 0 #2b2b6b,-3px 0 #2b2b6b,0 3px #2b2b6b,0 -3px #2b2b6b,3px 3px #2b2b6b}
+.t12 .sub{font-family:SMono;font-weight:700;font-size:10.5px;color:#2b2b6b}
+.t12 .tab{font-family:SMono;font-weight:700;font-size:11px;background:#fff;color:#2b2b6b;box-shadow:0 -3px 0 #2b2b6b,0 3px 0 #2b2b6b,3px 0 0 #2b2b6b,-3px 0 0 #2b2b6b;margin:3px 4px}
+.t12 .tab.on{background:#ffcc33}
+.t12 .card{background:#fff;padding:10px;margin:3px;box-shadow:0 -4px 0 #2b2b6b,0 4px 0 #2b2b6b,4px 0 0 #2b2b6b,-4px 0 0 #2b2b6b,8px 8px 0 rgba(43,43,107,.25)}
+.t12 .c2{background:#ffe9f3}
+.t12 .c3{background:#fff7d1}
+.t12 .img{height:90px;margin-bottom:8px;background:#5bb8ff;background-image:linear-gradient(90deg,transparent 40%,#ffcc33 40% 50%,transparent 50%),linear-gradient(transparent 70%,#7ccf5a 70%)}
+.t12 .c3 .img{background:#ff7aa8;background-image:radial-gradient(#ffcc33 0 6px,transparent 6px);background-size:26px 26px}
+.t12 .cat{font-family:SMono;font-weight:700;font-size:10px;background:#2b2b6b;color:#ffcc33;padding:1px 5px}
+.t12 .no{font-family:SMono;font-weight:700;font-size:10px;color:#e0457b}
+.t12 .no:before{content:"\2605 "}
+.t12 .nm{font-family:SMono;font-weight:700;font-size:15px;color:#2b2b6b;margin-top:6px}
+.t12 .tx{font-family:SMono;font-size:10.5px;color:#3d3d7a}
+.t12 .fab{background:#ff5d8f;color:#fff;font-family:SMono;font-weight:700;font-size:14px;box-shadow:0 -4px 0 #2b2b6b,0 4px 0 #2b2b6b,4px 0 0 #2b2b6b,-4px 0 0 #2b2b6b;left:20px;right:20px}
+
+/* 13 CITRUS */
+.t13{background:#fffdf3}
+.t13 .hd:after{content:"";position:absolute;right:-46px;top:-70px;width:100px;height:100px;border-radius:50%;background:repeating-conic-gradient(#ffb627 0 20deg,#ffd166 20deg 40deg);border:8px solid #fff3c4;box-shadow:0 0 0 4px #ff9f1c}
+.t13 .ttl{font-family:Brico;font-weight:800;font-size:44px;color:#ff7b00;letter-spacing:-.04em;position:relative;z-index:1}
+.t13 .sub{font-family:Brico;font-size:12.5px;color:#5b8c1e}
+.t13 .tab{font-family:Brico;font-weight:800;font-size:12.5px;border-radius:999px;background:#eaf7c8;color:#4a7a12;padding:7px 12px}
+.t13 .tab.on{background:#8ac926;color:#fff}
+.t13 .card{background:#fff3c4;border-radius:22px;padding:12px}
+.t13 .c2{background:#e3f7b5}
+.t13 .c3{background:#ffe0c2}
+.t13 .img{height:96px;border-radius:16px;margin-bottom:8px;background:#ff9f1c;background-image:radial-gradient(circle at 30% 50%,#ffd166 0 26px,#fff3c4 27px 31px,transparent 32px),radial-gradient(circle at 72% 50%,#a7d948 0 26px,#eaf7c8 27px 31px,transparent 32px)}
+.t13 .cat{font-family:Brico;font-weight:800;font-size:10px;text-transform:uppercase;color:#ff7b00;letter-spacing:.06em}
+.t13 .c2 .cat{color:#4a7a12}
+.t13 .no{font-family:Brico;font-size:10px;color:#a08a50}
+.t13 .nm{font-family:Brico;font-weight:800;font-size:19px;color:#2f3b0a}
+.t13 .tx{font-family:Brico;font-size:12px;color:#4d5525}
+.t13 .fab{background:#ff7b00;color:#fff;border-radius:999px;font-family:Brico;font-weight:800;font-size:15px}
+
+/* 14 BAUHAUS PLAY */
+.t14{background:#f5efe2}
+.t14 .hd{padding-right:70px}
+.t14 .hd:before{content:"";position:absolute;right:28px;top:-4px;width:44px;height:44px;border-radius:50%;background:#e63946}
+.t14 .hd:after{content:"";position:absolute;right:0;top:20px;width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-bottom:40px solid #1d5fd1}
+.t14 .ttl{font-family:Archivo;font-size:36px;color:#111;letter-spacing:-.02em}
+.t14 .sub{font-family:Inter;font-weight:700;font-size:11.5px;color:#555}
+.t14 .tab{font-family:Inter;font-weight:700;font-size:12px;background:#fff;color:#111}
+.t14 .tab.on{background:#ffc300}
+.t14 .cards{gap:10px}
+.t14 .card{background:#fff;padding:12px}
+.t14 .c1{border-left:12px solid #e63946}
+.t14 .c2{background:#1d5fd1;color:#fff}
+.t14 .c3{border-left:12px solid #ffc300}
+.t14 .img{height:96px;margin-bottom:8px;background:#ffc300;background-image:radial-gradient(circle at 30% 50%,#e63946 0 30px,transparent 31px),linear-gradient(90deg,transparent 60%,#1d5fd1 60%)}
+.t14 .c3 .img{background:#e63946;background-image:radial-gradient(circle at 70% 50%,#f5efe2 0 30px,transparent 31px),linear-gradient(transparent 70%,#111 70%)}
+.t14 .cat{font-family:Inter;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+.t14 .no{font-family:Archivo;font-size:13px}
+.t14 .nm{font-family:Archivo;font-size:18px}
+.t14 .tx{font-family:Inter;font-size:12px;opacity:.85}
+.t14 .fab{background:#111;color:#ffc300;font-family:Archivo;font-size:14px;text-transform:uppercase}
+
+/* 15 BEACH TOWEL */
+.t15{background:repeating-linear-gradient(90deg,#2ec4b6 0 34px,#fff 34px 46px,#ff6b6b 46px 80px,#fff 80px 92px,#ffd166 92px 126px,#fff 126px 138px)}
+.t15 .hd{background:#fff;border-radius:22px;padding:12px 14px}
+.t15 .ttl{font-family:DMSerif;font-size:38px;color:#ff6b6b}
+.t15 .sub{font-family:Nunito;font-weight:700;font-size:12px;color:#2a9d8f}
+.t15 .tab{font-family:Nunito;font-weight:900;font-size:12.5px;background:#fff;color:#2a9d8f;border-radius:999px;padding:7px 12px;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.t15 .tab.on{background:#ff6b6b;color:#fff}
+.t15 .card{background:#fff;border-radius:22px;padding:12px;box-shadow:0 8px 18px rgba(0,0,0,.15)}
+.t15 .img{height:96px;border-radius:16px;margin-bottom:8px;background:linear-gradient(#7fdcff 0 55%,#2ec4b6 55% 72%,#ffe2a8 72%);background-image:radial-gradient(circle at 78% 28%,#ffd166 0 16px,transparent 17px),linear-gradient(#7fdcff 0 55%,#2ec4b6 55% 72%,#ffe2a8 72%)}
+.t15 .c3 .img{background-image:radial-gradient(circle at 30% 80%,#ff6b6b 0 18px,transparent 19px),linear-gradient(#ffd166,#ffb3a7)}
+.t15 .cat{font-family:Nunito;font-weight:900;font-size:10.5px;text-transform:uppercase;color:#2a9d8f;letter-spacing:.06em}
+.t15 .c2 .cat{color:#ff6b6b}
+.t15 .no{font-family:Nunito;font-weight:700;font-size:10px;color:#aaa}
+.t15 .nm{font-family:DMSerif;font-size:21px;color:#264653}
+.t15 .tx{font-family:Nunito;font-weight:700;font-size:12px;color:#4a6670}
+.t15 .fab{background:#ff6b6b;color:#fff;border-radius:999px;font-family:Nunito;font-weight:900;font-size:16px;border:4px solid #fff}
+
+/* 16 RAINBOW NOTEBOOK */
+.t16{background:#fff}
+.t16:before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,#ff595e,#ff924c,#ffca3a,#8ac926,#1982c4,#6a4c93)}
+.t16 .ttl{font-family:Nunito;font-weight:900;font-size:40px;color:#222;letter-spacing:-.02em}
+.t16 .sub{font-family:Nunito;font-weight:700;font-size:12.5px;color:#999}
+.t16 .tab{font-family:Nunito;font-weight:900;font-size:12.5px;color:#777;border-radius:10px;padding:6px 11px;background:#f4f4f4}
+.t16 .tab.on{background:#222;color:#fff}
+.t16 .card{background:#fff;border-radius:16px;padding:12px 12px 12px 22px;border:1.5px solid #eee;overflow:hidden}
+.t16 .card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:#ff595e}
+.t16 .c2:before{background:#8ac926}.t16 .c3:before{background:#1982c4}
+.t16 .img{height:96px;border-radius:12px;margin-bottom:8px;background:linear-gradient(135deg,#ffca3a,#ff595e)}
+.t16 .c3 .img{background:linear-gradient(135deg,#6a4c93,#1982c4)}
+.t16 .cat{font-family:Nunito;font-weight:900;font-size:10.5px;color:#ff595e;text-transform:uppercase;letter-spacing:.06em}
+.t16 .c2 .cat{color:#5f9a10}.t16 .c3 .cat{color:#1982c4}
+.t16 .no{font-family:Nunito;font-weight:700;font-size:10px;color:#bbb}
+.t16 .nm{font-family:Nunito;font-weight:900;font-size:18px;color:#222}
+.t16 .tx{font-family:Nunito;font-weight:700;font-size:12px;color:#666}
+.t16 .fab{background:linear-gradient(90deg,#ff595e,#ff924c,#ffca3a,#8ac926,#1982c4,#6a4c93);color:#fff;border-radius:16px;font-family:Nunito;font-weight:900;font-size:16px;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+
+/* 17 SPACE CADET */
+.t17{background:#ece6ff;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#c7b8ff 1.5px,transparent 2px);background-size:40px 40px,60px 60px;background-position:0 0,20px 30px}
+.t17 .hd:after{content:"";position:absolute;right:6px;top:-6px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb4d6,#ff6fb5);box-shadow:0 0 0 0 transparent;outline:5px solid rgba(255,214,102,.9);outline-offset:-2px;transform:rotate(-20deg) scaleY(.98)}
+.t17 .ttl{font-family:Brico;font-weight:800;font-size:42px;color:#4a2fb8;letter-spacing:-.03em}
+.t17 .sub{font-family:Brico;font-size:12.5px;color:#7b68c9}
+.t17 .tab{font-family:Brico;font-weight:800;font-size:12.5px;background:#fff;color:#4a2fb8;border-radius:999px;padding:7px 12px}
+.t17 .tab.on{background:#4a2fb8;color:#ffd666}
+.t17 .card{background:#fff;border-radius:24px;padding:12px;box-shadow:0 8px 20px rgba(74,47,184,.15)}
+.t17 .c2{background:#fff3c7}
+.t17 .c3{background:#ffe0f0}
+.t17 .img{height:96px;border-radius:18px;margin-bottom:8px;background:#5a3fd6;background-image:radial-gradient(circle at 70% 45%,#ffd666 0 18px,transparent 19px),radial-gradient(#fff 1.2px,transparent 1.6px);background-size:auto,14px 14px}
+.t17 .c3 .img{background-color:#ff6fb5;background-image:radial-gradient(circle at 30% 60%,#7fe3ff 0 22px,transparent 23px),radial-gradient(#fff 1.2px,transparent 1.6px);background-size:auto,14px 14px}
+.t17 .cat{font-family:Brico;font-weight:800;font-size:10px;text-transform:uppercase;color:#4a2fb8;letter-spacing:.06em}
+.t17 .no{font-family:Brico;font-size:10px;color:#a395d6}
+.t17 .no:before{content:"\2726 "}
+.t17 .nm{font-family:Brico;font-weight:800;font-size:19px;color:#25165f}
+.t17 .tx{font-family:Brico;font-size:12px;color:#4d4377}
+.t17 .fab{background:#ffd666;color:#25165f;border-radius:999px;font-family:Brico;font-weight:800;font-size:15px;box-shadow:0 8px 20px rgba(74,47,184,.3)}
+
+/* 18 WASHI COLLAGE */
+.t18{background:#fdf6f0;background-image:radial-gradient(#f6d5e0 2px,transparent 2.5px);background-size:22px 22px}
+.t18 .ttl{font-family:Pacifico;font-size:36px;color:#5a4bd1;line-height:1.3}
+.t18 .sub{font-family:Caveat;font-size:18px;color:#e0679a}
+.t18 .tab{font-family:Caveat;font-size:20px;padding:0 10px;color:#5a4bd1;background:repeating-linear-gradient(-45deg,#d9f1ff 0 6px,#bfe6ff 6px 12px)}
+.t18 .tab.on{background:repeating-linear-gradient(-45deg,#ffd1e3 0 6px,#ffb8d3 6px 12px);color:#b8336a}
+.t18 .card{background:#fff;padding:16px 12px 12px;box-shadow:0 4px 10px rgba(0,0,0,.08);transform:rotate(-1deg)}
+.t18 .c2{transform:rotate(1.2deg);background:#fffbe0}
+.t18 .card:before{content:"";position:absolute;top:-8px;left:20px;width:80px;height:18px;background:repeating-linear-gradient(90deg,#ffb8d3 0 8px,#ffd1e3 8px 16px);transform:rotate(-6deg);opacity:.9}
+.t18 .card:after{content:"";position:absolute;top:-6px;right:18px;width:60px;height:16px;background:radial-gradient(#fff 2px,transparent 2.5px),#8fd6b5;background-size:8px 8px;transform:rotate(8deg);opacity:.9}
+.t18 .c2:before{background:repeating-linear-gradient(90deg,#ffe066 0 8px,#fff0a8 8px 16px)}
+.t18 .c3:before{background:repeating-linear-gradient(90deg,#b9a6ff 0 8px,#d9ceff 8px 16px)}
+.t18 .img{height:96px;margin-bottom:8px;background:linear-gradient(135deg,#ffd1e3,#cbe9ff);border:5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.t18 .c3 .img{background:linear-gradient(135deg,#fff0a8,#b9f0d4)}
+.t18 .cat{font-family:Caveat;font-size:17px;color:#e0679a}
+.t18 .no{font-family:Caveat;font-size:16px;color:#5a4bd1}
+.t18 .nm{font-family:Nunito;font-weight:900;font-size:18px;color:#3a2f7a}
+.t18 .tx{font-family:Nunito;font-weight:700;font-size:12px;color:#6b6290}
+.t18 .fab{background:#5a4bd1;color:#fff;border-radius:999px;font-family:Pacifico;font-size:16px;padding:8px}
+
+/* 19 BOARD GAME */
+.t19{background:#fff8e7;background-image:linear-gradient(45deg,#ffe9b8 25%,transparent 25%,transparent 75%,#ffe9b8 75%),linear-gradient(45deg,#ffe9b8 25%,transparent 25%,transparent 75%,#ffe9b8 75%);background-size:40px 40px;background-position:0 0,20px 20px}
+.t19 .hd{background:#fff;border:3px solid #2b2b2b;border-radius:16px;padding:10px 12px;box-shadow:0 5px 0 #2b2b2b}
+.t19 .ttl{font-family:Baloo;font-weight:800;font-size:34px;color:#2b2b2b}
+.t19 .hd:after{content:"";position:absolute;right:12px;top:14px;width:40px;height:40px;border-radius:9px;background:#fff;border:3px solid #2b2b2b;background-image:radial-gradient(circle at 25% 25%,#2b2b2b 0 3.5px,transparent 4px),radial-gradient(circle at 50% 50%,#2b2b2b 0 3.5px,transparent 4px),radial-gradient(circle at 75% 75%,#2b2b2b 0 3.5px,transparent 4px);transform:rotate(12deg)}
+.t19 .sub{font-family:Baloo;font-weight:700;font-size:12px;color:#777}
+.t19 .tab{font-family:Baloo;font-weight:800;font-size:13px;border:2.5px solid #2b2b2b;border-radius:10px;background:#fff;padding:2px 10px}
+.t19 .tab.on{background:#e63946;color:#fff}
+.t19 .card{background:#fff;border:3px solid #2b2b2b;border-radius:18px;padding:10px;box-shadow:0 5px 0 #2b2b2b}
+.t19 .img{height:92px;border-radius:12px;border:2.5px solid #2b2b2b;margin-bottom:8px;background:conic-gradient(#e63946 0 25%,#ffc300 0 50%,#2a9d8f 0 75%,#1d5fd1 0)}
+.t19 .c3 .img{background:#2a9d8f;background-image:radial-gradient(circle,#fff 0 7px,#2b2b2b 7px 9px,transparent 10px);background-size:34px 34px}
+.t19 .c1{border-top:12px solid #e63946}.t19 .c2{border-top:12px solid #ffc300}.t19 .c3{border-top:12px solid #2a9d8f}
+.t19 .cat{font-family:Baloo;font-weight:800;font-size:11px;color:#e63946}
+.t19 .c2 .cat{color:#c99400}.t19 .c3 .cat{color:#2a9d8f}
+.t19 .no{font-family:Baloo;font-weight:800;font-size:11px}
+.t19 .nm{font-family:Baloo;font-weight:800;font-size:19px;line-height:1.1}
+.t19 .tx{font-family:Baloo;font-weight:700;font-size:12.5px;color:#555;line-height:1.3}
+.t19 .fab{background:#ffc300;border:3px solid #2b2b2b;border-radius:16px;box-shadow:0 5px 0 #2b2b2b;font-family:Baloo;font-weight:800;font-size:17px;padding:7px}
+
+/* 20 RETRO DINER */
+.t20{background:#e9fbf5}
+.t20 .hd{background:#e53950;margin:-40px -16px 16px;padding:44px 16px 14px;border-bottom:16px solid transparent;border-image:repeating-linear-gradient(90deg,#111 0 14px,#fff 14px 28px) 16}
+.t20 .ttl{font-family:Pacifico;font-size:38px;color:#fff;text-shadow:2px 3px 0 #a31d33;line-height:1.3}
+.t20 .sub{font-family:Inter;font-weight:700;font-size:11px;color:#ffd6dc;text-transform:uppercase;letter-spacing:.1em;margin-top:0}
+.t20 .tab{font-family:Inter;font-weight:700;font-size:12px;background:#fff;color:#e53950;border-radius:999px;padding:6px 12px;border:2px solid #e53950}
+.t20 .tab.on{background:#e53950;color:#fff}
+.t20 .card{background:#fff;border-radius:18px;padding:12px;border:2px solid #b8eedd;box-shadow:0 4px 0 #b8eedd}
+.t20 .c2{background:#fff4c7;border-color:#ffe28a;box-shadow:0 4px 0 #ffe28a}
+.t20 .img{height:96px;border-radius:14px;margin-bottom:8px;background:#7fdcc4;background-image:radial-gradient(circle at 50% 110%,#e53950 0 40px,#fff 40px 46px,transparent 47px),radial-gradient(circle at 50% 30%,#e53950 0 9px,transparent 10px)}
+.t20 .c3 .img{background:#ffd34d;background-image:repeating-linear-gradient(90deg,#fff 0 12px,transparent 12px 24px)}
+.t20 .cat{font-family:Inter;font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#e53950}
+.t20 .no{font-family:Pacifico;font-size:13px;color:#2bb894}
+.t20 .nm{font-family:DMSerif;font-size:21px;color:#1f2a44}
+.t20 .tx{font-family:Inter;font-size:12px;color:#4b5670}
+.t20 .fab{background:#2bb894;color:#fff;border-radius:999px;font-family:Inter;font-weight:700;font-size:15px;box-shadow:0 5px 0 #1d8c6f}
+</style>
+</head>
+<body>
+<div class="page-h">
+  <h1>Patterns — 10 more optimistic designs</h1>
+  <p>In every design, each pattern card can have its own colour and picture style.</p>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+var themes = [
+  ['Ice Cream','Strawberry, mint and vanilla scoops with a drippy pink header.'],
+  ['Pixel Party','A happy 8-bit video game: sky, grass, pixel borders and stars.'],
+  ['Citrus','Fresh orange and lime slices on a sunny white page.'],
+  ['Bauhaus Play','Red circle, blue triangle, yellow square \u2014 bold primary shapes.'],
+  ['Beach Towel','Turquoise, coral and sun-yellow stripes with white cards on top.'],
+  ['Rainbow Notebook','Clean white, with a rainbow line and a colour strip on every pattern.'],
+  ['Space Cadet','Friendly lilac space with stars, planets and sunny yellow buttons.'],
+  ['Washi Collage','A scrapbook: patterned washi tapes, polka dots and handwriting.'],
+  ['Board Game','Chunky game cards with a dice, bold outlines and team colours.'],
+  ['Retro Diner','Cherry-red sign, checkered stripe, mint and milkshake vibes.']
+];
+var data = [
+  {cat:'YouTube', nm:'Open loop hook', tx:'Ask a question in the first 5 seconds and answer it only at the end.', img:1},
+  {cat:'Books', nm:'Rule of three', tx:'Group ideas in threes \u2014 people remember them better.', img:0},
+  {cat:'YouTube', nm:'Pattern interrupt', tx:'Change the shot, sound or pace every 7\u201310 seconds.', img:1}
+];
+var h = '';
+themes.forEach(function(t, i){
+  var n = i+11;
+  h += '<div class="item"><div class="phone t'+n+'"><div class="scr">';
+  h += '<div class="hd"><div class="ttl">Patterns</div><div class="sub">12 patterns \u00b7 4 classifications</div></div>';
+  h += '<div class="tabs"><span class="tab on">All</span><span class="tab">YouTube</span><span class="tab">Books</span><span class="tab">Other</span></div><div class="cards">';
+  data.forEach(function(d, k){
+    h += '<div class="card c'+(k+1)+(d.img?'':' noimg')+'">'+(d.img?'<div class="img"></div>':'')+'<div class="meta"><span class="cat">'+d.cat+'</span><span class="no">\u2116 0'+(k+1)+'</span></div><div class="nm">'+d.nm+'</div><div class="tx">'+d.tx+'</div></div>';
+  });
+  h += '</div><div class="fab">+ New pattern</div></div></div>';
+  h += '<div class="label"><b><i>'+n+'</i>'+t[0]+'</b><span>'+t[1]+'</span></div></div>';
+});
+document.getElementById('grid').innerHTML = h;
+</script>
+</body>
+</html>
