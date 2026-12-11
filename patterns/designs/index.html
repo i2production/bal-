@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patterns — 10 designs</title>
+<style>
+@font-face{font-family:Elite;src:url(fonts/special-elite-latin-400-normal.woff2)}
+@font-face{font-family:SMono;src:url(fonts/space-mono-latin-400-normal.woff2)}
+@font-face{font-family:SMono;font-weight:700;src:url(fonts/space-mono-latin-700-normal.woff2)}
+@font-face{font-family:Archivo;src:url(fonts/archivo-black-latin-400-normal.woff2)}
+@font-face{font-family:Playfair;font-weight:700;src:url(fonts/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Playfair;font-style:italic;src:url(fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Bebas;src:url(fonts/bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:Mincho;font-weight:600;src:url(fonts/shippori-mincho-latin-600-normal.woff2)}
+@font-face{font-family:RubikMono;src:url(fonts/rubik-mono-one-latin-400-normal.woff2)}
+@font-face{font-family:Caveat;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}
+
+*{box-sizing:border-box}
+body{margin:0;background:#d9d6cf;font-family:Inter,-apple-system,sans-serif;color:#111;padding:28px 16px 60px}
+.page-h{max-width:1700px;margin:0 auto 26px;text-align:center}
+.page-h h1{font-size:30px;margin:0 0 6px;letter-spacing:-.02em}
+.page-h p{margin:0;color:#555;font-size:15px}
+.grid{display:flex;flex-wrap:wrap;gap:34px 26px;justify-content:center;max-width:1700px;margin:0 auto}
+.item{width:300px}
+.label{margin-top:12px}
+.label b{font-size:17px;display:block}
+.label b i{font-style:normal;color:#888;margin-right:6px}
+.label span{font-size:13.5px;color:#555;line-height:1.4;display:block;margin-top:3px}
+
+.phone{width:300px;height:600px;border-radius:40px;overflow:hidden;position:relative;border:7px solid #141414;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.scr{position:absolute;top:0;left:0;right:0;bottom:0;padding:40px 16px 16px;overflow:hidden}
+.hd{margin-bottom:14px;position:relative}
+.ttl{font-size:30px;line-height:1}
+.sub{font-size:12px;margin-top:6px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;white-space:nowrap;overflow:hidden}
+.tab{font-size:12px;padding:6px 10px;flex:none}
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{position:relative}
+.img{height:110px}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:10px}
+.nm{font-size:17px;margin:3px 0 3px}
+.tx{font-size:12px;line-height:1.4}
+.fab{position:absolute;left:16px;right:16px;bottom:16px;text-align:center;padding:12px;font-size:14px;z-index:3}
+.x{display:none}
+
+/* 1 FIELD NOTEBOOK */
+.t1{background:#f3eddd;background-image:linear-gradient(rgba(80,130,190,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(80,130,190,.18) 1px,transparent 1px);background-size:16px 16px}
+.t1 .ttl{font-family:Elite;font-size:32px;color:#222}
+.t1 .sub{font-family:Caveat;font-size:17px;color:#c0392b;transform:rotate(-2deg);display:inline-block}
+.t1 .tab{font-family:Caveat;font-size:19px;padding:0 4px;color:#555}
+.t1 .tab.on{color:#222;background:linear-gradient(transparent 60%,rgba(255,214,0,.6) 60%)}
+.t1 .card{background:#fffdf6;padding:12px 12px 12px;box-shadow:1px 2px 0 rgba(0,0,0,.08),0 6px 14px rgba(0,0,0,.08);transform:rotate(-.8deg)}
+.t1 .card:nth-child(2){transform:rotate(.9deg)}
+.t1 .card:before{content:"";position:absolute;top:-8px;left:50%;width:70px;height:18px;margin-left:-35px;background:rgba(240,200,90,.7);transform:rotate(-3deg)}
+.t1 .img{height:105px;border:6px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2);background:linear-gradient(135deg,#b9a07a,#6e5a3e);filter:sepia(.4);margin-bottom:8px}
+.t1 .cat{font-family:Elite;color:#c0392b;font-size:11px;text-transform:uppercase}
+.t1 .no{font-family:Caveat;font-size:15px;color:#888}
+.t1 .nm{font-family:Elite;font-size:18px}
+.t1 .tx{font-family:Elite;font-size:11.5px;color:#444}
+.t1 .fab{left:auto;right:18px;width:62px;height:62px;border-radius:50%;padding:0;line-height:58px;font-family:Elite;font-size:34px;color:#c0392b;border:3px solid #c0392b;transform:rotate(-12deg);background:rgba(243,237,221,.9)}
+.t1 .fab span{display:none}
+
+/* 2 CARD CATALOG */
+.t2{background:#3a271b;background-image:repeating-linear-gradient(92deg,rgba(255,255,255,.03) 0 3px,transparent 3px 9px)}
+.t2 .hd{background:linear-gradient(#d9b56a,#a9822f);border-radius:4px;padding:10px;text-align:center;box-shadow:inset 0 1px 0 #f4dd9b,0 3px 6px rgba(0,0,0,.4)}
+.t2 .ttl{font-family:Plex;font-weight:600;font-size:22px;letter-spacing:.2em;color:#3a271b;text-transform:uppercase}
+.t2 .sub{font-family:Plex;font-size:10px;color:#4a3420;letter-spacing:.1em}
+.t2 .tabs{gap:3px;margin-bottom:0}
+.t2 .tab{font-family:Plex;font-size:11px;background:#c9b083;color:#3a271b;border-radius:7px 7px 0 0;padding:6px 10px 5px}
+.t2 .tab.on{background:#f6ecd6;font-weight:600}
+.t2 .cards{gap:8px}
+.t2 .card{background:#f6ecd6;padding:12px 12px 22px;border-radius:2px;background-image:linear-gradient(#c0392b,#c0392b),repeating-linear-gradient(transparent 0 17px,rgba(70,110,170,.28) 17px 18px);background-size:100% 2px,100% 100%;background-repeat:no-repeat,repeat;background-position:0 30px,0 30px;box-shadow:0 3px 0 #d8c9a6,0 6px 10px rgba(0,0,0,.35)}
+.t2 .card:after{content:"";position:absolute;bottom:6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#3a271b}
+.t2 .img{height:86px;margin:8px 0 6px;background:linear-gradient(120deg,#8a7a5a,#4e4330);filter:grayscale(.3)}
+.t2 .meta{font-family:Plex;font-size:10px;color:#7a5a3a}
+.t2 .meta{order:-1}
+.t2 .nm{font-family:Plex;font-weight:600;font-size:15px;color:#222}
+.t2 .tx{font-family:Plex;font-size:11px;color:#444;line-height:18px}
+.t2 .fab{font-family:Plex;font-weight:600;background:linear-gradient(#d9b56a,#a9822f);color:#3a271b;border-radius:4px;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+
+/* 3 SWISS POSTER */
+.t3{background:#f4f2ee}
+.t3 .ttl{font-family:Inter;font-weight:700;font-size:58px;letter-spacing:-.06em;line-height:.85;color:#111}
+.t3 .ttl:after{content:"";display:inline-block;width:14px;height:14px;background:#e3001b;margin-left:4px}
+.t3 .sub{font-family:Inter;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-top:10px;border-top:2px solid #111;padding-top:6px}
+.t3 .tab{font-family:Inter;font-weight:700;font-size:13px;padding:0 10px 0 0;color:#999}
+.t3 .tab.on{color:#e3001b}
+.t3 .cards{gap:0}
+.t3 .card{border-top:1px solid #111;padding:10px 0 12px 58px;min-height:80px}
+.t3 .no{position:absolute;left:0;top:8px;font-family:Inter;font-weight:700;font-size:36px;letter-spacing:-.05em;color:#111}
+.t3 .img{height:84px;margin-bottom:8px;background:#e3001b;background-image:radial-gradient(circle at 70% 40%,#111 0 18px,transparent 19px),linear-gradient(90deg,transparent 60%,#111 60% 62%,transparent 62%)}
+.t3 .cat{font-family:Inter;font-weight:700;font-size:10px;text-transform:uppercase;color:#e3001b}
+.t3 .nm{font-family:Inter;font-weight:700;font-size:18px;letter-spacing:-.02em}
+.t3 .tx{font-family:Inter;font-size:11.5px;color:#333}
+.t3 .fab{background:#111;color:#fff;font-family:Inter;font-weight:700;text-align:left;padding:14px 16px;font-size:15px}
+.t3 .fab:after{content:"→";float:right;color:#e3001b}
+
+/* 4 BLUEPRINT */
+.t4{background:#123f7f;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px;color:#eaf2ff}
+.t4 .hd{border:1px solid #eaf2ff;padding:8px 10px}
+.t4 .ttl{font-family:SMono;font-weight:700;font-size:22px;letter-spacing:.12em}
+.t4 .sub{font-family:SMono;font-size:9.5px;opacity:.8}
+.t4 .tab{font-family:SMono;font-size:10.5px;border:1px dashed rgba(234,242,255,.6);color:#eaf2ff}
+.t4 .tab.on{border-style:solid;background:#eaf2ff;color:#123f7f}
+.t4 .card{border:1px solid #eaf2ff;padding:10px}
+.t4 .card:before{content:"";position:absolute;top:-4px;left:-4px;width:7px;height:7px;border:1px solid #eaf2ff;background:#123f7f}
+.t4 .img{height:92px;margin-bottom:8px;border:1px solid rgba(234,242,255,.7);background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(234,242,255,.35) 6px 7px)}
+.t4 .img:after{content:"← 240 px →";display:block;text-align:center;font-family:SMono;font-size:9px;padding-top:40px;opacity:.9}
+.t4 .meta{font-family:SMono;font-size:9.5px;opacity:.85}
+.t4 .nm{font-family:SMono;font-weight:700;font-size:15px}
+.t4 .tx{font-family:SMono;font-size:10.5px;opacity:.85}
+.t4 .fab{border:1px solid #eaf2ff;background:#123f7f;font-family:SMono;font-weight:700;font-size:12px;letter-spacing:.08em}
+
+/* 5 RISOGRAPH ZINE */
+.t5{background:#f1ebe0;background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.2px);background-size:4px 4px}
+.t5 .ttl{font-family:Archivo;font-size:40px;color:#0078bf;text-transform:uppercase;letter-spacing:-.02em;text-shadow:3px 2px 0 #ff48b0;mix-blend-mode:multiply}
+.t5 .sub{font-family:SMono;font-size:11px;color:#ff48b0}
+.t5 .tab{font-family:Archivo;font-size:12px;text-transform:uppercase;color:#0078bf;border:2px solid #0078bf;border-radius:999px}
+.t5 .tab.on{background:#ff48b0;border-color:#ff48b0;color:#f1ebe0}
+.t5 .card{border:3px solid #0078bf;background:#f1ebe0;padding:10px;box-shadow:6px 6px 0 #ff48b0}
+.t5 .card:nth-child(2){transform:rotate(1.5deg);margin:4px 6px}
+.t5 .img{height:96px;margin-bottom:8px;background-color:#ff48b0;background-image:radial-gradient(#0078bf 30%,transparent 32%);background-size:7px 7px;mix-blend-mode:multiply}
+.t5 .cat{font-family:Archivo;font-size:10px;text-transform:uppercase;background:#0078bf;color:#f1ebe0;padding:2px 6px}
+.t5 .no{font-family:Archivo;color:#ff48b0;font-size:16px}
+.t5 .nm{font-family:Archivo;font-size:17px;color:#0078bf;text-transform:uppercase;line-height:1.05;margin:6px 0 4px}
+.t5 .tx{font-family:SMono;font-size:10.5px;color:#1d3d6b}
+.t5 .fab{background:#0078bf;color:#f1ebe0;font-family:Archivo;text-transform:uppercase;box-shadow:5px 5px 0 #ff48b0;font-size:14px}
+
+/* 6 CONTACT SHEET */
+.t6{background:#0b0b0b;color:#eee}
+.t6 .ttl{font-family:Bebas;font-size:44px;letter-spacing:.04em;color:#f5c400}
+.t6 .sub{font-family:SMono;font-size:10px;color:#ff8a00;letter-spacing:.1em}
+.t6 .tab{font-family:SMono;font-size:11px;color:#aaa;text-transform:uppercase}
+.t6 .tab.on{color:#fff;border:2px solid #e8352a;border-radius:50%;padding:5px 12px;transform:rotate(-4deg)}
+.t6 .cards{gap:0}
+.t6 .card{background:#1c1a17;padding:18px 10px;border-left:0;background-image:repeating-linear-gradient(90deg,transparent 0 6px,#0b0b0b 6px 14px,transparent 14px 20px),repeating-linear-gradient(90deg,transparent 0 6px,#0b0b0b 6px 14px,transparent 14px 20px);background-size:100% 8px,100% 8px;background-repeat:no-repeat;background-position:0 4px,0 calc(100% - 4px)}
+.t6 .img{height:100px;margin-bottom:8px;background:linear-gradient(160deg,#8d8d8d,#2b2b2b);border:1px solid #000}
+.t6 .meta{font-family:SMono;font-size:9.5px;color:#ff8a00}
+.t6 .nm{font-family:Bebas;font-size:24px;letter-spacing:.03em}
+.t6 .tx{font-family:SMono;font-size:10px;color:#bbb}
+.t6 .card:first-child .img{outline:2px solid #e8352a;outline-offset:3px;border-radius:2px}
+.t6 .fab{background:#f5c400;color:#111;font-family:Bebas;font-size:22px;letter-spacing:.06em;padding:8px}
+
+/* 7 HERBARIUM */
+.t7{background:#e8e2cf;color:#2f3a1f}
+.t7 .ttl{font-family:Playfair;font-style:italic;font-size:40px;color:#2f3a1f}
+.t7 .sub{font-family:Playfair;font-style:italic;font-size:13px;color:#6b7a4a}
+.t7 .tab{font-family:Playfair;font-style:italic;font-size:14px;color:#6b7a4a;padding:4px 8px}
+.t7 .tab.on{color:#2f3a1f;border-bottom:1px solid #2f3a1f}
+.t7 .tab.on:before{content:"❧ "}
+.t7 .card{background:#fbf8ef;padding:12px;border:1px solid #cfc6aa;box-shadow:0 2px 6px rgba(60,50,20,.12)}
+.t7 .img{height:104px;margin-bottom:10px;background:linear-gradient(140deg,#9bab6a,#4b5d2b);position:relative}
+.t7 .img:before,.t7 .img:after{content:"";position:absolute;width:30px;height:10px;background:rgba(255,255,255,.75);top:-3px;left:-8px;transform:rotate(-35deg)}
+.t7 .img:after{left:auto;right:-8px;transform:rotate(35deg)}
+.t7 .meta{font-family:Plex;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#6b7a4a}
+.t7 .nm{font-family:Playfair;font-weight:700;font-size:19px}
+.t7 .tx{font-family:Playfair;font-style:italic;font-size:12.5px;color:#4a5530}
+.t7 .x{display:block;margin-top:8px;margin-left:auto;width:62%;border:1px solid #2f3a1f;padding:4px 6px;font-family:Plex;font-size:8.5px;line-height:1.5;color:#2f3a1f}
+.t7 .fab{background:#2f3a1f;color:#fbf8ef;font-family:Playfair;font-style:italic;font-size:16px;border-radius:999px}
+
+/* 8 BRUTALIST */
+.t8{background:#fff}
+.t8 .ttl{font-family:RubikMono;font-size:27px;text-transform:uppercase;background:#ffe600;display:inline-block;padding:4px 6px;border:3px solid #000}
+.t8 .sub{font-family:SMono;font-weight:700;font-size:11px;text-transform:uppercase}
+.t8 .tabs{gap:0}
+.t8 .tab{font-family:SMono;font-weight:700;font-size:11px;border:3px solid #000;margin-left:-3px;text-transform:uppercase}
+.t8 .tab:first-child{margin-left:0}
+.t8 .tab.on{background:#000;color:#ffe600}
+.t8 .card{border:3px solid #000;padding:10px;box-shadow:6px 6px 0 #000;margin-right:6px}
+.t8 .img{height:92px;border:3px solid #000;margin-bottom:8px;background:#ffe600;background-image:linear-gradient(45deg,#000 25%,transparent 25%,transparent 75%,#000 75%),linear-gradient(45deg,#000 25%,transparent 25%,transparent 75%,#000 75%);background-size:22px 22px;background-position:0 0,11px 11px}
+.t8 .cat{font-family:SMono;font-weight:700;font-size:10px;text-transform:uppercase;background:#000;color:#fff;padding:2px 5px}
+.t8 .no{font-family:SMono;font-weight:700;font-size:11px}
+.t8 .nm{font-family:RubikMono;font-size:14px;text-transform:uppercase;margin:7px 0 5px}
+.t8 .tx{font-family:SMono;font-size:10.5px}
+.t8 .fab{background:#ffe600;border:3px solid #000;font-family:RubikMono;font-size:13px;box-shadow:5px 5px 0 #000;text-transform:uppercase}
+
+/* 9 70s VINYL */
+.t9{background:#f2e2c0;color:#4a2511}
+.t9:before{content:"";position:absolute;top:0;left:0;right:0;height:150px;background:linear-gradient(#e0632b 0 20%,#f2a33a 20% 40%,#c98b2b 40% 60%,#7a3b16 60% 80%,transparent 80%);background-size:100% 70px;background-repeat:no-repeat;background-position:0 104px}
+.t9 .ttl{font-family:Fraunces;font-weight:600;font-size:40px;color:#7a3b16;letter-spacing:-.02em}
+.t9 .sub{font-family:Fraunces;font-weight:600;font-size:12px;color:#e0632b}
+.t9 .tabs{margin-top:34px}
+.t9 .tab{font-family:Fraunces;font-weight:600;font-size:12px;background:#fff1d6;border-radius:999px;color:#7a3b16;padding:6px 11px}
+.t9 .tab.on{background:#7a3b16;color:#f2e2c0}
+.t9 .card{background:#fff6e4;border-radius:18px;padding:12px 12px 12px 132px;min-height:104px;overflow:hidden}
+.t9 .img{position:absolute;left:12px;top:12px;width:84px;height:84px;border-radius:6px;background:linear-gradient(135deg,#f2a33a,#e0632b);z-index:2}
+.t9 .card:before{content:"";position:absolute;left:40px;top:14px;width:80px;height:80px;border-radius:50%;background:repeating-radial-gradient(circle,#1b1b1b 0 2px,#2c2c2c 2px 3px);z-index:1}
+.t9 .card:after{content:"";position:absolute;left:73px;top:47px;width:14px;height:14px;border-radius:50%;background:#e0632b;z-index:1}
+.t9 .card.noimg{padding-left:12px;min-height:0}
+.t9 .card.noimg:before,.t9 .card.noimg:after{display:none}
+.t9 .cat{font-family:Fraunces;font-weight:600;font-size:10px;color:#e0632b;text-transform:uppercase;letter-spacing:.08em}
+.t9 .no{display:none}
+.t9 .nm{font-family:Fraunces;font-weight:600;font-size:17px}
+.t9 .tx{font-family:Inter;font-size:11px;color:#6b4426}
+.t9 .fab{background:#e0632b;color:#fff6e4;font-family:Fraunces;font-weight:600;border-radius:999px;font-size:16px;box-shadow:0 4px 0 #7a3b16}
+
+/* 10 HANKO */
+.t10{background:#f6f2e8;background-image:radial-gradient(rgba(120,100,60,.06) 1px,transparent 1.5px);background-size:9px 7px;color:#1a1a1a}
+.t10 .hd{padding-right:50px}
+.t10 .ttl{font-family:Mincho;font-weight:600;font-size:34px;letter-spacing:.02em}
+.t10 .hd:after{content:"型";position:absolute;right:0;top:0;width:42px;height:42px;border:2px solid #c8102e;color:#c8102e;font-size:26px;text-align:center;line-height:38px;border-radius:4px;transform:rotate(6deg);font-family:serif}
+.t10 .sub{font-family:Mincho;font-weight:600;font-size:11px;color:#888;letter-spacing:.15em}
+.t10 .tabs{gap:16px;border-bottom:1px solid #1a1a1a;padding-bottom:8px}
+.t10 .tab{font-family:Mincho;font-weight:600;font-size:13px;color:#999;padding:0}
+.t10 .tab.on{color:#c8102e}
+.t10 .cards{gap:0}
+.t10 .card{padding:14px 0 14px 30px;border-bottom:1px solid #d9d2c0}
+.t10 .cat{position:absolute;left:0;top:14px;writing-mode:vertical-rl;font-family:Mincho;font-weight:600;font-size:11px;letter-spacing:.2em;color:#c8102e}
+.t10 .no{font-family:Mincho;font-size:10px;color:#aaa}
+.t10 .meta{justify-content:flex-end}
+.t10 .img{height:96px;margin-bottom:10px;background:linear-gradient(180deg,#d9d2c0,#a39a85)}
+.t10 .nm{font-family:Mincho;font-weight:600;font-size:18px}
+.t10 .tx{font-family:Mincho;font-weight:600;font-size:11.5px;color:#555;line-height:1.7}
+.t10 .fab{left:auto;width:58px;height:58px;padding:0;line-height:56px;border-radius:50%;background:#c8102e;color:#f6f2e8;font-size:28px}
+.t10 .fab span{display:none}
+</style>
+</head>
+<body>
+<div class="page-h">
+  <h1>Patterns — 10 design directions</h1>
+  <p>Same app, same content. Pick a number.</p>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+var themes = [
+  ['Field Notebook','A researcher’s notebook: graph paper, typewriter text, taped photos, a red rubber-stamp button.'],
+  ['Card Catalog','An old library drawer: brass label, divider tabs, index cards with call numbers and a punched hole.'],
+  ['Swiss Poster','1960s Swiss typography: giant black headline, red accent, numbered rows on a strict grid.'],
+  ['Blueprint','An engineer’s drawing: blue sheet, white lines, dimension marks, every pattern a “part”.'],
+  ['Risograph Zine','A printed fanzine: pink and blue ink overprinting, halftone dots, slightly crooked cards.'],
+  ['Contact Sheet','A photographer’s film strip: sprocket holes, frame numbers, red grease-pencil circles.'],
+  ['Herbarium','A botanist’s collection: each pattern pinned like a pressed plant, with a specimen label.'],
+  ['Brutalist','Raw and loud: thick black borders, hard shadows, yellow highlighter, no softness at all.'],
+  ['70s Record Crate','Warm 1970s stripes: every pattern is a record sleeve with the vinyl sliding out.'],
+  ['Hanko','Japanese stationery: washi paper, ink lines, vertical labels and a red 型 (“pattern”) seal.']
+];
+var data = [
+  {cat:'YouTube', nm:'Open loop hook', tx:'Ask a question in the first 5 seconds and answer it only at the end.', img:1},
+  {cat:'Books', nm:'Rule of three', tx:'Group ideas in threes — people remember them better.', img:0},
+  {cat:'YouTube', nm:'Pattern interrupt', tx:'Change the shot, sound or pace every 7–10 seconds.', img:1}
+];
+var h = '';
+themes.forEach(function(t, i){
+  var n = i+1;
+  h += '<div class="item"><div class="phone t'+n+'"><div class="scr">';
+  h += '<div class="hd"><div class="ttl">Patterns</div><div class="sub">12 patterns · 4 classifications</div></div>';
+  h += '<div class="tabs"><span class="tab on">All</span><span class="tab">YouTube</span><span class="tab">Books</span><span class="tab">Other</span></div><div class="cards">';
+  data.forEach(function(d, k){
+    h += '<div class="card'+(d.img?'':' noimg')+'">'+(d.img?'<div class="img"></div>':'')+'<div class="meta"><span class="cat">'+d.cat+'</span><span class="no">'+(n===2?'YT-0'+(14-k):n===3?'0'+(k+1):n===6?'FRAME '+(24-k)+'A':'№ 0'+(k+1))+'</span></div><div class="nm">'+d.nm+'</div><div class="tx">'+d.tx+'</div>';
+    h += '<div class="x">SPECIMEN № 0'+(k+1)+'<br>Fam. '+d.cat+'<br>Coll. 11 Dec 2026</div></div>';
+  });
+  h += '</div><div class="fab">+<span> New pattern</span></div></div></div>';
+  h += '<div class="label"><b><i>'+n+'</i>'+t[0]+'</b><span>'+t[1]+'</span></div></div>';
+});
+document.getElementById('grid').innerHTML = h;
+</script>
+</body>
+</html>
