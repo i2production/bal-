@@ -161,13 +161,13 @@ textarea.fld{display:block;min-height:156px;resize:none;overflow:hidden;line-hei
     <button class="ok" id="saveBtn">Save</button>
   </div>
   <div class="sh-body">
-    <label class="l">Name</label>
+    <label class="l" for="fTitle">Name</label>
     <input class="fld" id="fTitle" placeholder="e.g. Open loop hook" autocomplete="off">
     <label class="l">Classification</label>
     <div class="chips" id="fCats"></div>
-    <label class="l">The pattern</label>
+    <label class="l" for="fText">The pattern</label>
     <textarea class="fld" id="fText" placeholder="What is it, how does it work, when to use it…"></textarea>
-    <label class="l">Source</label>
+    <label class="l" for="fSource">Source</label>
     <input class="fld" id="fSource" placeholder="Video, book + page, link…" autocomplete="off">
     <label class="l">Screenshots &amp; photos</label>
     <div class="photos" id="fPhotos"></div>
@@ -501,7 +501,7 @@ textarea.fld{display:block;min-height:156px;resize:none;overflow:hidden;line-hei
   /* ---------- menu, backup ---------- */
   $('menuBtn').addEventListener('click', function(){
     var n = 0; pats.forEach(function(p){ n += (p.photos||[]).length; });
-    $('stats').textContent = pats.length+' patterns · '+n+' photos · stored on this phone';
+    $('stats').textContent = pats.length+' patterns · '+n+' photos · stored on this phone · version 3';
     openSheet('menu');
   });
   $('mCats').addEventListener('click', function(){ renderCatList(); openSheet('cats'); });
