@@ -887,7 +887,9 @@
       migrateLegacy();
       window.addEventListener('hashchange', route);
       route(); updateBadge();
+      var sp = document.getElementById('splash'); if (sp) { sp.className = 'splash hide'; setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 400); }
     }, function (e) {
+      var sp2 = document.getElementById('splash'); if (sp2) sp2.parentNode.removeChild(sp2);
       showError(e.message + (location.protocol === 'file:' ? ' Откройте сайт через GitHub Pages, а не как файл.' : ''));
     });
   }
