@@ -1,0 +1,301 @@
+{
+ "code": "CRIM 101",
+ "mark": "Cr",
+ "title": "Criminology",
+ "subtitle": "Why crime happens, how we measure it, and how society responds.",
+ "description": "A first-year course in the scientific study of crime. You will learn how crime is defined and measured, the main theories that try to explain it, the main types of crime, the experience of victims, and how police, courts and prisons work. For understanding only.",
+ "color": "#a8323e",
+ "level": "Undergraduate, Year 1",
+ "language": "English (B2) with Russian key terms",
+ "years": [
+  {
+   "title": "Year 1",
+   "semesters": [
+    {
+     "title": "Semester 1",
+     "modules": [
+      {
+       "id": "m1",
+       "number": 1,
+       "title": "What is crime?",
+       "description": "How crime is defined, how it differs from deviance and harm, and how we try to count it.",
+       "lessons": [
+        {
+         "id": "crim-1-1",
+         "title": "What is crime? Four ways to define it",
+         "file": "lessons/crim-1-1.json"
+        },
+        {
+         "id": "crim-1-2",
+         "title": "Crime, deviance and social harm",
+         "file": null
+        },
+        {
+         "id": "crim-1-3",
+         "title": "Measuring crime: police-recorded statistics",
+         "file": null
+        },
+        {
+         "id": "crim-1-4",
+         "title": "Victim surveys, self-report studies and the dark figure",
+         "file": null
+        },
+        {
+         "id": "crim-1-5",
+         "title": "Comparing crime across countries",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m2",
+       "number": 2,
+       "title": "Classical and positivist theories",
+       "description": "The first scientific theories of crime: free will and deterrence versus biological causes.",
+       "lessons": [
+        {
+         "id": "crim-2-1",
+         "title": "Punishment before criminology",
+         "file": null
+        },
+        {
+         "id": "crim-2-2",
+         "title": "The classical school: Beccaria and Bentham",
+         "file": null
+        },
+        {
+         "id": "crim-2-3",
+         "title": "Rational choice and deterrence today",
+         "file": null
+        },
+        {
+         "id": "crim-2-4",
+         "title": "Biological positivism: Lombroso and his critics",
+         "file": null
+        },
+        {
+         "id": "crim-2-5",
+         "title": "From positivism to modern biosocial research",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m3",
+       "number": 3,
+       "title": "Sociological theories",
+       "description": "How society, neighbourhoods, learning and labels shape crime.",
+       "lessons": [
+        {
+         "id": "crim-3-1",
+         "title": "Durkheim and anomie",
+         "file": null
+        },
+        {
+         "id": "crim-3-2",
+         "title": "Strain theory: Merton and Agnew",
+         "file": null
+        },
+        {
+         "id": "crim-3-3",
+         "title": "The Chicago School and social disorganization",
+         "file": null
+        },
+        {
+         "id": "crim-3-4",
+         "title": "Social learning: Sutherland and Akers",
+         "file": null
+        },
+        {
+         "id": "crim-3-5",
+         "title": "Labeling theory: Lemert and Becker",
+         "file": null
+        },
+        {
+         "id": "crim-3-6",
+         "title": "Control theory: Hirschi",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m4",
+       "number": 4,
+       "title": "Psychology of offending",
+       "description": "What psychology can and cannot tell us about why individuals offend.",
+       "lessons": [
+        {
+         "id": "crim-4-1",
+         "title": "Personality and crime",
+         "file": null
+        },
+        {
+         "id": "crim-4-2",
+         "title": "Offending across the life course",
+         "file": null
+        },
+        {
+         "id": "crim-4-3",
+         "title": "Self-control, cognition and decision-making",
+         "file": null
+        },
+        {
+         "id": "crim-4-4",
+         "title": "Mental disorder and crime: myths and evidence",
+         "file": null
+        },
+        {
+         "id": "crim-4-5",
+         "title": "Psychopathy: concept and controversy",
+         "file": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Semester 2",
+     "modules": [
+      {
+       "id": "m5",
+       "number": 5,
+       "title": "Types of crime",
+       "description": "The main families of crime and what makes each one different.",
+       "lessons": [
+        {
+         "id": "crim-5-1",
+         "title": "Violent crime",
+         "file": null
+        },
+        {
+         "id": "crim-5-2",
+         "title": "Property crime",
+         "file": null
+        },
+        {
+         "id": "crim-5-3",
+         "title": "White-collar and corporate crime",
+         "file": null
+        },
+        {
+         "id": "crim-5-4",
+         "title": "Cybercrime",
+         "file": null
+        },
+        {
+         "id": "crim-5-5",
+         "title": "Organized crime",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m6",
+       "number": 6,
+       "title": "Victimology",
+       "description": "Who becomes a victim, what crime does to people, and how victims are treated.",
+       "lessons": [
+        {
+         "id": "crim-6-1",
+         "title": "What is victimology?",
+         "file": null
+        },
+        {
+         "id": "crim-6-2",
+         "title": "Lifestyle and routine activity theories",
+         "file": null
+        },
+        {
+         "id": "crim-6-3",
+         "title": "The impact of crime on victims",
+         "file": null
+        },
+        {
+         "id": "crim-6-4",
+         "title": "Victims in the justice system",
+         "file": null
+        },
+        {
+         "id": "crim-6-5",
+         "title": "Restorative justice",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m7",
+       "number": 7,
+       "title": "Police, courts, punishment and prison",
+       "description": "How the criminal justice system works and what punishment is for.",
+       "lessons": [
+        {
+         "id": "crim-7-1",
+         "title": "The criminal justice process",
+         "file": null
+        },
+        {
+         "id": "crim-7-2",
+         "title": "Policing: roles and models",
+         "file": null
+        },
+        {
+         "id": "crim-7-3",
+         "title": "Courts and sentencing",
+         "file": null
+        },
+        {
+         "id": "crim-7-4",
+         "title": "Theories of punishment",
+         "file": null
+        },
+        {
+         "id": "crim-7-5",
+         "title": "Prisons and rehabilitation",
+         "file": null
+        },
+        {
+         "id": "crim-7-6",
+         "title": "Reoffending and desistance",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m8",
+       "number": 8,
+       "title": "Prevention, research methods and ethics",
+       "description": "How criminologists study crime and what actually reduces it.",
+       "lessons": [
+        {
+         "id": "crim-8-1",
+         "title": "Situational crime prevention",
+         "file": null
+        },
+        {
+         "id": "crim-8-2",
+         "title": "Social and developmental prevention",
+         "file": null
+        },
+        {
+         "id": "crim-8-3",
+         "title": "Research methods in criminology",
+         "file": null
+        },
+        {
+         "id": "crim-8-4",
+         "title": "Ethics in criminological research",
+         "file": null
+        },
+        {
+         "id": "crim-8-5",
+         "title": "Evidence-based policy: what works?",
+         "file": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,405 @@
+{
+ "code": "PSYC 101",
+ "mark": "Ps",
+ "title": "Psychology",
+ "subtitle": "The science of behaviour and mental processes.",
+ "description": "A first-year introduction to psychology as a science: its history and methods, the brain, perception, learning and memory, thinking, development, emotion, personality, social behaviour, and psychological disorders and therapy.",
+ "color": "#4f55c9",
+ "level": "Undergraduate, Year 1",
+ "language": "English (B2) with Russian key terms",
+ "years": [
+  {
+   "title": "Year 1",
+   "semesters": [
+    {
+     "title": "Semester 1",
+     "modules": [
+      {
+       "id": "m1",
+       "number": 1,
+       "title": "Introduction and history",
+       "description": "What psychology is and how it grew from philosophy into a science.",
+       "lessons": [
+        {
+         "id": "psy-1-1",
+         "title": "What is psychology? From philosophy to science",
+         "file": "lessons/psy-1-1.json"
+        },
+        {
+         "id": "psy-1-2",
+         "title": "Early schools: structuralism and functionalism",
+         "file": null
+        },
+        {
+         "id": "psy-1-3",
+         "title": "Psychoanalysis, behaviourism and Gestalt",
+         "file": null
+        },
+        {
+         "id": "psy-1-4",
+         "title": "Humanism and the cognitive revolution",
+         "file": null
+        },
+        {
+         "id": "psy-1-5",
+         "title": "Modern perspectives and careers",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m2",
+       "number": 2,
+       "title": "Research methods and statistics",
+       "description": "How psychologists collect evidence and how to judge it.",
+       "lessons": [
+        {
+         "id": "psy-2-1",
+         "title": "The scientific method in psychology",
+         "file": null
+        },
+        {
+         "id": "psy-2-2",
+         "title": "Descriptive and correlational research",
+         "file": null
+        },
+        {
+         "id": "psy-2-3",
+         "title": "Experiments and causation",
+         "file": null
+        },
+        {
+         "id": "psy-2-4",
+         "title": "Basic statistics: describing data",
+         "file": null
+        },
+        {
+         "id": "psy-2-5",
+         "title": "Ethics in psychological research",
+         "file": null
+        },
+        {
+         "id": "psy-2-6",
+         "title": "The replication crisis and open science",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m3",
+       "number": 3,
+       "title": "Biological psychology and the brain",
+       "description": "Neurons, the nervous system, the brain and genes.",
+       "lessons": [
+        {
+         "id": "psy-3-1",
+         "title": "Neurons and neural communication",
+         "file": null
+        },
+        {
+         "id": "psy-3-2",
+         "title": "The nervous and endocrine systems",
+         "file": null
+        },
+        {
+         "id": "psy-3-3",
+         "title": "The structure of the brain",
+         "file": null
+        },
+        {
+         "id": "psy-3-4",
+         "title": "Methods for studying the brain",
+         "file": null
+        },
+        {
+         "id": "psy-3-5",
+         "title": "Genes, evolution and behaviour",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m4",
+       "number": 4,
+       "title": "Sensation, perception and consciousness",
+       "description": "How we take in the world, organise it, and experience it.",
+       "lessons": [
+        {
+         "id": "psy-4-1",
+         "title": "Sensation and thresholds",
+         "file": null
+        },
+        {
+         "id": "psy-4-2",
+         "title": "Vision and hearing",
+         "file": null
+        },
+        {
+         "id": "psy-4-3",
+         "title": "Perceptual organization and illusions",
+         "file": null
+        },
+        {
+         "id": "psy-4-4",
+         "title": "Sleep and dreams",
+         "file": null
+        },
+        {
+         "id": "psy-4-5",
+         "title": "Consciousness and altered states",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m5",
+       "number": 5,
+       "title": "Learning and memory",
+       "description": "How experience changes behaviour, and how memory works and fails.",
+       "lessons": [
+        {
+         "id": "psy-5-1",
+         "title": "Classical conditioning",
+         "file": null
+        },
+        {
+         "id": "psy-5-2",
+         "title": "Operant conditioning",
+         "file": null
+        },
+        {
+         "id": "psy-5-3",
+         "title": "Observational learning",
+         "file": null
+        },
+        {
+         "id": "psy-5-4",
+         "title": "How memory works",
+         "file": null
+        },
+        {
+         "id": "psy-5-5",
+         "title": "Forgetting and memory errors",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m6",
+       "number": 6,
+       "title": "Cognition, language and intelligence",
+       "description": "Thinking, problem solving, language and the measurement of intelligence.",
+       "lessons": [
+        {
+         "id": "psy-6-1",
+         "title": "Concepts and problem solving",
+         "file": null
+        },
+        {
+         "id": "psy-6-2",
+         "title": "Heuristics and biases",
+         "file": null
+        },
+        {
+         "id": "psy-6-3",
+         "title": "Language and its development",
+         "file": null
+        },
+        {
+         "id": "psy-6-4",
+         "title": "Theories of intelligence",
+         "file": null
+        },
+        {
+         "id": "psy-6-5",
+         "title": "Measuring intelligence: tests and debates",
+         "file": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Semester 2",
+     "modules": [
+      {
+       "id": "m7",
+       "number": 7,
+       "title": "Development across life",
+       "description": "How people change from before birth to old age.",
+       "lessons": [
+        {
+         "id": "psy-7-1",
+         "title": "Prenatal development and infancy",
+         "file": null
+        },
+        {
+         "id": "psy-7-2",
+         "title": "Cognitive development: Piaget and Vygotsky",
+         "file": null
+        },
+        {
+         "id": "psy-7-3",
+         "title": "Attachment and social development",
+         "file": null
+        },
+        {
+         "id": "psy-7-4",
+         "title": "Adolescence",
+         "file": null
+        },
+        {
+         "id": "psy-7-5",
+         "title": "Adulthood and ageing",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m8",
+       "number": 8,
+       "title": "Motivation and emotion",
+       "description": "What drives behaviour, what emotions are, and how stress affects health.",
+       "lessons": [
+        {
+         "id": "psy-8-1",
+         "title": "Theories of motivation",
+         "file": null
+        },
+        {
+         "id": "psy-8-2",
+         "title": "Biological motives: hunger, thirst and sleep",
+         "file": null
+        },
+        {
+         "id": "psy-8-3",
+         "title": "Theories of emotion",
+         "file": null
+        },
+        {
+         "id": "psy-8-4",
+         "title": "Stress and health",
+         "file": null
+        },
+        {
+         "id": "psy-8-5",
+         "title": "Positive psychology and well-being",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m9",
+       "number": 9,
+       "title": "Personality",
+       "description": "The main approaches to describing and explaining personality.",
+       "lessons": [
+        {
+         "id": "psy-9-1",
+         "title": "Psychodynamic approaches",
+         "file": null
+        },
+        {
+         "id": "psy-9-2",
+         "title": "Humanistic approaches",
+         "file": null
+        },
+        {
+         "id": "psy-9-3",
+         "title": "Trait theories and the Big Five",
+         "file": null
+        },
+        {
+         "id": "psy-9-4",
+         "title": "Social-cognitive approaches",
+         "file": null
+        },
+        {
+         "id": "psy-9-5",
+         "title": "Assessing personality",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m10",
+       "number": 10,
+       "title": "Social psychology",
+       "description": "How other people shape what we think, feel and do.",
+       "lessons": [
+        {
+         "id": "psy-10-1",
+         "title": "Attribution and social cognition",
+         "file": null
+        },
+        {
+         "id": "psy-10-2",
+         "title": "Attitudes and persuasion",
+         "file": null
+        },
+        {
+         "id": "psy-10-3",
+         "title": "Conformity and obedience",
+         "file": null
+        },
+        {
+         "id": "psy-10-4",
+         "title": "Groups and decision-making",
+         "file": null
+        },
+        {
+         "id": "psy-10-5",
+         "title": "Prejudice and discrimination",
+         "file": null
+        },
+        {
+         "id": "psy-10-6",
+         "title": "Attraction and helping behaviour",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m11",
+       "number": 11,
+       "title": "Abnormal psychology and therapy",
+       "description": "How psychological disorders are defined, classified and treated.",
+       "lessons": [
+        {
+         "id": "psy-11-1",
+         "title": "Defining and classifying disorders",
+         "file": null
+        },
+        {
+         "id": "psy-11-2",
+         "title": "Anxiety and related disorders",
+         "file": null
+        },
+        {
+         "id": "psy-11-3",
+         "title": "Mood disorders",
+         "file": null
+        },
+        {
+         "id": "psy-11-4",
+         "title": "Schizophrenia and psychotic disorders",
+         "file": null
+        },
+        {
+         "id": "psy-11-5",
+         "title": "Psychological therapies",
+         "file": null
+        },
+        {
+         "id": "psy-11-6",
+         "title": "Biomedical treatments and evaluating therapy",
+         "file": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "id": "anth-1-1",
+ "course": "anthropology",
+ "module": 1,
+ "title": "What is anthropology? The four fields",
+ "minutes": 25,
+ "objectives": [
+  "Define anthropology and explain in simple words what holism, cross-cultural comparison, ethnocentrism and cultural relativism mean.",
+  "Describe the four fields of US anthropology with an example of what each one studies, and explain how the British tradition is organised differently.",
+  "Explain what fieldwork and participant observation are, why Malinowski's Trobriand research mattered, and why the four-field model is debated today."
+ ],
+ "sections": [
+  {
+   "heading": "The study of humanity",
+   "paragraphs": [
+    "**Anthropology** is the study of humans. The free OpenStax textbook describes it as the study of humanity across time and space. The Royal Anthropological Institute in the UK uses an even shorter phrase: \"the study of humankind\".",
+    "OpenStax also explains why the subject is so wide. Humans developed flexible biological and social features. In different environments and different histories, these features produced a great **diversity of cultures**. So anthropologists study both biology and culture, past and present."
+   ]
+  },
+  {
+   "heading": "Three big ideas: a first look",
+   "paragraphs": [
+    "First, anthropologists use **holism**: looking at how all parts of life fit together, such as family, work, money, health and religion. For example, OpenStax connects infant mortality in rural Africa with mobile-money transfers, which let families pay for hospital care quickly. A health problem is also about money and technology.",
+    "Second, they use **cross-cultural comparison**: comparing many societies to see what is shared and what differs. To compare fairly, OpenStax says, we must set aside our personal values, \"at least temporarily\".",
+    "Third, they try to avoid **ethnocentrism**, the belief that your own culture is so superior that other cultures do not deserve attention. It grows out of **enculturation**, learning a culture, which all humans go through. The tool against it is **cultural relativism**: understanding a practice inside its own culture and holding back judgement for a time. Relativism is *not* moral approval. Lesson 2 explores these ideas in depth."
+   ]
+  },
+  {
+   "heading": "The four fields",
+   "paragraphs": [
+    "In the United States, anthropology is traditionally divided into four sub-fields. This is the **four-field approach**, and major US textbooks, including OpenStax, still follow it.",
+    "**Cultural (or social) anthropology** describes and tries to understand the wide variety of living cultures. Researchers usually do long-term **fieldwork** and then write an **ethnography**, a book or article about one culture. One example is Attiya Ahmad's research on South Asian domestic workers in Kuwait. **Biological anthropology** studies the origins, evolution and diversity of our species, using genetics, fossils and research on primates. **Forensic anthropology** applies these methods to solving crimes.",
+    "**Archaeology** studies the past through what people left behind: **artifacts** (human-made objects such as pottery and tools) and fossils. These show how environments and histories produced different cultures. **Linguistic anthropology** studies the role of language in cultural life: where language came from, how it shapes thought, and how it works as a tool of power. A linguistic anthropologist might ask, for example, why people switch languages at work."
+   ]
+  },
+  {
+   "heading": "Franz Boas and the American model",
+   "paragraphs": [
+    "The four-field model is usually credited to **Franz Boas**. Boas came to the United States in 1888. In 1902 he became head of the new anthropology department at Columbia University, which Columbia calls the first in the country. George W. Stocking Jr. called Boas the model's \"patron saint\", and also the first person to question it.",
+    "In the 19th century, \"armchair\" scholars such as Edward Tylor and Lewis Henry Morgan ranked all societies on one ladder, from \"savagery\" through \"barbarism\" to \"civilization\", with Victorian England at the top. This **unilineal evolution** is now rejected as ethnocentric and not supported by evidence. Boas argued that there is no single line of cultural evolution, and he criticised racialist pseudo-science.",
+    "Anthropology also grew up alongside European colonial expansion. Stereotypes from that time, such as picturing some peoples as \"primitive\", helped to justify their subjugation. Lesson 3 looks at this uncomfortable past."
+   ]
+  },
+  {
+   "heading": "Other traditions and the four-field debate",
+   "paragraphs": [
+    "Not every country organises anthropology this way. The Royal Anthropological Institute explains that in North America archaeology is a branch of anthropology, but \"in Britain, archaeology is considered as a separate sister discipline\". In Britain the core is **social anthropology** (or social and cultural anthropology), which studies social relations in the \"here and now\". The first-year course at the London School of Economics, for example, has no biology or archaeology units.",
+    "**Applied anthropology**, the use of anthropological knowledge and skills to solve real-world problems, is sometimes called a \"fifth sub-field\". Lesson 4 returns to it.",
+    "Does the four-field model still work? This is openly debated. In 1998 Stanford University split its anthropology department in two: Anthropological Sciences, and Cultural and Social Anthropology. One chair called the split \"really philosophical\". Later, Stanford reunited them. In 2005, Segal and Yanagisako edited *Unwrapping the Sacred Bundle*, a book openly critical of the four-field structure. Yet major US textbooks still use it."
+   ]
+  },
+  {
+   "heading": "Fieldwork: Malinowski in the Trobriand Islands",
+   "paragraphs": [
+    "Anthropology's best-known method is **fieldwork**: living for many months or years with the people you study and adopting local ways of life. Its classic model is **Bronisław Malinowski** (1884-1942), a Polish-born anthropologist at the London School of Economics.",
+    "Malinowski's main fieldwork was in the **Trobriand Islands**, coral islands that are now part of Papua New Guinea. He stayed there twice: from June 1915 to May 1916, and from October 1917 to October 1918. He lived among the islanders, learned to use their language well and watched the small events of daily life. This became known as **participant observation**: taking part in daily life while observing it carefully.",
+    "His book *Argonauts of the Western Pacific* (1922) secured his reputation as a scientist. It describes the **Kula**, in which shell necklaces and shell armbands travel in opposite directions around the islands. The Kula was not ordinary trade: it was about relationships and prestige. Later, his private diary, published in 1967, caused a minor scandal and helped prompt a crisis of conscience in anthropology. Module 2 looks at fieldwork in detail."
+   ]
+  }
+ ],
+ "keyTerms": [
+  {
+   "term": "Holism",
+   "ru": "холизм (холистический подход)",
+   "definition": "Studying how all parts of human life, such as family, economy, religion and health, are connected and together form one culture."
+  },
+  {
+   "term": "Ethnocentrism",
+   "ru": "этноцентризм",
+   "definition": "The belief that your own culture is so superior that other cultures do not deserve attention. Such people often think everyone should follow their culture's ways."
+  },
+  {
+   "term": "Cultural relativism",
+   "ru": "культурный релятивизм",
+   "definition": "A research method: understanding a practice inside its own culture while holding back judgement for a time. It is not moral approval."
+  },
+  {
+   "term": "Four-field approach",
+   "ru": "четырёхполевой подход",
+   "definition": "The North American way of dividing anthropology into cultural (social), biological, archaeological and linguistic anthropology."
+  },
+  {
+   "term": "Fieldwork",
+   "ru": "полевая работа (полевые исследования)",
+   "definition": "Research in which the anthropologist lives for months or years in the society they study and adopts local ways of life."
+  },
+  {
+   "term": "Participant observation",
+   "ru": "включённое наблюдение",
+   "definition": "The core fieldwork method: taking part in people's everyday life while carefully observing it. Linked above all to Malinowski."
+  },
+  {
+   "term": "Ethnography",
+   "ru": "этнография",
+   "definition": "A written book or article that describes one particular culture, usually based on fieldwork."
+  },
+  {
+   "term": "Applied anthropology",
+   "ru": "прикладная антропология",
+   "definition": "Using anthropological knowledge and skills to solve real-world problems; sometimes called the \"fifth sub-field\"."
+  }
+ ],
+ "caseStudy": {
+  "title": "\"Body Ritual among the Nacirema\" (Horace Miner, 1956)",
+  "paragraphs": [
+   "In June 1956, Horace Miner, an anthropologist at the University of Michigan, published a short article in the journal *American Anthropologist*: \"Body Ritual among the Nacirema\". In the serious style of an ethnography, it described a people with strange beliefs about the body. Their homes contain shrines with \"charm-boxes\" full of magical potions. They visit a \"holy-mouth-man\", and they believe that without the rituals of the mouth, their friends would leave them. At the end, Miner wonders how the Nacirema have survived so long under the burdens they put on themselves.",
+   "The article was not easy to publish. A general-interest magazine rejected it, and so did the outgoing editor of *American Anthropologist*. His successor, Walter Goldschmidt, accepted it. According to the scholar Mark Burde, it remained among the most-downloaded anthropology papers.",
+   "Here is the secret: \"Nacirema\" is \"American\" spelled backwards, and the holy-mouth-man is the dentist. Burde suggests that the satire targeted magazine adverts for breath mints and deodorant soap, and that Miner wanted to show that \"exotic\" cultures seem normal to their own members. Many later readers also saw it as a critique of how anthropologists write about \"others\". It is a lesson about ethnocentrism: our own customs feel natural, while other people's customs look strange."
+  ],
+  "question": "Before you learned the secret, what did you think of the Nacirema? What does your first reaction tell you about how easy it is to judge another culture from the outside?"
+ },
+ "quiz": [
+  {
+   "q": "An expert digs up broken pottery and old tools at an ancient village site to learn how people there lived. In the US model, which field is this?",
+   "options": [
+    {
+     "text": "Linguistic anthropology",
+     "why": "No. Linguistic anthropology studies language: where it came from, how it shapes thought and how it works as a tool of power."
+    },
+    {
+     "text": "Biological anthropology",
+     "why": "Not quite. Biological anthropologists also use fossils, but they study the origins, evolution and diversity of our species, not human-made objects."
+    },
+    {
+     "text": "Archaeology",
+     "why": "Correct. Archaeologists study artifacts, human-made objects such as pottery and tools, to understand how past cultures developed."
+    },
+    {
+     "text": "Cultural anthropology",
+     "why": "No. Cultural anthropologists usually study living people through long-term fieldwork and then write ethnographies."
+    }
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Which statement best describes cultural relativism as anthropologists use it?",
+   "options": [
+    {
+     "text": "Trying to understand a practice inside its own culture, while holding back judgement for a time",
+     "why": "Correct. OpenStax calls it a holistic analysis that requires the temporary suspension of judgement."
+    },
+    {
+     "text": "Accepting that every cultural practice is morally good",
+     "why": "No. Relativism is not moral approval. Anthropologists do not think that violent or exploitative practices are fine."
+    },
+    {
+     "text": "Ranking cultures from the simplest to the most advanced",
+     "why": "No. That was 19th-century unilineal evolution, which anthropologists now reject as ethnocentric."
+    },
+    {
+     "text": "Believing that your own culture is the best one",
+     "why": "No. That is ethnocentrism, the attitude that cultural relativism is meant to help us overcome."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which statement about the four-field model is the most accurate?",
+   "options": [
+    {
+     "text": "It is organised in the same way in every country.",
+     "why": "No. In Britain, social anthropology is the core and archaeology is a separate sister discipline."
+    },
+    {
+     "text": "Malinowski created it at the London School of Economics.",
+     "why": "No. The model belongs to the North American tradition and is usually credited to Franz Boas at Columbia. Malinowski is famous for fieldwork."
+    },
+    {
+     "text": "It disappeared after Stanford split its department in 1998.",
+     "why": "No. Stanford later joined its two departments again, and major US textbooks still use the four fields."
+    },
+    {
+     "text": "It is still standard in US textbooks, but scholars openly debate whether it still works.",
+     "why": "Correct. Stanford's 1998 split and Segal and Yanagisako's 2005 book show that the model is contested, even though textbooks still use it."
+    }
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Why did Malinowski's research in the Trobriand Islands become a model for later anthropologists?",
+   "options": [
+    {
+     "text": "He wrote about the islands without going there, using other people's reports.",
+     "why": "No. That is close to the 19th-century \"armchair\" style, which had no fieldwork evidence. Malinowski did the opposite."
+    },
+    {
+     "text": "He lived among the islanders for long periods, used their language and observed daily life.",
+     "why": "Correct. His two long stays (1915-16 and 1917-18) became the model for intensive fieldwork and participant observation."
+    },
+    {
+     "text": "He made one short visit of two weeks and used written questionnaires.",
+     "why": "No. He stayed twice for about a year each time: June 1915 to May 1916, and October 1917 to October 1918."
+    },
+    {
+     "text": "He placed the islanders on a ladder of stages below Victorian England.",
+     "why": "No. Ranking societies on one ladder was the idea of 19th-century evolutionists such as Tylor and Morgan, and it is now rejected."
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why did Horace Miner describe Americans as the \"Nacirema\", a people with strange body rituals?",
+   "options": [
+    {
+     "text": "To report a newly discovered tribe in North America",
+     "why": "No. \"Nacirema\" is \"American\" spelled backwards: the \"tribe\" was Miner's own society."
+    },
+    {
+     "text": "To prove that Americans are less civilised than other peoples",
+     "why": "No. The article does not rank cultures. Its point is that any culture can look strange when it is described from the outside."
+    },
+    {
+     "text": "To show that familiar habits look strange from outside, so \"exotic\" customs can seem normal to insiders",
+     "why": "Correct. By describing his own culture as an outsider would, Miner made readers notice their own ethnocentrism."
+    },
+    {
+     "text": "To advertise breath mints and deodorant soap",
+     "why": "No. The scholar Mark Burde suggests that the satire made fun of magazine adverts for these products. It did not promote them."
+    }
+   ],
+   "answer": 2
+  }
+ ],
+ "reflection": [
+  "Choose a familiar custom from your own society, for example a wedding tradition, the way guests are welcomed at home, or a habit at the dinner table. Describe it in 3-4 sentences as an outsider would, in the style of Miner's Nacirema. What looks strange when you describe it this way, and what does the custom really mean to the people who practise it?",
+  "The four-field model puts fossils, ancient objects, language and living cultures in one discipline. Do you think they belong together, or should some of them be separate, as archaeology is in Britain? Give one reason for each side."
+ ],
+ "summary": [
+  "**Anthropology** is the study of humanity across time and space: it looks at how biology and culture together produced the diversity of human cultures.",
+  "Its big ideas are **holism** and **cross-cultural comparison**. **Cultural relativism** is a method for overcoming **ethnocentrism**; it is not moral approval.",
+  "In the US, anthropology has four fields: cultural (social), biological, archaeology and linguistic. The model is usually credited to **Franz Boas** (Columbia, 1902). Applied anthropology is sometimes called a fifth sub-field.",
+  "In Britain, **social anthropology** is the core and archaeology is a separate discipline. The four-field model is debated: Stanford split its department in 1998, and Segal and Yanagisako criticised the model in 2005.",
+  "Malinowski's long fieldwork in the Trobriand Islands (1915-16 and 1917-18) made **participant observation** the model method. The 19th-century ladder from \"savagery\" to \"civilization\" is now rejected."
+ ],
+ "reading": [
+  {
+   "author": "Jennifer Hasty, David G. Lewis & Marjorie M. Snipes (senior contributing authors)",
+   "year": "2022",
+   "title": "Introduction to Anthropology (OpenStax)",
+   "note": "**Free online** and openly licensed. A modern four-field textbook; Chapter 1 covers this lesson and the next one."
+  },
+  {
+   "author": "John Monaghan & Peter Just",
+   "year": "2000",
+   "title": "Social and Cultural Anthropology: A Very Short Introduction",
+   "note": "Short and readable, with a social-anthropology angle. A good first book."
+  },
+  {
+   "author": "Thomas Hylland Eriksen",
+   "year": "2023",
+   "title": "Small Places, Large Issues: An Introduction to Social and Cultural Anthropology",
+   "note": "A widely used introduction to social and cultural anthropology (5th edition, Pluto Press, with new chapters on climate and medical anthropology)."
+  },
+  {
+   "author": "M. Engelke",
+   "year": "2017",
+   "title": "Think Like an Anthropologist",
+   "note": "A popular-style introduction on the LSE first-year reading list."
+  },
+  {
+   "author": "D. A. Segal & S. J. Yanagisako (eds.)",
+   "year": "2005",
+   "title": "Unwrapping the Sacred Bundle: Reflections on the Disciplining of Anthropology",
+   "note": "Advanced reading on the four-field debate (Duke University Press)."
+  },
+  {
+   "author": "Bronisław Malinowski",
+   "year": "1922",
+   "title": "Argonauts of the Western Pacific",
+   "note": "The classic fieldwork study of the Trobriand Islands and the Kula. Read a few pages to see how participant observation began."
+  }
+ ],
+ "sources": [
+  {
+   "label": "OpenStax, Introduction to Anthropology, 1.2 The Four-Field Approach",
+   "url": "https://openstax.org/books/introduction-anthropology/pages/1-2-the-four-field-approach-four-approaches-within-the-guiding-narrative"
+  },
+  {
+   "label": "OpenStax, Introduction to Anthropology, 1.6 Cross-Cultural Comparison and Cultural Relativism",
+   "url": "https://openstax.org/books/introduction-anthropology/pages/1-6-cross-cultural-comparison-and-cultural-relativism"
+  },
+  {
+   "label": "Royal Anthropological Institute, What is Anthropology?",
+   "url": "https://therai.org.uk/?p=5504"
+  },
+  {
+   "label": "Columbia Anthropology, Beginnings: The Boasian Legacy",
+   "url": "https://anthropology.columbia.edu/content/history"
+  },
+  {
+   "label": "Stanford Magazine, Together Again",
+   "url": "https://stanfordmag.org/contents/together-again-6592"
+  },
+  {
+   "label": "Encyclopedia.com (IESS), Malinowski, Bronislaw",
+   "url": "https://www.encyclopedia.com/social-sciences/applied-and-social-sciences-magazines/malinowski-bronislaw-0"
+  },
+  {
+   "label": "JSTOR Daily, The Long Life of the Nacirema",
+   "url": "https://daily.jstor.org/the-long-life-of-the-nacirema"
+  },
+  {
+   "label": "University of Memphis, What is Applied Anthropology?",
+   "url": "https://www.memphis.edu/anthropology/about/what_is_app_anth.php"
+  }
+ ]
+}

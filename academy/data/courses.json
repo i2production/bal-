@@ -1,0 +1,15 @@
+{
+ "courses": [
+  "criminology",
+  "psychology",
+  "anthropology"
+ ],
+ "comingSoon": [
+  "Mathematics",
+  "Physics",
+  "Economics",
+  "Philosophy",
+  "Sociology",
+  "Computer Science"
+ ]
+}

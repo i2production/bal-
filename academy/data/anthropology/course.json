@@ -1,0 +1,347 @@
+{
+ "code": "ANTH 101",
+ "mark": "An",
+ "title": "Anthropology",
+ "subtitle": "The study of humans: past and present, biology and culture.",
+ "description": "A first-year introduction to anthropology: the four fields, culture and fieldwork, human evolution, archaeology, language, kinship, economy and politics, religion, identity, and anthropology in a globalised world.",
+ "color": "#b8692a",
+ "level": "Undergraduate, Year 1",
+ "language": "English (B2) with Russian key terms",
+ "years": [
+  {
+   "title": "Year 1",
+   "semesters": [
+    {
+     "title": "Semester 1",
+     "modules": [
+      {
+       "id": "m1",
+       "number": 1,
+       "title": "What is anthropology?",
+       "description": "The discipline, its four fields, and its key ideas.",
+       "lessons": [
+        {
+         "id": "anth-1-1",
+         "title": "What is anthropology? The four fields",
+         "file": "lessons/anth-1-1.json"
+        },
+        {
+         "id": "anth-1-2",
+         "title": "Holism, comparison and cultural relativism",
+         "file": null
+        },
+        {
+         "id": "anth-1-3",
+         "title": "A short history of anthropology",
+         "file": null
+        },
+        {
+         "id": "anth-1-4",
+         "title": "Anthropology today: applied and public anthropology",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m2",
+       "number": 2,
+       "title": "Culture and fieldwork",
+       "description": "What culture is and how anthropologists study it up close.",
+       "lessons": [
+        {
+         "id": "anth-2-1",
+         "title": "What is culture?",
+         "file": null
+        },
+        {
+         "id": "anth-2-2",
+         "title": "Ethnography and participant observation",
+         "file": null
+        },
+        {
+         "id": "anth-2-3",
+         "title": "Emic and etic perspectives",
+         "file": null
+        },
+        {
+         "id": "anth-2-4",
+         "title": "Ethics in fieldwork",
+         "file": null
+        },
+        {
+         "id": "anth-2-5",
+         "title": "Writing culture: reflexivity",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m3",
+       "number": 3,
+       "title": "Human evolution and primates",
+       "description": "Where humans come from and what we share with other primates.",
+       "lessons": [
+        {
+         "id": "anth-3-1",
+         "title": "Evolution and natural selection",
+         "file": null
+        },
+        {
+         "id": "anth-3-2",
+         "title": "Primates: our closest relatives",
+         "file": null
+        },
+        {
+         "id": "anth-3-3",
+         "title": "Early hominins",
+         "file": null
+        },
+        {
+         "id": "anth-3-4",
+         "title": "The genus Homo",
+         "file": null
+        },
+        {
+         "id": "anth-3-5",
+         "title": "Modern humans and human variation",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m4",
+       "number": 4,
+       "title": "Archaeology and early societies",
+       "description": "How archaeologists read the past, from foragers to the first cities.",
+       "lessons": [
+        {
+         "id": "anth-4-1",
+         "title": "How archaeology works",
+         "file": null
+        },
+        {
+         "id": "anth-4-2",
+         "title": "Dating the past",
+         "file": null
+        },
+        {
+         "id": "anth-4-3",
+         "title": "Foragers of the Paleolithic",
+         "file": null
+        },
+        {
+         "id": "anth-4-4",
+         "title": "The Neolithic: farming and settled life",
+         "file": null
+        },
+        {
+         "id": "anth-4-5",
+         "title": "The first cities and states",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m5",
+       "number": 5,
+       "title": "Language and communication",
+       "description": "How language works and how it connects to thought and identity.",
+       "lessons": [
+        {
+         "id": "anth-5-1",
+         "title": "What makes human language special",
+         "file": null
+        },
+        {
+         "id": "anth-5-2",
+         "title": "The structure of language",
+         "file": null
+        },
+        {
+         "id": "anth-5-3",
+         "title": "Language and thought: the Sapir-Whorf idea",
+         "file": null
+        },
+        {
+         "id": "anth-5-4",
+         "title": "Language, power and identity",
+         "file": null
+        },
+        {
+         "id": "anth-5-5",
+         "title": "Endangered languages and revitalization",
+         "file": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Semester 2",
+     "modules": [
+      {
+       "id": "m6",
+       "number": 6,
+       "title": "Kinship, family and marriage",
+       "description": "How societies organise relatives, families and marriage.",
+       "lessons": [
+        {
+         "id": "anth-6-1",
+         "title": "Why kinship matters",
+         "file": null
+        },
+        {
+         "id": "anth-6-2",
+         "title": "Descent and kinship groups",
+         "file": null
+        },
+        {
+         "id": "anth-6-3",
+         "title": "Marriage across cultures",
+         "file": null
+        },
+        {
+         "id": "anth-6-4",
+         "title": "Family and household forms",
+         "file": null
+        },
+        {
+         "id": "anth-6-5",
+         "title": "New kinship studies",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m7",
+       "number": 7,
+       "title": "Economy, power and politics",
+       "description": "How people make a living, exchange things and organise power.",
+       "lessons": [
+        {
+         "id": "anth-7-1",
+         "title": "Subsistence strategies",
+         "file": null
+        },
+        {
+         "id": "anth-7-2",
+         "title": "Exchange: reciprocity, redistribution and markets",
+         "file": null
+        },
+        {
+         "id": "anth-7-3",
+         "title": "The gift: Mauss and the Kula",
+         "file": null
+        },
+        {
+         "id": "anth-7-4",
+         "title": "Political organization: from bands to states",
+         "file": null
+        },
+        {
+         "id": "anth-7-5",
+         "title": "Power, inequality and resistance",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m8",
+       "number": 8,
+       "title": "Religion, ritual and myth",
+       "description": "How anthropologists study belief, ritual and symbols.",
+       "lessons": [
+        {
+         "id": "anth-8-1",
+         "title": "Defining religion",
+         "file": null
+        },
+        {
+         "id": "anth-8-2",
+         "title": "Ritual and rites of passage",
+         "file": null
+        },
+        {
+         "id": "anth-8-3",
+         "title": "Myth and symbol",
+         "file": null
+        },
+        {
+         "id": "anth-8-4",
+         "title": "Magic, witchcraft and explanation",
+         "file": null
+        },
+        {
+         "id": "anth-8-5",
+         "title": "Religion in the modern world",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m9",
+       "number": 9,
+       "title": "Race, ethnicity and identity",
+       "description": "Why race is not a biological category, and how identities are made.",
+       "lessons": [
+        {
+         "id": "anth-9-1",
+         "title": "Race: biology and social reality",
+         "file": null
+        },
+        {
+         "id": "anth-9-2",
+         "title": "Ethnicity and nationalism",
+         "file": null
+        },
+        {
+         "id": "anth-9-3",
+         "title": "Gender across cultures",
+         "file": null
+        },
+        {
+         "id": "anth-9-4",
+         "title": "Identity and belonging",
+         "file": null
+        }
+       ]
+      },
+      {
+       "id": "m10",
+       "number": 10,
+       "title": "Globalization and modern anthropology",
+       "description": "Anthropology in a connected, unequal and changing world.",
+       "lessons": [
+        {
+         "id": "anth-10-1",
+         "title": "Colonialism and its legacies",
+         "file": null
+        },
+        {
+         "id": "anth-10-2",
+         "title": "Globalization and culture",
+         "file": null
+        },
+        {
+         "id": "anth-10-3",
+         "title": "Migration and diaspora",
+         "file": null
+        },
+        {
+         "id": "anth-10-4",
+         "title": "Anthropology of the digital world",
+         "file": null
+        },
+        {
+         "id": "anth-10-5",
+         "title": "Environment and the Anthropocene",
+         "file": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

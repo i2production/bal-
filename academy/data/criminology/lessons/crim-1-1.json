@@ -1,0 +1,307 @@
+{
+  "id": "crim-1-1",
+  "course": "criminology",
+  "module": 1,
+  "title": "What is crime? Four ways to define it",
+  "minutes": 25,
+  "objectives": [
+    "Explain the **legal definition** of crime, including **actus reus**, **mens rea** and the difference between **mala in se** and **mala prohibita**.",
+    "Compare four ways to define crime (legal, normative, labelling and harm) and say who decides what counts as crime in each one.",
+    "Use the case of US alcohol Prohibition to show how laws create and remove crimes, and explain why the definition we choose affects what gets counted."
+  ],
+  "sections": [
+    {
+      "heading": "Why the definition of crime matters",
+      "paragraphs": [
+        "Most people think the question “What is crime?” is easy: crime is something bad that gets punished. But **criminologists**, the people who study crime scientifically, do not agree on one definition. An act can be legal in one country and illegal in another, or a crime in one decade and legal in the next. Some very harmful acts are not crimes at all.",
+        "The definition of crime is not just a word game: it decides what criminologists study, what the police record and what governments try to control. This lesson gives you four **lenses** for looking at crime. Each one answers a simple question differently: **who decides what counts as crime?**"
+      ]
+    },
+    {
+      "heading": "Lens 1: crime is what the law forbids",
+      "paragraphs": [
+        "The most common answer is the **legal definition**. Claire Finkelstein, in the *Encyclopedia of Crime and Justice*, puts it simply: “A crime is an act proscribed by law and subject to punishment.” *Proscribed* means forbidden. A crime can also be an **omission**: a failure to act when the law gives you a duty to act.",
+        "Lawyers usually break a crime into parts. The first is the guilty act, called **actus reus**: the physical behaviour the law forbids. The second is the guilty mind, called **mens rea**: the mental state the law requires, such as criminal intent. Normally the act and the intent must exist at the same moment, which is called **concurrence**. Not every offence needs a guilty mind: the US Supreme Court has accepted that a legislature may create crimes with no mental element, called **strict liability** offences.",
+        "**Mala in se** (Latin for 'bad in themselves') are acts that are wrong by their nature, such as murder. **Mala prohibita** ('bad because forbidden') are acts that are wrong only because a law forbids them. Some legal philosophers find this line hard to apply.",
+        "The legal lens is clear and practical: it tells police and courts what to act on. But it changes whenever the law changes, and it cannot explain *why* some acts become crimes."
+      ]
+    },
+    {
+      "heading": "Lens 2: crime as breaking shared norms",
+      "paragraphs": [
+        "The sociologist **Émile Durkheim** looked at crime from society's point of view. In *The Rules of Sociological Method* he argued that crime is **normal**: “There is no society that is not confronted with the problem of criminality.” A society with no crime, he said, is impossible. Here *normal* means 'found in every society', not 'good'.",
+        "To explain this, Durkheim asked readers to imagine “a society of saints”, a community of almost perfect people. There, tiny faults would cause a scandal and be treated as crimes. So crime is not a fixed list of acts. It is defined by how a society **reacts** to behaviour that breaks its shared rules, or **norms**. His other example was Socrates: under Athenian law he was a criminal, yet his independent thinking helped prepare a new morality. Crime can even help a society change.",
+        "Durkheim's approach is often linked to a **consensus view**: laws reflect values that most people share. Other criminologists, especially in Marxist and critical criminology, take a **conflict view**: laws often reflect the interests of powerful groups. This debate is still open."
+      ]
+    },
+    {
+      "heading": "Lens 3: crime as a label",
+      "paragraphs": [
+        "In 1963 the sociologist **Howard S. Becker** published *Outsiders: Studies in the Sociology of Deviance*, a classic text of **labelling theory**. Becker wrote about **deviance**, which means breaking social rules, not only laws. Social groups, he argued, create deviance in two steps: they make rules, then apply them to particular people and label them as 'outsiders'.",
+        "So deviance is not a quality of the act itself. It is a result of other people's reaction. In Becker's famous words, “deviant behaviour is behaviour that people so label.” Criminologists apply this to crime: the same act may be punished or ignored, depending on who is noticed and who makes the rules.",
+        "This lens makes us ask *who* makes the rules and *who* gets labelled. But it is debated too. One critical question: can a label explain why a person broke a rule *before* anyone noticed?"
+      ]
+    },
+    {
+      "heading": "Lens 4: crime as harm",
+      "paragraphs": [
+        "The fourth lens starts from a different question: what really **hurts people**? In 2004, Paddy Hillyard, Christina Pantazis, Steve Tombs and Dave Gordon edited *Beyond Criminology: Taking Harm Seriously*. They argued that focusing only on crime and criminal law gives a “highly partial, biased and distorted view” of harm.",
+        "Many serious harms fall outside criminal law, such as harms caused by companies and states, deaths at work, and poverty, so a focus on crime leaves them out. For these authors, crime has no fixed reality; they even called it “a 'myth' of everyday life”.",
+        "This is often called the **social harm** approach, or **zemiology** (the study of harm). Its message is bold: “It is time to move beyond criminology and to begin to take harm seriously.” But harm is hard to define too: who decides which harms are serious enough to study?"
+      ]
+    },
+    {
+      "heading": "Putting the four lenses together",
+      "paragraphs": [
+        "You can line up the four lenses by asking who decides. In the legal lens, it is the **state**; in Durkheim's lens, **society's shared values**; in the labelling lens, the **people who make and apply rules**; in the harm lens, the **real damage** done to people. None of them is perfect, so it helps to use more than one.",
+        "The choice also affects numbers. Police statistics count only acts that the law calls crimes and that are reported and recorded, so harms outside the law never appear in them. Later in this module you will see how this shapes crime measurement."
+      ]
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Legal definition of crime",
+      "ru": "формально-юридическое определение преступления",
+      "definition": "Crime as an act, or a failure to act (**omission**), that the law forbids and punishes."
+    },
+    {
+      "term": "Actus reus",
+      "ru": "объективная сторона преступления (actus reus)",
+      "definition": "The guilty act: the physical behaviour (or omission) that the law forbids."
+    },
+    {
+      "term": "Mens rea",
+      "ru": "субъективная сторона, вина (mens rea)",
+      "definition": "The guilty mind: the mental state the law requires for a crime, such as criminal intent. **Strict liability** offences do not need it."
+    },
+    {
+      "term": "Mala in se",
+      "ru": "mala in se — деяния, преступные по своей природе («зло само по себе»)",
+      "definition": "Acts that are seen as wrong in themselves, such as murder."
+    },
+    {
+      "term": "Mala prohibita",
+      "ru": "mala prohibita — деяния, преступные лишь в силу запрета («зло, потому что запрещено»)",
+      "definition": "Acts that are wrong only because a law forbids them, such as selling alcohol during US Prohibition."
+    },
+    {
+      "term": "Normality of crime",
+      "ru": "нормальность преступности (концепция Э. Дюркгейма)",
+      "definition": "Durkheim's idea that crime exists in every society and is defined by how a society reacts to behaviour, not by the act itself."
+    },
+    {
+      "term": "Labelling theory",
+      "ru": "теория стигматизации (теория «навешивания ярлыков»)",
+      "definition": "The view, linked to Howard S. Becker, that deviance is created when other people make rules and apply them, as labels, to particular people."
+    },
+    {
+      "term": "Social harm approach (zemiology)",
+      "ru": "земиология (подход с позиции социального вреда)",
+      "definition": "The view that criminology should study all serious harms, such as poverty or deaths at work, not only the acts that the law calls crimes."
+    }
+  ],
+  "caseStudy": {
+    "title": "US alcohol Prohibition (1920–1933): a law that made and unmade a crime",
+    "paragraphs": [
+      "In the United States, the **18th Amendment** to the Constitution banned “the manufacture, sale, or transportation of intoxicating liquors” as drinks, and also their import and export. Congress proposed it on 18 December 1917, it was ratified on 16 January 1919, and it took effect one year later, on **17 January 1920**. Congress had already passed the **Volstead Act** (the National Prohibition Act) on 28 October 1919, over President Woodrow Wilson's veto. The Act, named after Representative Andrew John Volstead of Minnesota, defined 'intoxicating liquors' as drinks with 0.5% alcohol by volume or more, so even beer and light wine were included.",
+      "Interestingly, the Volstead Act did not specifically ban drinking or buying alcohol, and people could keep drinks they had acquired legally. Making, selling and transporting alcohol were the main crimes. Enforcement did little more than “slow the flow of booze”. In cities, drinking was widely tolerated in illegal bars called 'speakeasies'. Organised crime grew: bootleggers (illegal alcohol suppliers) such as Al Capone of Chicago built criminal empires from illegal distribution. Governments also lost billions in tax revenue.",
+      "Prohibition did not fully enforce sobriety, it cost billions, and it quickly lost popular support in the early 1930s. On **5 December 1933**, Utah became the 36th state to ratify the **21st Amendment**, reaching the three-quarters of states needed, and Prohibition ended after almost 14 years. Selling an alcoholic drink was banned by national law in 1925, but that national ban was gone by 1934. The act was the same; only the law changed. This makes Prohibition a classic example of **mala prohibita**, and it shows that the borders of crime move over time."
+    ],
+    "question": "Was selling alcohol in 1925 “really” a crime? Answer using at least two of the four lenses. Did the law reduce harm, or did it create new harms, such as organised crime?"
+  },
+  "quiz": [
+    {
+      "q": "Dana leaves a café with an umbrella that looks exactly like her own. She honestly believes it is hers, but it belongs to someone else. Using the elements of a crime from this lesson, which element is most clearly in doubt?",
+      "options": [
+        {
+          "text": "Actus reus (the guilty act)",
+          "why": "The physical act is there: Dana did take the umbrella. The problem is not what she did but what was in her mind."
+        },
+        {
+          "text": "Mens rea (the guilty mind)",
+          "why": "Dana honestly thought the umbrella was hers, so the mental state the law usually requires, such as criminal intent, seems to be missing."
+        },
+        {
+          "text": "Omission (a failure to act)",
+          "why": "An omission is a failure to act when the law gives you a duty to act. Dana did act, so this element does not describe her case."
+        },
+        {
+          "text": "Concurrence (act and intent at the same moment)",
+          "why": "Concurrence only becomes a question when there is both a guilty act and a guilty mind. Here the deeper problem is that the guilty mind seems to be absent."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which example best fits the idea of **mala prohibita**?",
+      "options": [
+        {
+          "text": "Killing another person on purpose",
+          "why": "Killing on purpose is usually seen as wrong in itself, so it is a typical example of mala in se, not mala prohibita."
+        },
+        {
+          "text": "Seriously injuring someone in a fight",
+          "why": "Hurting another person is usually treated as wrong by its nature, which puts it closer to mala in se."
+        },
+        {
+          "text": "An act that harms nobody and that no law forbids",
+          "why": "Mala prohibita are acts that a law forbids. If no law forbids the act, it is not a crime at all under the legal definition."
+        },
+        {
+          "text": "Selling beer in the USA in 1925, during Prohibition",
+          "why": "Selling beer was a crime then only because the Volstead Act banned drinks with 0.5% alcohol or more. The act itself did not change; only the law did."
+        }
+      ],
+      "answer": 3
+    },
+    {
+      "q": "What is the main point of Durkheim's “society of saints” example?",
+      "options": [
+        {
+          "text": "Crime depends on how a society reacts, so even a community of almost perfect people would still have crimes.",
+          "why": "In a society of saints, small faults would cause a scandal and be treated as crimes. This shows that crime is defined by the reaction, not by a fixed list of acts."
+        },
+        {
+          "text": "Very moral people never break rules, so in such a society crime would disappear.",
+          "why": "Durkheim argued the opposite. He said a society with no crime is impossible, because people would simply start treating smaller faults as crimes."
+        },
+        {
+          "text": "Only religious societies are able to control crime.",
+          "why": "The example is not about religion. 'Saints' here simply means people who behave almost perfectly."
+        },
+        {
+          "text": "Crime is always harmful, so every society must remove it completely.",
+          "why": "Durkheim called crime normal, and his Socrates example shows that crime can even help a society change. He did not claim that a crime-free society is possible."
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Two students write graffiti on a school wall. Teachers catch one of them, call him a “vandal” in front of everyone and punish him. Nobody finds out about the other. How would Becker's labelling view describe this?",
+      "options": [
+        {
+          "text": "Both students are equally deviant, because the act itself is deviant.",
+          "why": "For Becker, deviance is not a quality of the act. The two acts are the same, but only one student had a rule applied to him."
+        },
+        {
+          "text": "The caught student is deviant because he had a guilty mind (mens rea).",
+          "why": "Mens rea belongs to the legal lens. Becker focuses on how other people react, not on the person's state of mind."
+        },
+        {
+          "text": "Only the caught student has been made 'deviant', because other people applied a rule and a label to him.",
+          "why": "Becker said that deviant behaviour is “behaviour that people so label”. The label, not the act alone, creates the deviance."
+        },
+        {
+          "text": "Neither student is deviant, because graffiti is mala prohibita.",
+          "why": "Mala in se and mala prohibita are legal categories. They do not decide whether other people label someone as deviant."
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which situation would the **social harm** approach (zemiology) say a purely legal definition of crime is most likely to miss?",
+      "options": [
+        {
+          "text": "A burglary that the victim reports to the police",
+          "why": "Burglary is already a crime in law, so the legal lens already includes it."
+        },
+        {
+          "text": "Deaths at work or damage caused by poverty that break no criminal law",
+          "why": "Hillyard and colleagues argued that many serious harms, such as deaths at work and poverty, fall outside criminal law, so a legal focus gives only a partial view."
+        },
+        {
+          "text": "Selling beer during US Prohibition",
+          "why": "This was a crime in law at the time, so the legal lens did not miss it. A harm approach might ask whether it was truly harmful, but that is a different question."
+        },
+        {
+          "text": "A crime that the police forgot to record",
+          "why": "This is still a crime under the legal definition. The problem here is counting, not defining."
+        }
+      ],
+      "answer": 1
+    }
+  ],
+  "reflection": [
+    "Think about Kazakhstan or another country you know. Can you name a behaviour that many people see as harmful but that is not a crime, or one that is a crime but that many people do not see as wrong? Which of the four lenses explains it best, and why?",
+    "Durkheim said that a society without crime is impossible. Do you agree? Use his “society of saints” idea and one example of your own in your answer."
+  ],
+  "summary": [
+    "There is no single definition of crime. Each lens gives a different answer to the question: **who decides what counts as crime?**",
+    "**Legal lens:** a crime is an act or omission that the law forbids and punishes, usually with a guilty act (**actus reus**) and a guilty mind (**mens rea**). Some acts are **mala in se**; others are only **mala prohibita**.",
+    "**Normative lens (Durkheim):** crime is normal and exists in every society; it is defined by how a society reacts. Consensus and conflict views disagree about whose values the law reflects.",
+    "**Labelling lens (Becker):** deviance is created when groups make rules and apply them to particular people; it is “behaviour that people so label”.",
+    "**Harm lens (Hillyard and colleagues):** a focus on criminal law gives a partial view, because many serious harms are not crimes. As Prohibition shows, laws create and remove crimes, and the definition we use shapes what gets counted."
+  ],
+  "reading": [
+    {
+      "author": "Tim Newburn",
+      "year": "",
+      "title": "Criminology",
+      "note": "A major UK textbook (Routledge). Chapter 1, 'Understanding crime and criminology', matches this lesson. Routledge now lists a 4th edition."
+    },
+    {
+      "author": "Larry J. Siegel",
+      "year": "2018",
+      "title": "Criminology: Theories, Patterns and Typologies (13th edition)",
+      "note": "A main US textbook (Cengage). Chapter 1, 'Crime and Criminology', covers the same ground."
+    },
+    {
+      "author": "Alison Liebling, Shadd Maruna and Lesley McAra (eds)",
+      "year": "2023",
+      "title": "The Oxford Handbook of Criminology (7th edition)",
+      "note": "An advanced reference (Oxford University Press) with more than 85 contributors. Keep it for deeper reading later."
+    },
+    {
+      "author": "Émile Durkheim",
+      "year": "",
+      "title": "The Rules of Sociological Method",
+      "note": "The source of the 'normality of crime' argument. Start with the short excerpt known as 'The Normality of Crime'."
+    },
+    {
+      "author": "Howard S. Becker",
+      "year": "1963",
+      "title": "Outsiders: Studies in the Sociology of Deviance",
+      "note": "The classic labelling text. The current edition (Free Press, 2018) adds a new essay by the author."
+    },
+    {
+      "author": "Paddy Hillyard, Christina Pantazis, Steve Tombs and Dave Gordon (eds)",
+      "year": "2004",
+      "title": "Beyond Criminology: Taking Harm Seriously",
+      "note": "The key book for the social harm lens (Pluto Press)."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Claire Finkelstein, “Crime: Definition”, Encyclopedia of Crime and Justice (Encyclopedia.com)",
+      "url": "https://encyclopedia.com/law/legal-and-political-magazines/crime-definition"
+    },
+    {
+      "label": "Saylor Academy, Criminal Law, Ch. 4 “The Elements of a Crime”",
+      "url": "https://saylordotorg.github.io/text_criminal-law/s08-the-elements-of-a-crime.html"
+    },
+    {
+      "label": "Émile Durkheim, “The Normality of Crime” (excerpt, PDF)",
+      "url": "https://blogs.adams.edu/stephanie-hilwig/files/2020/01/Durkheim-The-Normality-of-Crime.pdf"
+    },
+    {
+      "label": "OpenLearn, “Discovering disorder: young people and delinquency”, section 3.1 (Becker)",
+      "url": "https://www.open.edu/openlearn/society-politics-law/discovering-disorder-young-people-and-delinquency/content-section-3.1"
+    },
+    {
+      "label": "tutor2u, “Classic Texts: Howard Becker – Outsiders (1963)”",
+      "url": "https://tutor2u.net/sociology/reference/classic-texts-howard-becker-outsiders-1963"
+    },
+    {
+      "label": "Hillyard et al., Beyond Criminology: Taking Harm Seriously (Everand listing)",
+      "url": "https://www.everand.com/book/315896869/Beyond-Criminology-Taking-Harm-Seriously"
+    },
+    {
+      "label": "Cornell LII, Constitution Annotated: Overview of the Eighteenth Amendment",
+      "url": "https://www.law.cornell.edu/constitution-conan/amendment-18/overview-of-eighteenth-amendment-prohibition-of-liquor"
+    },
+    {
+      "label": "HISTORY.com, “Prohibition ends” (This Day in History, 5 December)",
+      "url": "https://www.history.com/this-day-in-history/December-5/prohibition-ends"
+    }
+  ]
+}
