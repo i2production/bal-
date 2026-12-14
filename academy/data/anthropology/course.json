@@ -1,341 +1,4010 @@
 {
- "code": "ANTH 101",
- "mark": "An",
- "title": "Anthropology",
- "subtitle": "The study of humans: past and present, biology and culture.",
- "description": "A first-year introduction to anthropology: the four fields, culture and fieldwork, human evolution, archaeology, language, kinship, economy and politics, religion, identity, and anthropology in a globalised world.",
+ "code": "ANTH",
+ "mark": "Ан",
+ "title": "Антропология",
+ "subtitle": "Наука о человеке: прошлое и настоящее, биология и культура.",
+ "description": "Полная программа по антропологии по образцу ведущих университетов мира: бакалавриат, магистратура и докторантура. Четыре области антропологии, культура и полевая работа, эволюция человека, археология, язык, родство, экономика и власть, религия, идентичность и глобализация.",
  "color": "#b8692a",
- "level": "Undergraduate, Year 1",
- "language": "English (B2) with Russian key terms",
- "years": [
+ "level": "Бакалавриат · Магистратура · PhD",
+ "language": "ru",
+ "levels": [
   {
-   "title": "Year 1",
-   "semesters": [
+   "title": "Бакалавриат",
+   "description": "Базовая подготовка по всем областям антропологии — социально-культурной, биологической, археологии и лингвистической антропологии: классическая и современная теория, этнографические методы, тематические и региональные курсы. Программа рассчитана на четыре года по образцу шотландских и американских университетов и завершается выпускной работой.",
+   "years": [
     {
-     "title": "Semester 1",
-     "modules": [
+     "title": "1 курс",
+     "semesters": [
       {
-       "id": "m1",
-       "number": 1,
-       "title": "What is anthropology?",
-       "description": "The discipline, its four fields, and its key ideas.",
-       "lessons": [
+       "title": "1 семестр",
+       "modules": [
         {
-         "id": "anth-1-1",
-         "title": "What is anthropology? The four fields",
-         "file": "lessons/anth-1-1.json"
+         "id": "m1",
+         "number": 1,
+         "title": "Введение в антропологию",
+         "kind": "обязательная",
+         "basedOn": "Chicago, Berkeley, Oxford",
+         "description": "Обзорный курс о четырёх областях антропологии и главных темах науки о человеке.",
+         "lessons": [
+          {
+           "id": "anth-m1-1",
+           "title": "Что такое антропология? Четыре области",
+           "file": "lessons/anth-m1-1.json",
+           "legacy": "anth-1-1"
+          },
+          {
+           "id": "anth-m1-2",
+           "title": "Методы: полевая работа и археологические исследования",
+           "file": null
+          },
+          {
+           "id": "anth-m1-3",
+           "title": "Понятие культуры и теории культурных изменений",
+           "file": null
+          },
+          {
+           "id": "anth-m1-4",
+           "title": "Биологическая эволюция и ранние свидетельства о человеке",
+           "file": null
+          },
+          {
+           "id": "anth-m1-5",
+           "title": "Эволюция рода людей и появление нашего вида",
+           "file": null
+          },
+          {
+           "id": "anth-m1-6",
+           "title": "Язык и коммуникация",
+           "file": null
+          },
+          {
+           "id": "anth-m1-7",
+           "title": "Труд, жизнь и ценность: экономическая антропология",
+           "file": null
+          },
+          {
+           "id": "anth-m1-8",
+           "title": "Власть, авторитет и решения: политическая антропология",
+           "file": null
+          },
+          {
+           "id": "anth-m1-9",
+           "title": "Социальное неравенство и его формы",
+           "file": null
+          },
+          {
+           "id": "anth-m1-10",
+           "title": "Родство и семья",
+           "file": null
+          },
+          {
+           "id": "anth-m1-11",
+           "title": "Гендер и сексуальность",
+           "file": null
+          },
+          {
+           "id": "anth-m1-12",
+           "title": "Религия и культура",
+           "file": null
+          },
+          {
+           "id": "anth-m1-13",
+           "title": "Медицина, еда, медиа, искусство и спорт: обзор",
+           "file": null
+          },
+          {
+           "id": "anth-m1-14",
+           "title": "Миграция, коренные народы и антропология на практике",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-1-2",
-         "title": "Holism, comparison and cultural relativism",
-         "file": null
+         "id": "m2",
+         "number": 2,
+         "title": "Введение в социальную и культурную антропологию",
+         "kind": "обязательная",
+         "basedOn": "Cambridge, LSE, UCL, Edinburgh, SOAS",
+         "description": "Как социальные антропологи изучают человека в обществе через сравнение, полевую работу и ключевые темы дисциплины.",
+         "lessons": [
+          {
+           "id": "anth-m2-1",
+           "title": "Сравнение и контекст: что изучает социальная антропология",
+           "file": null
+          },
+          {
+           "id": "anth-m2-2",
+           "title": "Полевая работа и этнография: первое знакомство",
+           "file": null
+          },
+          {
+           "id": "anth-m2-3",
+           "title": "Социальная личность: человек и общество",
+           "file": null
+          },
+          {
+           "id": "anth-m2-4",
+           "title": "Локальная организация и социальная структура",
+           "file": null
+          },
+          {
+           "id": "anth-m2-5",
+           "title": "Родство по происхождению, брак и родственность",
+           "file": null
+          },
+          {
+           "id": "anth-m2-6",
+           "title": "Социальная дифференциация: гендер и возраст",
+           "file": null
+          },
+          {
+           "id": "anth-m2-7",
+           "title": "Социальная дифференциация: каста и класс",
+           "file": null
+          },
+          {
+           "id": "anth-m2-8",
+           "title": "Религия, ритуал и символизм",
+           "file": null
+          },
+          {
+           "id": "anth-m2-9",
+           "title": "Язык, мышление и познание",
+           "file": null
+          },
+          {
+           "id": "anth-m2-10",
+           "title": "Политика, власть, этничность и национализм",
+           "file": null
+          },
+          {
+           "id": "anth-m2-11",
+           "title": "Обмен, дар (Мосс), производство и технологии",
+           "file": null
+          },
+          {
+           "id": "anth-m2-12",
+           "title": "Человечество и биосфера; изменение климата",
+           "file": null
+          },
+          {
+           "id": "anth-m2-13",
+           "title": "Глобализация и её парадоксы",
+           "file": null
+          },
+          {
+           "id": "anth-m2-14",
+           "title": "Антропология сегодня: протест, инфраструктура, пандемии, конспирология",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-1-3",
-         "title": "A short history of anthropology",
-         "file": null
-        },
-        {
-         "id": "anth-1-4",
-         "title": "Anthropology today: applied and public anthropology",
-         "file": null
+         "id": "m3",
+         "number": 3,
+         "title": "Введение в биологическую антропологию",
+         "kind": "обязательная",
+         "basedOn": "UCL, Berkeley, Cambridge, Oxford, Michigan",
+         "description": "Человек как биологический вид: эволюция, генетика, приматы, ископаемые предки и изменчивость современных людей.",
+         "lessons": [
+          {
+           "id": "anth-m3-1",
+           "title": "Что изучает биологическая антропология",
+           "file": null
+          },
+          {
+           "id": "anth-m3-2",
+           "title": "История эволюционной мысли: Дарвин и после",
+           "file": null
+          },
+          {
+           "id": "anth-m3-3",
+           "title": "Молекулярная биология и генетика",
+           "file": null
+          },
+          {
+           "id": "anth-m3-4",
+           "title": "Движущие силы эволюции",
+           "file": null
+          },
+          {
+           "id": "anth-m3-5",
+           "title": "Знакомство с современными приматами",
+           "file": null
+          },
+          {
+           "id": "anth-m3-6",
+           "title": "Экология и поведение приматов",
+           "file": null
+          },
+          {
+           "id": "anth-m3-7",
+           "title": "«Камни и кости»: как изучают ископаемую летопись",
+           "file": null
+          },
+          {
+           "id": "anth-m3-8",
+           "title": "Эволюция приматов: основные этапы",
+           "file": null
+          },
+          {
+           "id": "anth-m3-9",
+           "title": "Ранние гоминины: первые предки человека",
+           "file": null
+          },
+          {
+           "id": "anth-m3-10",
+           "title": "Ранние и архаичные представители рода людей",
+           "file": null
+          },
+          {
+           "id": "anth-m3-11",
+           "title": "Анатомически современный человек",
+           "file": null
+          },
+          {
+           "id": "anth-m3-12",
+           "title": "Раса и изменчивость человека; адаптация",
+           "file": null
+          },
+          {
+           "id": "anth-m3-13",
+           "title": "Жизненный цикл, здоровье и биология человека",
+           "file": null
+          },
+          {
+           "id": "anth-m3-14",
+           "title": "Введение в судебную антропологию",
+           "file": null
+          }
+         ]
         }
        ]
       },
       {
-       "id": "m2",
-       "number": 2,
-       "title": "Culture and fieldwork",
-       "description": "What culture is and how anthropologists study it up close.",
-       "lessons": [
+       "title": "2 семестр",
+       "modules": [
         {
-         "id": "anth-2-1",
-         "title": "What is culture?",
-         "file": null
+         "id": "m4",
+         "number": 4,
+         "title": "Введение в археологию (мировая археология)",
+         "kind": "обязательная",
+         "basedOn": "Oxford, Berkeley, Harvard",
+         "description": "Как археологи находят, датируют и интерпретируют следы прошлых обществ.",
+         "lessons": [
+          {
+           "id": "anth-m4-1",
+           "title": "Искатели прошлого: история археологии",
+           "file": null
+          },
+          {
+           "id": "anth-m4-2",
+           "title": "Что сохранилось? Формирование археологических источников",
+           "file": null
+          },
+          {
+           "id": "anth-m4-3",
+           "title": "Где искать? Разведки и раскопки",
+           "file": null
+          },
+          {
+           "id": "anth-m4-4",
+           "title": "Когда? Относительное и абсолютное датирование",
+           "file": null
+          },
+          {
+           "id": "anth-m4-5",
+           "title": "Как были устроены древние общества?",
+           "file": null
+          },
+          {
+           "id": "anth-m4-6",
+           "title": "Археология окружающей среды",
+           "file": null
+          },
+          {
+           "id": "anth-m4-7",
+           "title": "Что ели люди? Хозяйство и питание",
+           "file": null
+          },
+          {
+           "id": "anth-m4-8",
+           "title": "Технологии: как делали и использовали орудия",
+           "file": null
+          },
+          {
+           "id": "anth-m4-9",
+           "title": "Торговля и обмен в древности",
+           "file": null
+          },
+          {
+           "id": "anth-m4-10",
+           "title": "Когнитивная археология: как мыслили люди прошлого",
+           "file": null
+          },
+          {
+           "id": "anth-m4-11",
+           "title": "Биоархеология: люди по их останкам",
+           "file": null
+          },
+          {
+           "id": "anth-m4-12",
+           "title": "Объяснение изменений во времени",
+           "file": null
+          },
+          {
+           "id": "anth-m4-13",
+           "title": "Чьё это прошлое? Псевдоархеология, собственность и наследие",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-2-2",
-         "title": "Ethnography and participant observation",
-         "file": null
+         "id": "m5",
+         "number": 5,
+         "title": "История антропологической мысли (классическая теория)",
+         "kind": "обязательная",
+         "basedOn": "LSE, Cambridge, Oxford, Berkeley, SOAS",
+         "description": "Основные школы и авторы классической антропологии от эволюционизма до теории практики.",
+         "lessons": [
+          {
+           "id": "anth-m5-1",
+           "title": "Как мыслят антропологи: понятия, загадки, теории",
+           "file": null
+          },
+          {
+           "id": "anth-m5-2",
+           "title": "Эволюционизм XIX века и идея «прогресса»",
+           "file": null
+          },
+          {
+           "id": "anth-m5-3",
+           "title": "Боас и культурный релятивизм",
+           "file": null
+          },
+          {
+           "id": "anth-m5-4",
+           "title": "Малиновский и рождение полевой работы",
+           "file": null
+          },
+          {
+           "id": "anth-m5-5",
+           "title": "Дюркгейм и социологическая традиция",
+           "file": null
+          },
+          {
+           "id": "anth-m5-6",
+           "title": "Функционализм и структурный функционализм Радклифф-Брауна",
+           "file": null
+          },
+          {
+           "id": "anth-m5-7",
+           "title": "Эванс-Причард, «Нуэры» и сегментарные линиджи",
+           "file": null
+          },
+          {
+           "id": "anth-m5-8",
+           "title": "Мосс и «Очерк о даре»",
+           "file": null
+          },
+          {
+           "id": "anth-m5-9",
+           "title": "Структурализм Клода Леви-Стросса",
+           "file": null
+          },
+          {
+           "id": "anth-m5-10",
+           "title": "Мэри Дуглас: «Чистота и опасность»",
+           "file": null
+          },
+          {
+           "id": "anth-m5-11",
+           "title": "Интерпретативная антропология Клиффорда Гирца",
+           "file": null
+          },
+          {
+           "id": "anth-m5-12",
+           "title": "«Писать культуру», Саид и кризис репрезентации",
+           "file": null
+          },
+          {
+           "id": "anth-m5-13",
+           "title": "Теория практики Пьера Бурдьё",
+           "file": null
+          },
+          {
+           "id": "anth-m5-14",
+           "title": "Одна этнография, все теории: «Время цыган» Стюарта",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-2-3",
-         "title": "Emic and etic perspectives",
-         "file": null
-        },
-        {
-         "id": "anth-2-4",
-         "title": "Ethics in fieldwork",
-         "file": null
-        },
-        {
-         "id": "anth-2-5",
-         "title": "Writing culture: reflexivity",
-         "file": null
-        }
-       ]
-      },
-      {
-       "id": "m3",
-       "number": 3,
-       "title": "Human evolution and primates",
-       "description": "Where humans come from and what we share with other primates.",
-       "lessons": [
-        {
-         "id": "anth-3-1",
-         "title": "Evolution and natural selection",
-         "file": null
-        },
-        {
-         "id": "anth-3-2",
-         "title": "Primates: our closest relatives",
-         "file": null
-        },
-        {
-         "id": "anth-3-3",
-         "title": "Early hominins",
-         "file": null
-        },
-        {
-         "id": "anth-3-4",
-         "title": "The genus Homo",
-         "file": null
-        },
-        {
-         "id": "anth-3-5",
-         "title": "Modern humans and human variation",
-         "file": null
-        }
-       ]
-      },
-      {
-       "id": "m4",
-       "number": 4,
-       "title": "Archaeology and early societies",
-       "description": "How archaeologists read the past, from foragers to the first cities.",
-       "lessons": [
-        {
-         "id": "anth-4-1",
-         "title": "How archaeology works",
-         "file": null
-        },
-        {
-         "id": "anth-4-2",
-         "title": "Dating the past",
-         "file": null
-        },
-        {
-         "id": "anth-4-3",
-         "title": "Foragers of the Paleolithic",
-         "file": null
-        },
-        {
-         "id": "anth-4-4",
-         "title": "The Neolithic: farming and settled life",
-         "file": null
-        },
-        {
-         "id": "anth-4-5",
-         "title": "The first cities and states",
-         "file": null
-        }
-       ]
-      },
-      {
-       "id": "m5",
-       "number": 5,
-       "title": "Language and communication",
-       "description": "How language works and how it connects to thought and identity.",
-       "lessons": [
-        {
-         "id": "anth-5-1",
-         "title": "What makes human language special",
-         "file": null
-        },
-        {
-         "id": "anth-5-2",
-         "title": "The structure of language",
-         "file": null
-        },
-        {
-         "id": "anth-5-3",
-         "title": "Language and thought: the Sapir-Whorf idea",
-         "file": null
-        },
-        {
-         "id": "anth-5-4",
-         "title": "Language, power and identity",
-         "file": null
-        },
-        {
-         "id": "anth-5-5",
-         "title": "Endangered languages and revitalization",
-         "file": null
+         "id": "m6",
+         "number": 6,
+         "title": "Материальная и визуальная культура",
+         "kind": "обязательная",
+         "basedOn": "UCL, LSE, Oxford, Edinburgh, SOAS",
+         "description": "Как вещи, изображения и медиа создают социальные отношения и смыслы.",
+         "lessons": [
+          {
+           "id": "anth-m6-1",
+           "title": "Что такое материальная культура? Люди и вещи",
+           "file": null
+          },
+          {
+           "id": "anth-m6-2",
+           "title": "Артефакты, коллекционирование и музеи",
+           "file": null
+          },
+          {
+           "id": "anth-m6-3",
+           "title": "Дар и товар: социальная жизнь вещей",
+           "file": null
+          },
+          {
+           "id": "anth-m6-4",
+           "title": "Потребление и повседневные предметы",
+           "file": null
+          },
+          {
+           "id": "anth-m6-5",
+           "title": "Одежда, ткани и мода",
+           "file": null
+          },
+          {
+           "id": "anth-m6-6",
+           "title": "Искусство и агентность вещей",
+           "file": null
+          },
+          {
+           "id": "anth-m6-7",
+           "title": "Фотография и антропологический образ",
+           "file": null
+          },
+          {
+           "id": "anth-m6-8",
+           "title": "Этнографическое кино: «Большая мока Онгки»",
+           "file": null
+          },
+          {
+           "id": "anth-m6-9",
+           "title": "Медиа как предмет антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m6-10",
+           "title": "Искусство, музыка и спорт",
+           "file": null
+          },
+          {
+           "id": "anth-m6-11",
+           "title": "Ландшафт и рукотворная среда",
+           "file": null
+          },
+          {
+           "id": "anth-m6-12",
+           "title": "Музеи, реституция и деколонизация",
+           "file": null
+          }
+         ]
         }
        ]
       }
      ]
     },
     {
-     "title": "Semester 2",
-     "modules": [
+     "title": "2 курс",
+     "semesters": [
       {
-       "id": "m6",
-       "number": 6,
-       "title": "Kinship, family and marriage",
-       "description": "How societies organise relatives, families and marriage.",
-       "lessons": [
+       "title": "1 семестр",
+       "modules": [
         {
-         "id": "anth-6-1",
-         "title": "Why kinship matters",
-         "file": null
+         "id": "m7",
+         "number": 7,
+         "title": "Этнографические методы и полевая работа",
+         "kind": "обязательная",
+         "basedOn": "LSE, Harvard, Stanford, Chicago, SOAS, UCL, Edinburgh, Cambridge, Oxford, Berkeley",
+         "description": "Как спланировать и провести небольшое этнографическое исследование от вопроса до готового текста.",
+         "lessons": [
+          {
+           "id": "anth-m7-1",
+           "title": "Что такое этнография? Полевая работа как метод",
+           "file": null
+          },
+          {
+           "id": "anth-m7-2",
+           "title": "Дизайн исследования и исследовательские вопросы",
+           "file": null
+          },
+          {
+           "id": "anth-m7-3",
+           "title": "Этика, информированное согласие и позиционированность",
+           "file": null
+          },
+          {
+           "id": "anth-m7-4",
+           "title": "Доступ в поле, посредники и установление доверия",
+           "file": null
+          },
+          {
+           "id": "anth-m7-5",
+           "title": "Включённое наблюдение и полевые заметки",
+           "file": null
+          },
+          {
+           "id": "anth-m7-6",
+           "title": "Интервью и истории жизни",
+           "file": null
+          },
+          {
+           "id": "anth-m7-7",
+           "title": "Генеалогии, схемы родства и картирование",
+           "file": null
+          },
+          {
+           "id": "anth-m7-8",
+           "title": "Визуальные и цифровые методы",
+           "file": null
+          },
+          {
+           "id": "anth-m7-9",
+           "title": "Опросы, анализ данных и вычислительные методы",
+           "file": null
+          },
+          {
+           "id": "anth-m7-10",
+           "title": "Кодирование и анализ качественных данных",
+           "file": null
+          },
+          {
+           "id": "anth-m7-11",
+           "title": "Этнографическое письмо: жанры и репрезентация",
+           "file": null
+          },
+          {
+           "id": "anth-m7-12",
+           "title": "Индивидуальный исследовательский проект: мини-полевая работа",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-6-2",
-         "title": "Descent and kinship groups",
-         "file": null
+         "id": "m8",
+         "number": 8,
+         "title": "Родство, гендер и сексуальность",
+         "kind": "обязательная",
+         "basedOn": "LSE, Edinburgh, Cambridge, UCL",
+         "description": "Как общества создают родственные связи, семьи и гендерные различия.",
+         "lessons": [
+          {
+           "id": "anth-m8-1",
+           "title": "Что такое родство? Биология и социальная родственность",
+           "file": null
+          },
+          {
+           "id": "anth-m8-2",
+           "title": "Происхождение: линиджи и кланы",
+           "file": null
+          },
+          {
+           "id": "anth-m8-3",
+           "title": "Брак, альянс и обмен",
+           "file": null
+          },
+          {
+           "id": "anth-m8-4",
+           "title": "Терминология родства и генеалогические схемы",
+           "file": null
+          },
+          {
+           "id": "anth-m8-5",
+           "title": "Домохозяйство, семья и брачное поселение",
+           "file": null
+          },
+          {
+           "id": "anth-m8-6",
+           "title": "«Новые исследования родства»: понятие родственности",
+           "file": null
+          },
+          {
+           "id": "anth-m8-7",
+           "title": "Любовь, близость и забота",
+           "file": null
+          },
+          {
+           "id": "anth-m8-8",
+           "title": "Репродукция и новые репродуктивные технологии",
+           "file": null
+          },
+          {
+           "id": "anth-m8-9",
+           "title": "Гендер и возраст как основания дифференциации",
+           "file": null
+          },
+          {
+           "id": "anth-m8-10",
+           "title": "Как «исполняются» гендерные категории",
+           "file": null
+          },
+          {
+           "id": "anth-m8-11",
+           "title": "Сексуальность в разных культурах",
+           "file": null
+          },
+          {
+           "id": "anth-m8-12",
+           "title": "Родство и миграция",
+           "file": null
+          },
+          {
+           "id": "anth-m8-13",
+           "title": "Родство и похищение невест в Центральной Азии",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-6-3",
-         "title": "Marriage across cultures",
-         "file": null
+         "id": "m9",
+         "number": 9,
+         "title": "Экономическая антропология",
+         "kind": "по выбору",
+         "basedOn": "LSE, SOAS, Edinburgh, UCL, Cambridge",
+         "description": "Обмен, труд, деньги и рынки в сравнительной перспективе.",
+         "lessons": [
+          {
+           "id": "anth-m9-1",
+           "title": "Труд, жизнь и ценность: что такое «экономика»?",
+           "file": null
+          },
+          {
+           "id": "anth-m9-2",
+           "title": "Формализм и субстантивизм",
+           "file": null
+          },
+          {
+           "id": "anth-m9-3",
+           "title": "Дар как «тотальный социальный факт» (Мосс)",
+           "file": null
+          },
+          {
+           "id": "anth-m9-4",
+           "title": "Церемониальный обмен в Меланезии: мока и кула",
+           "file": null
+          },
+          {
+           "id": "anth-m9-5",
+           "title": "Реципрокность, редистрибуция и рынок (Поланьи)",
+           "file": null
+          },
+          {
+           "id": "anth-m9-6",
+           "title": "Производство и технологии",
+           "file": null
+          },
+          {
+           "id": "anth-m9-7",
+           "title": "Труд: от охотников-собирателей до современной работы",
+           "file": null
+          },
+          {
+           "id": "anth-m9-8",
+           "title": "Деньги и долг",
+           "file": null
+          },
+          {
+           "id": "anth-m9-9",
+           "title": "Потребление как социальная практика",
+           "file": null
+          },
+          {
+           "id": "anth-m9-10",
+           "title": "Товары и рынки",
+           "file": null
+          },
+          {
+           "id": "anth-m9-11",
+           "title": "Капитализм глазами антропологов",
+           "file": null
+          },
+          {
+           "id": "anth-m9-12",
+           "title": "Неравенство в экономической антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m9-13",
+           "title": "Неформальные и постсоциалистические экономики",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-6-4",
-         "title": "Family and household forms",
-         "file": null
+         "id": "m10",
+         "number": 10,
+         "title": "Лингвистическая антропология: язык, культура и общество",
+         "kind": "по выбору",
+         "basedOn": "LSE, Berkeley, Edinburgh, SOAS, Toronto, Chicago",
+         "description": "Как язык связан с мышлением, идентичностью, властью и социальной жизнью.",
+         "lessons": [
+          {
+           "id": "anth-m10-1",
+           "title": "Социально заряженная жизнь языка",
+           "file": null
+          },
+          {
+           "id": "anth-m10-2",
+           "title": "Методы исследования в лингвистической антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m10-3",
+           "title": "Освоение языка и языковая социализация",
+           "file": null
+          },
+          {
+           "id": "anth-m10-4",
+           "title": "Язык, мышление и культура: лингвистическая относительность",
+           "file": null
+          },
+          {
+           "id": "anth-m10-5",
+           "title": "Сообщества пользователей языка",
+           "file": null
+          },
+          {
+           "id": "anth-m10-6",
+           "title": "Многоязычие и глобализация",
+           "file": null
+          },
+          {
+           "id": "anth-m10-7",
+           "title": "Грамотность и практики письма",
+           "file": null
+          },
+          {
+           "id": "anth-m10-8",
+           "title": "Перформанс и перформативность",
+           "file": null
+          },
+          {
+           "id": "anth-m10-9",
+           "title": "Язык и гендер",
+           "file": null
+          },
+          {
+           "id": "anth-m10-10",
+           "title": "Язык, раса и этничность",
+           "file": null
+          },
+          {
+           "id": "anth-m10-11",
+           "title": "Исчезновение и возрождение языков",
+           "file": null
+          },
+          {
+           "id": "anth-m10-12",
+           "title": "Язык, власть и агентность",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-6-5",
-         "title": "New kinship studies",
-         "file": null
+         "id": "m11",
+         "number": 11,
+         "title": "Эволюция человека и палеоантропология",
+         "kind": "по выбору",
+         "basedOn": "Cambridge, UCL, Oxford, Berkeley",
+         "description": "Ископаемая летопись человеческой эволюции от миоценовых обезьян до современного человека.",
+         "lessons": [
+          {
+           "id": "anth-m11-1",
+           "title": "Концепции вида и филогенетика",
+           "file": null
+          },
+          {
+           "id": "anth-m11-2",
+           "title": "Ископаемая летопись и её датирование",
+           "file": null
+          },
+          {
+           "id": "anth-m11-3",
+           "title": "Человекообразные обезьяны миоцена",
+           "file": null
+          },
+          {
+           "id": "anth-m11-4",
+           "title": "Эволюция приматов как предыстория человека",
+           "file": null
+          },
+          {
+           "id": "anth-m11-5",
+           "title": "Ранние гоминины и прямохождение",
+           "file": null
+          },
+          {
+           "id": "anth-m11-6",
+           "title": "Ранние люди: первые представители нашего рода",
+           "file": null
+          },
+          {
+           "id": "anth-m11-7",
+           "title": "Архаичные представители рода людей",
+           "file": null
+          },
+          {
+           "id": "anth-m11-8",
+           "title": "Неандертальцы: эволюция, поведение, вымирание",
+           "file": null
+          },
+          {
+           "id": "anth-m11-9",
+           "title": "Атапуэрка и эволюция человека в Европе",
+           "file": null
+          },
+          {
+           "id": "anth-m11-10",
+           "title": "Происхождение и расселение современного человека",
+           "file": null
+          },
+          {
+           "id": "anth-m11-11",
+           "title": "Каменные орудия: коэволюция человека и культуры",
+           "file": null
+          },
+          {
+           "id": "anth-m11-12",
+           "title": "Эволюция человеческого мозга",
+           "file": null
+          }
+         ]
         }
        ]
       },
       {
-       "id": "m7",
-       "number": 7,
-       "title": "Economy, power and politics",
-       "description": "How people make a living, exchange things and organise power.",
-       "lessons": [
+       "title": "2 семестр",
+       "modules": [
         {
-         "id": "anth-7-1",
-         "title": "Subsistence strategies",
-         "file": null
+         "id": "m12",
+         "number": 12,
+         "title": "Антропологическая теория II: современные теории и дебаты",
+         "kind": "обязательная",
+         "basedOn": "Cambridge, Edinburgh, Stanford, Chicago, SOAS, Oxford",
+         "description": "Главные теоретические направления второй половины XX — начала XXI века и их применение к этнографии.",
+         "lessons": [
+          {
+           "id": "anth-m12-1",
+           "title": "Классическая социальная теория: Маркс, Вебер, Дюркгейм",
+           "file": null
+          },
+          {
+           "id": "anth-m12-2",
+           "title": "Марксистская антропология и политическая экономия",
+           "file": null
+          },
+          {
+           "id": "anth-m12-3",
+           "title": "Феминистская антропология: основные идеи",
+           "file": null
+          },
+          {
+           "id": "anth-m12-4",
+           "title": "Власть и дискурс: Мишель Фуко",
+           "file": null
+          },
+          {
+           "id": "anth-m12-5",
+           "title": "Теория практики и агентность",
+           "file": null
+          },
+          {
+           "id": "anth-m12-6",
+           "title": "Постколониальная критика и «Ориентализм»",
+           "file": null
+          },
+          {
+           "id": "anth-m12-7",
+           "title": "Рефлексивный поворот после «Писать культуру»",
+           "file": null
+          },
+          {
+           "id": "anth-m12-8",
+           "title": "Глобализация и мир-системный подход",
+           "file": null
+          },
+          {
+           "id": "anth-m12-9",
+           "title": "Онтологический поворот в антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m12-10",
+           "title": "Мультивидовая антропология и антропоцен",
+           "file": null
+          },
+          {
+           "id": "anth-m12-11",
+           "title": "Антропология этики и морали",
+           "file": null
+          },
+          {
+           "id": "anth-m12-12",
+           "title": "Деколонизация антропологии: основные аргументы",
+           "file": null
+          },
+          {
+           "id": "anth-m12-13",
+           "title": "Как полевая работа бросает вызов теории",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-7-2",
-         "title": "Exchange: reciprocity, redistribution and markets",
-         "file": null
+         "id": "m13",
+         "number": 13,
+         "title": "Политическая антропология: власть, государство и конфликт",
+         "kind": "по выбору",
+         "basedOn": "LSE, Edinburgh, UCL, Cambridge, Berkeley",
+         "description": "Как устроены власть, государство, насилие и сопротивление в разных обществах.",
+         "lessons": [
+          {
+           "id": "anth-m13-1",
+           "title": "Авторитет и власть: базовые понятия",
+           "file": null
+          },
+          {
+           "id": "anth-m13-2",
+           "title": "Общества без государства: сегментарные линиджи нуэров",
+           "file": null
+          },
+          {
+           "id": "anth-m13-3",
+           "title": "Вождества и государства",
+           "file": null
+          },
+          {
+           "id": "anth-m13-4",
+           "title": "Власть и сопротивление: Абу-Луход и Скотт",
+           "file": null
+          },
+          {
+           "id": "anth-m13-5",
+           "title": "Национализм и «воображаемые сообщества»",
+           "file": null
+          },
+          {
+           "id": "anth-m13-6",
+           "title": "Этничность и политика идентичности",
+           "file": null
+          },
+          {
+           "id": "anth-m13-7",
+           "title": "Война и вооружённый конфликт",
+           "file": null
+          },
+          {
+           "id": "anth-m13-8",
+           "title": "Насилие и государство",
+           "file": null
+          },
+          {
+           "id": "anth-m13-9",
+           "title": "Протест и социальные движения",
+           "file": null
+          },
+          {
+           "id": "anth-m13-10",
+           "title": "Популизм и ультраправые движения",
+           "file": null
+          },
+          {
+           "id": "anth-m13-11",
+           "title": "Право, споры и права человека",
+           "file": null
+          },
+          {
+           "id": "anth-m13-12",
+           "title": "Границы и суверенитет",
+           "file": null
+          },
+          {
+           "id": "anth-m13-13",
+           "title": "Дезинформация и теории заговора",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-7-3",
-         "title": "The gift: Mauss and the Kula",
-         "file": null
+         "id": "m14",
+         "number": 14,
+         "title": "Антропология религии и ритуала",
+         "kind": "по выбору",
+         "basedOn": "LSE, Edinburgh, UCL, Berkeley, Cambridge",
+         "description": "Верования, ритуалы, мифы и религиозные изменения в сравнительной перспективе.",
+         "lessons": [
+          {
+           "id": "anth-m14-1",
+           "title": "Что такое религия: Тайлор, Дюркгейм, Гирц",
+           "file": null
+          },
+          {
+           "id": "anth-m14-2",
+           "title": "Символизм и значение",
+           "file": null
+          },
+          {
+           "id": "anth-m14-3",
+           "title": "Ритуал и инициация: «Чисунгу» Одри Ричардс",
+           "file": null
+          },
+          {
+           "id": "anth-m14-4",
+           "title": "Обряды перехода: ван Геннеп и Тёрнер",
+           "file": null
+          },
+          {
+           "id": "anth-m14-5",
+           "title": "Чистота, опасность и табу",
+           "file": null
+          },
+          {
+           "id": "anth-m14-6",
+           "title": "Магия, колдовство и сверхъестественное",
+           "file": null
+          },
+          {
+           "id": "anth-m14-7",
+           "title": "Шаманизм и одержимость духами",
+           "file": null
+          },
+          {
+           "id": "anth-m14-8",
+           "title": "Миф и структурный анализ",
+           "file": null
+          },
+          {
+           "id": "anth-m14-9",
+           "title": "Обращение и религиозные изменения: «Становясь грешниками»",
+           "file": null
+          },
+          {
+           "id": "anth-m14-10",
+           "title": "Христианство как предмет антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m14-11",
+           "title": "Ислам в повседневной жизни",
+           "file": null
+          },
+          {
+           "id": "anth-m14-12",
+           "title": "Религия в современном мире",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-7-4",
-         "title": "Political organization: from bands to states",
-         "file": null
+         "id": "m15",
+         "number": 15,
+         "title": "Поведение и экология приматов",
+         "kind": "по выбору",
+         "basedOn": "UCL, Cambridge, Berkeley, Michigan",
+         "description": "Разнообразие, экология и социальная жизнь ближайших родственников человека.",
+         "lessons": [
+          {
+           "id": "anth-m15-1",
+           "title": "Современные приматы: разнообразие и классификация",
+           "file": null
+          },
+          {
+           "id": "anth-m15-2",
+           "title": "Экология приматов: питание, среда обитания, участки",
+           "file": null
+          },
+          {
+           "id": "anth-m15-3",
+           "title": "Социальные системы и групповая жизнь",
+           "file": null
+          },
+          {
+           "id": "anth-m15-4",
+           "title": "Системы спаривания и половой отбор",
+           "file": null
+          },
+          {
+           "id": "anth-m15-5",
+           "title": "Забота о потомстве и жизненный цикл",
+           "file": null
+          },
+          {
+           "id": "anth-m15-6",
+           "title": "Познание, орудия и «культура» у приматов",
+           "file": null
+          },
+          {
+           "id": "anth-m15-7",
+           "title": "Коммуникация и сигналы у приматов",
+           "file": null
+          },
+          {
+           "id": "anth-m15-8",
+           "title": "Эволюционная история отряда приматов",
+           "file": null
+          },
+          {
+           "id": "anth-m15-9",
+           "title": "Полевые методы приматологии",
+           "file": null
+          },
+          {
+           "id": "anth-m15-10",
+           "title": "Охрана приматов и отношения людей с приматами",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-7-5",
-         "title": "Power, inequality and resistance",
-         "file": null
+         "id": "m16",
+         "number": 16,
+         "title": "Археологический метод и теория",
+         "kind": "по выбору",
+         "basedOn": "Harvard, Berkeley, Chicago, Oxford, Cambridge",
+         "description": "Как археологи превращают находки в знание о прошлом с помощью теории, полевых и лабораторных методов.",
+         "lessons": [
+          {
+           "id": "anth-m16-1",
+           "title": "Археологическая теория: культурно-историческая, процессуальная, постпроцессуальная",
+           "file": null
+          },
+          {
+           "id": "anth-m16-2",
+           "title": "Процессы формирования археологических памятников",
+           "file": null
+          },
+          {
+           "id": "anth-m16-3",
+           "title": "Разведка, дистанционное зондирование и раскопки",
+           "file": null
+          },
+          {
+           "id": "anth-m16-4",
+           "title": "Методы датирования археологических находок",
+           "file": null
+          },
+          {
+           "id": "anth-m16-5",
+           "title": "Лабораторный анализ артефактов",
+           "file": null
+          },
+          {
+           "id": "anth-m16-6",
+           "title": "Ландшафтная археология и экология",
+           "file": null
+          },
+          {
+           "id": "anth-m16-7",
+           "title": "Растительные и животные остатки: палеоэтноботаника и зооархеология",
+           "file": null
+          },
+          {
+           "id": "anth-m16-8",
+           "title": "Реконструкция социальной организации",
+           "file": null
+          },
+          {
+           "id": "anth-m16-9",
+           "title": "Урбанизм и возникновение городов",
+           "file": null
+          },
+          {
+           "id": "anth-m16-10",
+           "title": "Торговля и сети обмена",
+           "file": null
+          },
+          {
+           "id": "anth-m16-11",
+           "title": "Когнитивная археология: методы и подходы",
+           "file": null
+          },
+          {
+           "id": "anth-m16-12",
+           "title": "Модели объяснения культурных изменений",
+           "file": null
+          },
+          {
+           "id": "anth-m16-13",
+           "title": "Количественные методы в археологии",
+           "file": null
+          },
+          {
+           "id": "anth-m16-14",
+           "title": "Управление наследием и этика",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m17",
+         "number": 17,
+         "title": "Медицинская антропология",
+         "kind": "по выбору",
+         "basedOn": "UCL, SOAS, Edinburgh, Berkeley, Stanford, Harvard",
+         "description": "Как культура и общество определяют болезнь, здоровье и исцеление.",
+         "lessons": [
+          {
+           "id": "anth-m17-1",
+           "title": "Что такое медицинская антропология?",
+           "file": null
+          },
+          {
+           "id": "anth-m17-2",
+           "title": "Болезнь, недуг и нездоровье: ключевые различия",
+           "file": null
+          },
+          {
+           "id": "anth-m17-3",
+           "title": "Объяснительные модели и этномедицина",
+           "file": null
+          },
+          {
+           "id": "anth-m17-4",
+           "title": "Системы врачевания: биомедицина и другие традиции",
+           "file": null
+          },
+          {
+           "id": "anth-m17-5",
+           "title": "Тело и воплощённость",
+           "file": null
+          },
+          {
+           "id": "anth-m17-6",
+           "title": "Структурное насилие и неравенство в здоровье",
+           "file": null
+          },
+          {
+           "id": "anth-m17-7",
+           "title": "Эпидемии и пандемии",
+           "file": null
+          },
+          {
+           "id": "anth-m17-8",
+           "title": "Глобальное здравоохранение, помощь и гуманитаризм",
+           "file": null
+          },
+          {
+           "id": "anth-m17-9",
+           "title": "Психическое здоровье, психиатрия и культура",
+           "file": null
+          },
+          {
+           "id": "anth-m17-10",
+           "title": "Репродукция и жизненный путь",
+           "file": null
+          },
+          {
+           "id": "anth-m17-11",
+           "title": "Еда, питание и здоровье",
+           "file": null
+          },
+          {
+           "id": "anth-m17-12",
+           "title": "Изменение климата и здоровье",
+           "file": null
+          },
+          {
+           "id": "anth-m17-13",
+           "title": "Прикладная медицинская антропология",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "3 курс",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m18",
+         "number": 18,
+         "title": "Экологическая антропология и антропоцен",
+         "kind": "по выбору",
+         "basedOn": "LSE, Edinburgh, Cambridge, UCL, SOAS, Stanford",
+         "description": "Отношения людей с природной средой от культурной экологии до изменения климата.",
+         "lessons": [
+          {
+           "id": "anth-m18-1",
+           "title": "Человечество и биосфера: экологический взгляд",
+           "file": null
+          },
+          {
+           "id": "anth-m18-2",
+           "title": "Культурная экология и адаптация",
+           "file": null
+          },
+          {
+           "id": "anth-m18-3",
+           "title": "Охотники-собиратели, кочевые скотоводы и земледельцы",
+           "file": null
+          },
+          {
+           "id": "anth-m18-4",
+           "title": "Политическая экология: власть и ресурсы",
+           "file": null
+          },
+          {
+           "id": "anth-m18-5",
+           "title": "Природа и культура в онтологиях коренных народов",
+           "file": null
+          },
+          {
+           "id": "anth-m18-6",
+           "title": "Человек и животные: мультивидовая этнография",
+           "file": null
+          },
+          {
+           "id": "anth-m18-7",
+           "title": "Охрана природы и местные сообщества",
+           "file": null
+          },
+          {
+           "id": "anth-m18-8",
+           "title": "Коренные народы и экологические права",
+           "file": null
+          },
+          {
+           "id": "anth-m18-9",
+           "title": "Антропоцен как понятие и дискуссия",
+           "file": null
+          },
+          {
+           "id": "anth-m18-10",
+           "title": "Антропология изменения климата",
+           "file": null
+          },
+          {
+           "id": "anth-m18-11",
+           "title": "Катастрофы и риск",
+           "file": null
+          },
+          {
+           "id": "anth-m18-12",
+           "title": "Энергия, добыча ресурсов и инфраструктура",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m19",
+         "number": 19,
+         "title": "Антропология развития",
+         "kind": "по выбору",
+         "basedOn": "LSE, Edinburgh, Cambridge, SOAS",
+         "description": "Критический взгляд антропологов на проекты развития, помощь и социальные преобразования.",
+         "lessons": [
+          {
+           "id": "anth-m19-1",
+           "title": "Что такое «развитие»? История идеи",
+           "file": null
+          },
+          {
+           "id": "anth-m19-2",
+           "title": "Теория модернизации и её критики",
+           "file": null
+          },
+          {
+           "id": "anth-m19-3",
+           "title": "Теория зависимости и мир-системный анализ",
+           "file": null
+          },
+          {
+           "id": "anth-m19-4",
+           "title": "«Машина антиполитики» Джеймса Фергюсона",
+           "file": null
+          },
+          {
+           "id": "anth-m19-5",
+           "title": "Критика «пост-развития»: Артуро Эскобар",
+           "file": null
+          },
+          {
+           "id": "anth-m19-6",
+           "title": "Помощь, НКО и гуманитаризм",
+           "file": null
+          },
+          {
+           "id": "anth-m19-7",
+           "title": "Гендер и развитие",
+           "file": null
+          },
+          {
+           "id": "anth-m19-8",
+           "title": "Коренные народы и развитие",
+           "file": null
+          },
+          {
+           "id": "anth-m19-9",
+           "title": "Участие и местное знание",
+           "file": null
+          },
+          {
+           "id": "anth-m19-10",
+           "title": "Инфраструктура и государство",
+           "file": null
+          },
+          {
+           "id": "anth-m19-11",
+           "title": "Вовлечённая антропология: политика, практика, институты",
+           "file": null
+          },
+          {
+           "id": "anth-m19-12",
+           "title": "Постсоциалистическая трансформация и развитие",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m20",
+         "number": 20,
+         "title": "Психологическая антропология: разум, культура и общество",
+         "kind": "по выбору",
+         "basedOn": "LSE, SOAS, Berkeley, UCL",
+         "description": "Как культура формирует мышление, эмоции, личность и психическое здоровье.",
+         "lessons": [
+          {
+           "id": "anth-m20-1",
+           "title": "Школа «культура и личность»: Мид и Бенедикт",
+           "file": null
+          },
+          {
+           "id": "anth-m20-2",
+           "title": "Язык и мышление в психологической антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m20-3",
+           "title": "Познание и классификация",
+           "file": null
+          },
+          {
+           "id": "anth-m20-4",
+           "title": "Самость и концепции личности",
+           "file": null
+          },
+          {
+           "id": "anth-m20-5",
+           "title": "Эмоции в разных культурах",
+           "file": null
+          },
+          {
+           "id": "anth-m20-6",
+           "title": "Детство, юность и социализация",
+           "file": null
+          },
+          {
+           "id": "anth-m20-7",
+           "title": "Когнитивная антропология и эволюционировавший разум",
+           "file": null
+          },
+          {
+           "id": "anth-m20-8",
+           "title": "Психические болезни в разных культурах",
+           "file": null
+          },
+          {
+           "id": "anth-m20-9",
+           "title": "Глобальная психиатрия и психическое здоровье",
+           "file": null
+          },
+          {
+           "id": "anth-m20-10",
+           "title": "Транс, сновидения и изменённые состояния сознания",
+           "file": null
+          },
+          {
+           "id": "anth-m20-11",
+           "title": "Мораль и этика: психологический подход",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m21",
+         "number": 21,
+         "title": "Эволюция и поведение человека",
+         "kind": "по выбору",
+         "basedOn": "Cambridge, UCL, Berkeley",
+         "description": "Эволюционные объяснения поведения человека и их критика.",
+         "lessons": [
+          {
+           "id": "anth-m21-1",
+           "title": "Эволюционные подходы: поведенческая экология, эволюционная психология, культурная эволюция",
+           "file": null
+          },
+          {
+           "id": "anth-m21-2",
+           "title": "Сравнение поведения приматов и человека",
+           "file": null
+          },
+          {
+           "id": "anth-m21-3",
+           "title": "Теория жизненного цикла",
+           "file": null
+          },
+          {
+           "id": "anth-m21-4",
+           "title": "Спаривание и выбор партнёра",
+           "file": null
+          },
+          {
+           "id": "anth-m21-5",
+           "title": "Родительская забота и кооперативное размножение",
+           "file": null
+          },
+          {
+           "id": "anth-m21-6",
+           "title": "Социальная организация и иерархия охотников-собирателей",
+           "file": null
+          },
+          {
+           "id": "anth-m21-7",
+           "title": "Кооперация, родство и альтруизм",
+           "file": null
+          },
+          {
+           "id": "anth-m21-8",
+           "title": "Собирательство и распределение пищи",
+           "file": null
+          },
+          {
+           "id": "anth-m21-9",
+           "title": "Генно-культурная коэволюция человека",
+           "file": null
+          },
+          {
+           "id": "anth-m21-10",
+           "title": "Демография и рождаемость",
+           "file": null
+          },
+          {
+           "id": "anth-m21-11",
+           "title": "Критика эволюционных объяснений",
+           "file": null
+          }
+         ]
         }
        ]
       },
       {
-       "id": "m8",
-       "number": 8,
-       "title": "Religion, ritual and myth",
-       "description": "How anthropologists study belief, ritual and symbols.",
-       "lessons": [
+       "title": "2 семестр",
+       "modules": [
         {
-         "id": "anth-8-1",
-         "title": "Defining religion",
-         "file": null
+         "id": "m22",
+         "number": 22,
+         "title": "Раса, расизм и деколонизация антропологии",
+         "kind": "по выбору",
+         "basedOn": "LSE, UCL, Edinburgh, SOAS, Cambridge",
+         "description": "Как возникли и были опровергнуты расовые теории и как антропология пересматривает своё колониальное прошлое.",
+         "lessons": [
+          {
+           "id": "anth-m22-1",
+           "title": "Изменчивость человека против понятия «раса»",
+           "file": null
+          },
+          {
+           "id": "anth-m22-2",
+           "title": "Расовая наука и политика эволюционного мышления",
+           "file": null
+          },
+          {
+           "id": "anth-m22-3",
+           "title": "Боас, Дюбуа и антирасистская антропология",
+           "file": null
+          },
+          {
+           "id": "anth-m22-4",
+           "title": "Раса и генетика сегодня",
+           "file": null
+          },
+          {
+           "id": "anth-m22-5",
+           "title": "Колониализм и история антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m22-6",
+           "title": "Ориентализм и проблема репрезентации",
+           "file": null
+          },
+          {
+           "id": "anth-m22-7",
+           "title": "Повседневный и структурный расизм",
+           "file": null
+          },
+          {
+           "id": "anth-m22-8",
+           "title": "Расиализация и «белизна»",
+           "file": null
+          },
+          {
+           "id": "anth-m22-9",
+           "title": "Антропология коренных народов",
+           "file": null
+          },
+          {
+           "id": "anth-m22-10",
+           "title": "Деколонизация методов и знания",
+           "file": null
+          },
+          {
+           "id": "anth-m22-11",
+           "title": "Музеи, реституция и репатриация",
+           "file": null
+          },
+          {
+           "id": "anth-m22-12",
+           "title": "Язык как маркер расы и этничности",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-8-2",
-         "title": "Ritual and rites of passage",
-         "file": null
+         "id": "m23",
+         "number": 23,
+         "title": "Миграция, границы и диаспоры",
+         "kind": "по выбору",
+         "basedOn": "Edinburgh, SOAS, LSE, UCL",
+         "description": "Почему и как люди перемещаются и как миграция меняет семьи, идентичность и государства.",
+         "lessons": [
+          {
+           "id": "anth-m23-1",
+           "title": "Миграции человечества в долгосрочной перспективе",
+           "file": null
+          },
+          {
+           "id": "anth-m23-2",
+           "title": "Почему люди переезжают: труд, война, климат",
+           "file": null
+          },
+          {
+           "id": "anth-m23-3",
+           "title": "Беженцы и вынужденное перемещение",
+           "file": null
+          },
+          {
+           "id": "anth-m23-4",
+           "title": "Границы: государственные и символические",
+           "file": null
+          },
+          {
+           "id": "anth-m23-5",
+           "title": "Диаспора и транснационализм",
+           "file": null
+          },
+          {
+           "id": "anth-m23-6",
+           "title": "Трудовая миграция и переводы: Центральная Азия и Россия",
+           "file": null
+          },
+          {
+           "id": "anth-m23-7",
+           "title": "Родство, гендер и миграция",
+           "file": null
+          },
+          {
+           "id": "anth-m23-8",
+           "title": "Гражданство, документы и государство",
+           "file": null
+          },
+          {
+           "id": "anth-m23-9",
+           "title": "Этничность и идентичность в движении",
+           "file": null
+          },
+          {
+           "id": "anth-m23-10",
+           "title": "Миграция в эпоху глобализации",
+           "file": null
+          },
+          {
+           "id": "anth-m23-11",
+           "title": "Деколониальные подходы к миграции",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-8-3",
-         "title": "Myth and symbol",
-         "file": null
+         "id": "m24",
+         "number": 24,
+         "title": "Изменчивость человека, генетика и адаптация",
+         "kind": "по выбору",
+         "basedOn": "Cambridge, Michigan",
+         "description": "Генетическое и биологическое разнообразие современных людей и его эволюционные причины.",
+         "lessons": [
+          {
+           "id": "anth-m24-1",
+           "title": "Молекулярная генетика человека: основы",
+           "file": null
+          },
+          {
+           "id": "anth-m24-2",
+           "title": "Силы эволюции в популяциях человека",
+           "file": null
+          },
+          {
+           "id": "anth-m24-3",
+           "title": "Популяционная генетика: разнообразие и происхождение",
+           "file": null
+          },
+          {
+           "id": "anth-m24-4",
+           "title": "Реконструкция миграций, отбора и смешения по ДНК",
+           "file": null
+          },
+          {
+           "id": "anth-m24-5",
+           "title": "Древняя ДНК и её возможности",
+           "file": null
+          },
+          {
+           "id": "anth-m24-6",
+           "title": "Раса и биологическая изменчивость человека",
+           "file": null
+          },
+          {
+           "id": "anth-m24-7",
+           "title": "Адаптация к климату, высоте и питанию",
+           "file": null
+          },
+          {
+           "id": "anth-m24-8",
+           "title": "Энергетика жизненного цикла",
+           "file": null
+          },
+          {
+           "id": "anth-m24-9",
+           "title": "Остеология и изменчивость скелета",
+           "file": null
+          },
+          {
+           "id": "anth-m24-10",
+           "title": "Рост и развитие человека",
+           "file": null
+          },
+          {
+           "id": "anth-m24-11",
+           "title": "Биология и здоровье человека сегодня",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "4 курс",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m25",
+         "number": 25,
+         "title": "Региональная этнография: Центральная Азия и Евразия",
+         "kind": "по выбору",
+         "basedOn": "AUCA, HKU, Cambridge, Indiana",
+         "description": "Народы и культуры Центральной Азии от кочевых империй до постсоветского нациестроительства.",
+         "lessons": [
+          {
+           "id": "anth-m25-1",
+           "title": "Территория и экология Внутренней Евразии",
+           "file": null
+          },
+          {
+           "id": "anth-m25-2",
+           "title": "Кочевые и оседлые цивилизации",
+           "file": null
+          },
+          {
+           "id": "anth-m25-3",
+           "title": "Языки Центральной Азии",
+           "file": null
+          },
+          {
+           "id": "anth-m25-4",
+           "title": "Формирование народов и этническая идентичность",
+           "file": null
+          },
+          {
+           "id": "anth-m25-5",
+           "title": "Великий шёлковый путь",
+           "file": null
+          },
+          {
+           "id": "anth-m25-6",
+           "title": "Империи: Чингисхан и монголы",
+           "file": null
+          },
+          {
+           "id": "anth-m25-7",
+           "title": "Родство и семья в Центральной Азии",
+           "file": null
+          },
+          {
+           "id": "anth-m25-8",
+           "title": "«Большая игра» и российское колониальное правление",
+           "file": null
+          },
+          {
+           "id": "anth-m25-9",
+           "title": "Советская Центральная Азия: от колониализма к социализму",
+           "file": null
+          },
+          {
+           "id": "anth-m25-10",
+           "title": "Постсоветское нациестроительство и национализм",
+           "file": null
+          },
+          {
+           "id": "anth-m25-11",
+           "title": "Ислам и религиозная идентичность: от джадидизма до наших дней",
+           "file": null
+          },
+          {
+           "id": "anth-m25-12",
+           "title": "Жилище, пища и одежда",
+           "file": null
+          },
+          {
+           "id": "anth-m25-13",
+           "title": "Устная традиция: эпос «Манас»",
+           "file": null
+          },
+          {
+           "id": "anth-m25-14",
+           "title": "Повседневная жизнь после социализма",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-8-4",
-         "title": "Magic, witchcraft and explanation",
-         "file": null
+         "id": "m26",
+         "number": 26,
+         "title": "Визуальная антропология и этнографическое кино",
+         "kind": "по выбору",
+         "basedOn": "UCL, LSE, Cambridge",
+         "description": "История, этика и практика этнографического кино, фотографии и сенсорной этнографии.",
+         "lessons": [
+          {
+           "id": "anth-m26-1",
+           "title": "История этнографического кино: Флаэрти и Руш",
+           "file": null
+          },
+          {
+           "id": "anth-m26-2",
+           "title": "Наблюдательное кино как метод",
+           "file": null
+          },
+          {
+           "id": "anth-m26-3",
+           "title": "Эстетика и этика документального кино",
+           "file": null
+          },
+          {
+           "id": "anth-m26-4",
+           "title": "Смотрим фильмы: «Большая мока Онгки», «Развод по-ирански»",
+           "file": null
+          },
+          {
+           "id": "anth-m26-5",
+           "title": "Фотография в антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m26-6",
+           "title": "Сенсорная этнография: тело и чувства",
+           "file": null
+          },
+          {
+           "id": "anth-m26-7",
+           "title": "Антропология искусства: основные подходы",
+           "file": null
+          },
+          {
+           "id": "anth-m26-8",
+           "title": "Поэтика и экспериментальное письмо",
+           "file": null
+          },
+          {
+           "id": "anth-m26-9",
+           "title": "Как снять фильм: съёмка, звук, монтаж",
+           "file": null
+          },
+          {
+           "id": "anth-m26-10",
+           "title": "Репрезентация и деколонизация образа",
+           "file": null
+          },
+          {
+           "id": "anth-m26-11",
+           "title": "Медиаантропология и визуальная культура",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-8-5",
-         "title": "Religion in the modern world",
-         "file": null
+         "id": "m27",
+         "number": 27,
+         "title": "Биоархеология и судебная антропология",
+         "kind": "по выбору",
+         "basedOn": "Chicago, Berkeley, Michigan",
+         "description": "Что человеческие останки рассказывают о жизни, болезнях и смерти людей прошлого и настоящего.",
+         "lessons": [
+          {
+           "id": "anth-m27-1",
+           "title": "Остеология человека: скелет",
+           "file": null
+          },
+          {
+           "id": "anth-m27-2",
+           "title": "Задачи и подходы биоархеологии",
+           "file": null
+          },
+          {
+           "id": "anth-m27-3",
+           "title": "Определение пола, возраста и роста",
+           "file": null
+          },
+          {
+           "id": "anth-m27-4",
+           "title": "Палеопатология: реконструкция жизни и болезней",
+           "file": null
+          },
+          {
+           "id": "anth-m27-5",
+           "title": "Реконструкция питания по изотопам",
+           "file": null
+          },
+          {
+           "id": "anth-m27-6",
+           "title": "Активность, травмы и насилие",
+           "file": null
+          },
+          {
+           "id": "anth-m27-7",
+           "title": "Погребальная археология и захоронения",
+           "file": null
+          },
+          {
+           "id": "anth-m27-8",
+           "title": "Судебная антропология: идентификация личности",
+           "file": null
+          },
+          {
+           "id": "anth-m27-9",
+           "title": "Права человека и исследование массовых захоронений",
+           "file": null
+          },
+          {
+           "id": "anth-m27-10",
+           "title": "Этика работы с человеческими останками",
+           "file": null
+          }
+         ]
         }
        ]
       },
       {
-       "id": "m9",
-       "number": 9,
-       "title": "Race, ethnicity and identity",
-       "description": "Why race is not a biological category, and how identities are made.",
-       "lessons": [
+       "title": "2 семестр",
+       "modules": [
         {
-         "id": "anth-9-1",
-         "title": "Race: biology and social reality",
-         "file": null
+         "id": "m28",
+         "number": 28,
+         "title": "Цифровая антропология",
+         "kind": "по выбору",
+         "basedOn": "LSE, UCL, Cambridge",
+         "description": "Как цифровые технологии, платформы и алгоритмы меняют повседневную жизнь и методы антропологии.",
+         "lessons": [
+          {
+           "id": "anth-m28-1",
+           "title": "Что такое цифровая антропология?",
+           "file": null
+          },
+          {
+           "id": "anth-m28-2",
+           "title": "Методы цифровой этнографии",
+           "file": null
+          },
+          {
+           "id": "anth-m28-3",
+           "title": "Социальные сети и повседневная жизнь",
+           "file": null
+          },
+          {
+           "id": "anth-m28-4",
+           "title": "Инфраструктура и материальность цифрового",
+           "file": null
+          },
+          {
+           "id": "anth-m28-5",
+           "title": "Дезинформация и конспирология в сети",
+           "file": null
+          },
+          {
+           "id": "anth-m28-6",
+           "title": "Алгоритмы, искусственный интеллект и автоматизация",
+           "file": null
+          },
+          {
+           "id": "anth-m28-7",
+           "title": "Слежка и приватность",
+           "file": null
+          },
+          {
+           "id": "anth-m28-8",
+           "title": "Платформы, цифровые деньги и труд",
+           "file": null
+          },
+          {
+           "id": "anth-m28-9",
+           "title": "Игры и виртуальные миры",
+           "file": null
+          },
+          {
+           "id": "anth-m28-10",
+           "title": "Цифровой активизм и протест",
+           "file": null
+          },
+          {
+           "id": "anth-m28-11",
+           "title": "Медиаантропология в цифровую эпоху",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-9-2",
-         "title": "Ethnicity and nationalism",
-         "file": null
+         "id": "m29",
+         "number": 29,
+         "title": "Эволюционная медицина",
+         "kind": "по выбору",
+         "basedOn": "Cambridge, UCL",
+         "description": "Как эволюционная история человека помогает понять болезни и здоровье сегодня.",
+         "lessons": [
+          {
+           "id": "anth-m29-1",
+           "title": "Принципы эволюционной (дарвиновской) медицины",
+           "file": null
+          },
+          {
+           "id": "anth-m29-2",
+           "title": "Гипотеза «несоответствия» и её критики",
+           "file": null
+          },
+          {
+           "id": "anth-m29-3",
+           "title": "Питание и диета: прошлое и настоящее",
+           "file": null
+          },
+          {
+           "id": "anth-m29-4",
+           "title": "Ожирение, диабет и метаболические болезни",
+           "file": null
+          },
+          {
+           "id": "anth-m29-5",
+           "title": "Инфекции и коэволюция хозяина и патогена",
+           "file": null
+          },
+          {
+           "id": "anth-m29-6",
+           "title": "Микробы и микробиом",
+           "file": null
+          },
+          {
+           "id": "anth-m29-7",
+           "title": "Психическое здоровье в эволюционной перспективе",
+           "file": null
+          },
+          {
+           "id": "anth-m29-8",
+           "title": "Репродуктивное здоровье и жизненный цикл",
+           "file": null
+          },
+          {
+           "id": "anth-m29-9",
+           "title": "Старение с эволюционной точки зрения",
+           "file": null
+          },
+          {
+           "id": "anth-m29-10",
+           "title": "Эволюционная медицина и здоровье сегодня",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-9-3",
-         "title": "Gender across cultures",
-         "file": null
+         "id": "m30",
+         "number": 30,
+         "title": "Выпускная квалификационная работа",
+         "kind": "обязательная",
+         "basedOn": "LSE, UCL, SOAS, Oxford, Edinburgh, Stanford, Berkeley, Harvard",
+         "description": "Как пройти путь от исследовательского вопроса до готовой выпускной работы объёмом около 10 000 слов.",
+         "lessons": [
+          {
+           "id": "anth-m30-1",
+           "title": "Замысел исследования: как найти вопрос",
+           "file": null
+          },
+          {
+           "id": "anth-m30-2",
+           "title": "Обзор литературы по теме",
+           "file": null
+          },
+          {
+           "id": "anth-m30-3",
+           "title": "Кабинетное или полевое исследование: выбор формата",
+           "file": null
+          },
+          {
+           "id": "anth-m30-4",
+           "title": "Заявка на исследование и этическое одобрение",
+           "file": null
+          },
+          {
+           "id": "anth-m30-5",
+           "title": "Планирование полевой работы",
+           "file": null
+          },
+          {
+           "id": "anth-m30-6",
+           "title": "Сбор данных: поле и библиотека",
+           "file": null
+          },
+          {
+           "id": "anth-m30-7",
+           "title": "Анализ полевых данных: постполевой семинар",
+           "file": null
+          },
+          {
+           "id": "anth-m30-8",
+           "title": "Построение научного аргумента",
+           "file": null
+          },
+          {
+           "id": "anth-m30-9",
+           "title": "Написание текста выпускной работы",
+           "file": null
+          },
+          {
+           "id": "anth-m30-10",
+           "title": "Ссылки, цитирование и академическая честность",
+           "file": null
+          },
+          {
+           "id": "anth-m30-11",
+           "title": "Черновики, научное руководство и доработка",
+           "file": null
+          },
+          {
+           "id": "anth-m30-12",
+           "title": "Презентация результатов исследования",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Магистратура",
+   "description": "Углублённая теория и этнография, исследовательские методы и этика, специализированные курсы по выбору и магистерская диссертация. Первый год соответствует одногодичной магистратуре британских университетов, второй — двухгодичной программе Оксфорда с расширенной диссертацией.",
+   "years": [
+    {
+     "title": "1 год",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m31",
+         "number": 31,
+         "title": "Теория и этнография: продвинутый курс",
+         "kind": "обязательная",
+         "basedOn": "LSE, SOAS, Oxford, Edinburgh",
+         "description": "Как антропологическая теория и этнография складывались в колониальную эпоху и как это наследие действует сегодня.",
+         "lessons": [
+          {
+           "id": "anth-m31-1",
+           "title": "Экспедиционная и индивидуальная полевая работа: истоки этнографии",
+           "file": null
+          },
+          {
+           "id": "anth-m31-2",
+           "title": "Этнография как жанр",
+           "file": null
+          },
+          {
+           "id": "anth-m31-3",
+           "title": "Этнографический партикуляризм и проблема сравнения",
+           "file": null
+          },
+          {
+           "id": "anth-m31-4",
+           "title": "Поиски истоков и идея «примитивного»",
+           "file": null
+          },
+          {
+           "id": "anth-m31-5",
+           "title": "Колониализм и колониальная ситуация",
+           "file": null
+          },
+          {
+           "id": "anth-m31-6",
+           "title": "Раса, культура и релятивизм",
+           "file": null
+          },
+          {
+           "id": "anth-m31-7",
+           "title": "Классические поля теории: родство, тотемизм, анимизм",
+           "file": null
+          },
+          {
+           "id": "anth-m31-8",
+           "title": "Гендер в антропологии и гендер антрополога",
+           "file": null
+          },
+          {
+           "id": "anth-m31-9",
+           "title": "Популярная и публичная антропология",
+           "file": null
+          },
+          {
+           "id": "anth-m31-10",
+           "title": "Кризис репрезентации: критика «Писать культуру»",
+           "file": null
+          },
+          {
+           "id": "anth-m31-11",
+           "title": "Практика, габитус и структура",
+           "file": null
+          },
+          {
+           "id": "anth-m31-12",
+           "title": "Мультивидовая этнография и экология",
+           "file": null
+          },
+          {
+           "id": "anth-m31-13",
+           "title": "Аффект и эмоции",
+           "file": null
+          },
+          {
+           "id": "anth-m31-14",
+           "title": "Технологии, материальность, система и сложность",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-9-4",
-         "title": "Identity and belonging",
-         "file": null
+         "id": "m32",
+         "number": 32,
+         "title": "Сравнение культур: ключевые темы социальной антропологии",
+         "kind": "обязательная",
+         "basedOn": "Oxford, Edinburgh, SOAS",
+         "description": "Сравнительный анализ главных тем социальной антропологии и вопроса о том, что делает людей похожими и разными.",
+         "lessons": [
+          {
+           "id": "anth-m32-1",
+           "title": "Сравнительный метод в антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m32-2",
+           "title": "Родство и родственность: сравнительный анализ",
+           "file": null
+          },
+          {
+           "id": "anth-m32-3",
+           "title": "Брак, домохозяйство и гендер",
+           "file": null
+          },
+          {
+           "id": "anth-m32-4",
+           "title": "Дар, обмен и реципрокность в сравнительной перспективе",
+           "file": null
+          },
+          {
+           "id": "anth-m32-5",
+           "title": "Экономика, деньги и ценность",
+           "file": null
+          },
+          {
+           "id": "anth-m32-6",
+           "title": "Политика, власть и государство",
+           "file": null
+          },
+          {
+           "id": "anth-m32-7",
+           "title": "Право, конфликт и насилие",
+           "file": null
+          },
+          {
+           "id": "anth-m32-8",
+           "title": "Религия, ритуал и космология",
+           "file": null
+          },
+          {
+           "id": "anth-m32-9",
+           "title": "Личность и самость в сравнении",
+           "file": null
+          },
+          {
+           "id": "anth-m32-10",
+           "title": "Этничность, нация и раса",
+           "file": null
+          },
+          {
+           "id": "anth-m32-11",
+           "title": "Мобильность, миграция и диаспора",
+           "file": null
+          },
+          {
+           "id": "anth-m32-12",
+           "title": "Снова о сравнении: универсалии и частности",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m33",
+         "number": 33,
+         "title": "Методы этнографического исследования и этика: продвинутый курс",
+         "kind": "обязательная",
+         "basedOn": "SOAS, Edinburgh, UCL, Cambridge, Oxford",
+         "description": "Полевые методы, исследовательская этика и групповой полевой проект на магистерском уровне.",
+         "lessons": [
+          {
+           "id": "anth-m33-1",
+           "title": "История и основания антропологического знания",
+           "file": null
+          },
+          {
+           "id": "anth-m33-2",
+           "title": "Включённое наблюдение: теория и практика",
+           "file": null
+          },
+          {
+           "id": "anth-m33-3",
+           "title": "Ведение полевых записей",
+           "file": null
+          },
+          {
+           "id": "anth-m33-4",
+           "title": "Качественное интервью: виды и техники",
+           "file": null
+          },
+          {
+           "id": "anth-m33-5",
+           "title": "Саморефлексия и позиционированность исследователя",
+           "file": null
+          },
+          {
+           "id": "anth-m33-6",
+           "title": "Этика исследования: согласие, вред, конфиденциальность",
+           "file": null
+          },
+          {
+           "id": "anth-m33-7",
+           "title": "Выбор поля: очное, онлайн, многолокальное",
+           "file": null
+          },
+          {
+           "id": "anth-m33-8",
+           "title": "Групповой полевой проект: организация и проведение",
+           "file": null
+          },
+          {
+           "id": "anth-m33-9",
+           "title": "Архивные и исторические методы и источники",
+           "file": null
+          },
+          {
+           "id": "anth-m33-10",
+           "title": "Визуальные и сенсорные методы",
+           "file": null
+          },
+          {
+           "id": "anth-m33-11",
+           "title": "Тематический анализ качественных данных",
+           "file": null
+          },
+          {
+           "id": "anth-m33-12",
+           "title": "Безопасность и оценка рисков в поле",
+           "file": null
+          },
+          {
+           "id": "anth-m33-13",
+           "title": "Репрезентация, публичность и прикладное использование исследований",
+           "file": null
+          },
+          {
+           "id": "anth-m33-14",
+           "title": "От полевых записей к аналитическому эссе",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m34",
+         "number": 34,
+         "title": "Медицинская антропология: критический и биокультурный подходы",
+         "kind": "по выбору",
+         "basedOn": "Oxford, UCL",
+         "description": "Продвинутый курс о том, как власть, неравенство и биосоциальные процессы формируют здоровье и болезнь.",
+         "lessons": [
+          {
+           "id": "anth-m34-1",
+           "title": "Недуг, болезнь и нездоровье: аналитическая рамка",
+           "file": null
+          },
+          {
+           "id": "anth-m34-2",
+           "title": "Биомедицина как культурная система",
+           "file": null
+          },
+          {
+           "id": "anth-m34-3",
+           "title": "Медицинский плюрализм и системы врачевания",
+           "file": null
+          },
+          {
+           "id": "anth-m34-4",
+           "title": "Критическая медицинская антропология: власть и неравенство",
+           "file": null
+          },
+          {
+           "id": "anth-m34-5",
+           "title": "Капитализм, колониализм и расизм как источники страдания",
+           "file": null
+          },
+          {
+           "id": "anth-m34-6",
+           "title": "Структурное насилие и социальное страдание",
+           "file": null
+          },
+          {
+           "id": "anth-m34-7",
+           "title": "Глобальное здравоохранение и его критики",
+           "file": null
+          },
+          {
+           "id": "anth-m34-8",
+           "title": "Фармацевтика и политика лечения",
+           "file": null
+          },
+          {
+           "id": "anth-m34-9",
+           "title": "Биосоциальная антропология: взаимодействие биологии и общества",
+           "file": null
+          },
+          {
+           "id": "anth-m34-10",
+           "title": "Токсичные инфраструктуры и экологическое здоровье",
+           "file": null
+          },
+          {
+           "id": "anth-m34-11",
+           "title": "Микробиомы и мультивидовое здоровье",
+           "file": null
+          },
+          {
+           "id": "anth-m34-12",
+           "title": "Хронические болезни и забота",
+           "file": null
+          },
+          {
+           "id": "anth-m34-13",
+           "title": "Климатический кризис и здоровье: биокультурный взгляд",
+           "file": null
+          },
+          {
+           "id": "anth-m34-14",
+           "title": "Медицинская антропология и политика здравоохранения",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m35",
+         "number": 35,
+         "title": "Антропология религии: продвинутый семинар",
+         "kind": "по выбору",
+         "basedOn": "UCL, LSE",
+         "description": "Углублённое изучение религиозной жизни: классические теории, мировые религии, секулярность и этика.",
+         "lessons": [
+          {
+           "id": "anth-m35-1",
+           "title": "Как определить религию: антропологические дискуссии",
+           "file": null
+          },
+          {
+           "id": "anth-m35-2",
+           "title": "Классические теории: Тайлор, Дюркгейм, Вебер",
+           "file": null
+          },
+          {
+           "id": "anth-m35-3",
+           "title": "Теории ритуала и обрядов перехода",
+           "file": null
+          },
+          {
+           "id": "anth-m35-4",
+           "title": "Символы и значение: интерпретативный подход",
+           "file": null
+          },
+          {
+           "id": "anth-m35-5",
+           "title": "Магия, колдовство и проблема рациональности",
+           "file": null
+          },
+          {
+           "id": "anth-m35-6",
+           "title": "Тотемизм и анимизм: новое прочтение",
+           "file": null
+          },
+          {
+           "id": "anth-m35-7",
+           "title": "Шаманизм и одержимость: современные интерпретации",
+           "file": null
+          },
+          {
+           "id": "anth-m35-8",
+           "title": "Обращение и мировые религии",
+           "file": null
+          },
+          {
+           "id": "anth-m35-9",
+           "title": "Ислам, христианство и буддизм в этнографиях",
+           "file": null
+          },
+          {
+           "id": "anth-m35-10",
+           "title": "Секуляризм и секулярное",
+           "file": null
+          },
+          {
+           "id": "anth-m35-11",
+           "title": "Религия, политика и насилие",
+           "file": null
+          },
+          {
+           "id": "anth-m35-12",
+           "title": "Этика, благочестие и формирование себя",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m36",
+         "number": 36,
+         "title": "Материальная, визуальная и цифровая культура: продвинутый курс",
+         "kind": "по выбору",
+         "basedOn": "UCL, LSE, Oxford",
+         "description": "Теории материальности, дизайна, технологий и мультимодальной антропологии.",
+         "lessons": [
+          {
+           "id": "anth-m36-1",
+           "title": "Почему вещи важны: теория материальной культуры",
+           "file": null
+          },
+          {
+           "id": "anth-m36-2",
+           "title": "Вещи, потребление и идентичность",
+           "file": null
+          },
+          {
+           "id": "anth-m36-3",
+           "title": "Антропология моды и одежды",
+           "file": null
+          },
+          {
+           "id": "anth-m36-4",
+           "title": "Искусство в публичной сфере",
+           "file": null
+          },
+          {
+           "id": "anth-m36-5",
+           "title": "Музеи, коллекции и колониальные предметы",
+           "file": null
+          },
+          {
+           "id": "anth-m36-6",
+           "title": "Этнографическое кино: теоретические дебаты",
+           "file": null
+          },
+          {
+           "id": "anth-m36-7",
+           "title": "Колониальная и постколониальная визуальная культура",
+           "file": null
+          },
+          {
+           "id": "anth-m36-8",
+           "title": "Дизайн-антропология: подходы и практика",
+           "file": null
+          },
+          {
+           "id": "anth-m36-9",
+           "title": "Антропология техники и технологий",
+           "file": null
+          },
+          {
+           "id": "anth-m36-10",
+           "title": "Этнография социальных сетей",
+           "file": null
+          },
+          {
+           "id": "anth-m36-11",
+           "title": "Данные, алгоритмы и вычисления",
+           "file": null
+          },
+          {
+           "id": "anth-m36-12",
+           "title": "Мультимодальная антропология: создавать, а не только писать",
+           "file": null
+          }
+         ]
         }
        ]
       },
       {
-       "id": "m10",
-       "number": 10,
-       "title": "Globalization and modern anthropology",
-       "description": "Anthropology in a connected, unequal and changing world.",
-       "lessons": [
+       "title": "2 семестр",
+       "modules": [
         {
-         "id": "anth-10-1",
-         "title": "Colonialism and its legacies",
-         "file": null
+         "id": "m37",
+         "number": 37,
+         "title": "Современная антропологическая теория: семинар",
+         "kind": "обязательная",
+         "basedOn": "SOAS, Oxford, Edinburgh",
+         "description": "Теории последних пяти десятилетий за пределами канона «отцов-основателей» и вопрос о том, что значит быть человеком.",
+         "lessons": [
+          {
+           "id": "anth-m37-1",
+           "title": "Теория после 1960-х: выход за пределы канона",
+           "file": null
+          },
+          {
+           "id": "anth-m37-2",
+           "title": "Структурализм и его критики",
+           "file": null
+          },
+          {
+           "id": "anth-m37-3",
+           "title": "Символическая и интерпретативная антропология: «насыщенное описание»",
+           "file": null
+          },
+          {
+           "id": "anth-m37-4",
+           "title": "Марксизм и политэкономия в современной антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m37-5",
+           "title": "Феминистская антропология и критика андроцентризма",
+           "file": null
+          },
+          {
+           "id": "anth-m37-6",
+           "title": "Власть, дискурс и правительственность: антропология после Фуко",
+           "file": null
+          },
+          {
+           "id": "anth-m37-7",
+           "title": "Постколониальная критика и колониальное наследие дисциплины",
+           "file": null
+          },
+          {
+           "id": "anth-m37-8",
+           "title": "Глобализация, потоки и многолокальная этнография",
+           "file": null
+          },
+          {
+           "id": "anth-m37-9",
+           "title": "Онтологический поворот и «иные миры»",
+           "file": null
+          },
+          {
+           "id": "anth-m37-10",
+           "title": "Этический поворот в антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m37-11",
+           "title": "Деколонизация антропологии сегодня",
+           "file": null
+          },
+          {
+           "id": "anth-m37-12",
+           "title": "Что значит быть человеком? Главный вопрос антропологии",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-10-2",
-         "title": "Globalization and culture",
-         "file": null
+         "id": "m38",
+         "number": 38,
+         "title": "Чтение и написание этнографии",
+         "kind": "обязательная",
+         "basedOn": "Edinburgh, SOAS, LSE, Cambridge",
+         "description": "Как читать, анализировать и писать этнографические тексты для академической и широкой аудитории.",
+         "lessons": [
+          {
+           "id": "anth-m38-1",
+           "title": "Этнографическая монография как жанр",
+           "file": null
+          },
+          {
+           "id": "anth-m38-2",
+           "title": "Как читать этнографию: вопрос, аргумент, данные",
+           "file": null
+          },
+          {
+           "id": "anth-m38-3",
+           "title": "Классические монографии и их устройство",
+           "file": null
+          },
+          {
+           "id": "anth-m38-4",
+           "title": "От полевых записей к тексту",
+           "file": null
+          },
+          {
+           "id": "anth-m38-5",
+           "title": "Описание, «насыщенное описание» и анализ",
+           "file": null
+          },
+          {
+           "id": "anth-m38-6",
+           "title": "Голос, рефлексивность и «я» этнографа",
+           "file": null
+          },
+          {
+           "id": "anth-m38-7",
+           "title": "Наследие «Писать культуру»: экспериментальная этнография",
+           "file": null
+          },
+          {
+           "id": "anth-m38-8",
+           "title": "Мультимодальная этнография: кино, звук, фотография, цифровое",
+           "file": null
+          },
+          {
+           "id": "anth-m38-9",
+           "title": "Как антропологи строят проекты и пишут тексты",
+           "file": null
+          },
+          {
+           "id": "anth-m38-10",
+           "title": "Письмо для широкой публики: блог, статья, аналитическая записка",
+           "file": null
+          },
+          {
+           "id": "anth-m38-11",
+           "title": "Как написать аналитическое эссе по антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m38-12",
+           "title": "Рецензия и критический разбор этнографии",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-10-3",
-         "title": "Migration and diaspora",
-         "file": null
+         "id": "m39",
+         "number": 39,
+         "title": "Тело, разум и психиатрия в разных культурах",
+         "kind": "по выбору",
+         "basedOn": "Oxford, SOAS, UCL",
+         "description": "Интерпретативные и феноменологические подходы к телу, болезни, психике и исцелению.",
+         "lessons": [
+          {
+           "id": "anth-m39-1",
+           "title": "Тело как предмет антропологии: от Мосса к телесности",
+           "file": null
+          },
+          {
+           "id": "anth-m39-2",
+           "title": "Феноменология опыта болезни",
+           "file": null
+          },
+          {
+           "id": "anth-m39-3",
+           "title": "Интерпретативные подходы: нарративы болезни",
+           "file": null
+          },
+          {
+           "id": "anth-m39-4",
+           "title": "Чувства и сенсорная антропология",
+           "file": null
+          },
+          {
+           "id": "anth-m39-5",
+           "title": "Гендер, сексуальность и тело",
+           "file": null
+          },
+          {
+           "id": "anth-m39-6",
+           "title": "Репродуктивные технологии и телесный опыт",
+           "file": null
+          },
+          {
+           "id": "anth-m39-7",
+           "title": "Смерть, умирание и траур",
+           "file": null
+          },
+          {
+           "id": "anth-m39-8",
+           "title": "Психологическая антропология: культура и психика",
+           "file": null
+          },
+          {
+           "id": "anth-m39-9",
+           "title": "Культура и психические расстройства: кросс-культурная психиатрия",
+           "file": null
+          },
+          {
+           "id": "anth-m39-10",
+           "title": "Дебаты о глобальном психическом здоровье",
+           "file": null
+          },
+          {
+           "id": "anth-m39-11",
+           "title": "Исцеление, ритуал и эффективность",
+           "file": null
+          },
+          {
+           "id": "anth-m39-12",
+           "title": "Инвалидность и телесные различия",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-10-4",
-         "title": "Anthropology of the digital world",
-         "file": null
+         "id": "m40",
+         "number": 40,
+         "title": "Окружающая среда, мультивидовые миры и антропоцен",
+         "kind": "по выбору",
+         "basedOn": "UCL, LSE, Oxford, SOAS",
+         "description": "Продвинутые подходы к отношениям людей, других видов и среды в эпоху антропоцена.",
+         "lessons": [
+          {
+           "id": "anth-m40-1",
+           "title": "Природа и культура: история разделения",
+           "file": null
+          },
+          {
+           "id": "anth-m40-2",
+           "title": "Экологическая антропология и экология человека",
+           "file": null
+          },
+          {
+           "id": "anth-m40-3",
+           "title": "Поведенческая экология человека: эволюционный подход",
+           "file": null
+          },
+          {
+           "id": "anth-m40-4",
+           "title": "Мультивидовая этнография: методы и споры",
+           "file": null
+          },
+          {
+           "id": "anth-m40-5",
+           "title": "Анимизм и отношения с нечеловеческими существами",
+           "file": null
+          },
+          {
+           "id": "anth-m40-6",
+           "title": "Дебаты об антропоцене",
+           "file": null
+          },
+          {
+           "id": "anth-m40-7",
+           "title": "Этнография изменения климата",
+           "file": null
+          },
+          {
+           "id": "anth-m40-8",
+           "title": "Токсичность, загрязнение и инфраструктура",
+           "file": null
+          },
+          {
+           "id": "anth-m40-9",
+           "title": "Еда, место и мобильность",
+           "file": null
+          },
+          {
+           "id": "anth-m40-10",
+           "title": "Добыча ресурсов и экологическая справедливость",
+           "file": null
+          },
+          {
+           "id": "anth-m40-11",
+           "title": "Знания коренных народов и охрана природы",
+           "file": null
+          },
+          {
+           "id": "anth-m40-12",
+           "title": "Как писать об экологическом будущем",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "anth-10-5",
-         "title": "Environment and the Anthropocene",
-         "file": null
+         "id": "m41",
+         "number": 41,
+         "title": "Развитие, политика и прикладная антропология",
+         "kind": "по выбору",
+         "basedOn": "LSE, UCL, Edinburgh, Cambridge",
+         "description": "Антропология в мире политики, помощи и прикладной работы: критика развития и профессиональные навыки.",
+         "lessons": [
+          {
+           "id": "anth-m41-1",
+           "title": "Генеалогия понятия «развитие»",
+           "file": null
+          },
+          {
+           "id": "anth-m41-2",
+           "title": "Антропологическая критика развития",
+           "file": null
+          },
+          {
+           "id": "anth-m41-3",
+           "title": "Помощь, НКО и гуманитаризм как объекты исследования",
+           "file": null
+          },
+          {
+           "id": "anth-m41-4",
+           "title": "Бедность, неравенство и средства к существованию",
+           "file": null
+          },
+          {
+           "id": "anth-m41-5",
+           "title": "Гендерные подходы в политике развития",
+           "file": null
+          },
+          {
+           "id": "anth-m41-6",
+           "title": "Земля, собственность и добыча ресурсов",
+           "file": null
+          },
+          {
+           "id": "anth-m41-7",
+           "title": "Государство, бюрократия и документы",
+           "file": null
+          },
+          {
+           "id": "anth-m41-8",
+           "title": "Антропология и выработка государственной политики",
+           "file": null
+          },
+          {
+           "id": "anth-m41-9",
+           "title": "Прикладная и вовлечённая антропология",
+           "file": null
+          },
+          {
+           "id": "anth-m41-10",
+           "title": "Антропология за пределами академии: карьера",
+           "file": null
+          },
+          {
+           "id": "anth-m41-11",
+           "title": "Как написать аналитическую записку для политиков",
+           "file": null
+          },
+          {
+           "id": "anth-m41-12",
+           "title": "Этика вмешательства и ответственность антрополога",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m42",
+         "number": 42,
+         "title": "Нация, этничность, раса, миграция и насилие",
+         "kind": "по выбору",
+         "basedOn": "UCL, SOAS, LSE",
+         "description": "Продвинутый курс об этнических и национальных границах, мобильности, преступности и политическом насилии.",
+         "lessons": [
+          {
+           "id": "anth-m42-1",
+           "title": "Этничность как социальный конструкт",
+           "file": null
+          },
+          {
+           "id": "anth-m42-2",
+           "title": "Нации и национализм: теоретические дебаты",
+           "file": null
+          },
+          {
+           "id": "anth-m42-3",
+           "title": "Раса и расизм: история и ответственность антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m42-4",
+           "title": "Границы и гражданство",
+           "file": null
+          },
+          {
+           "id": "anth-m42-5",
+           "title": "Миграция и мобильность: аналитические категории",
+           "file": null
+          },
+          {
+           "id": "anth-m42-6",
+           "title": "Диаспора: культура, политика, идентичность",
+           "file": null
+          },
+          {
+           "id": "anth-m42-7",
+           "title": "Беженцы и перемещённые лица: этнографические исследования",
+           "file": null
+          },
+          {
+           "id": "anth-m42-8",
+           "title": "Преступность, полиция и наказание",
+           "file": null
+          },
+          {
+           "id": "anth-m42-9",
+           "title": "Политическое насилие и война",
+           "file": null
+          },
+          {
+           "id": "anth-m42-10",
+           "title": "Последствия насилия: память, травма и примирение",
+           "file": null
+          },
+          {
+           "id": "anth-m42-11",
+           "title": "Мультикультурализм и принадлежность",
+           "file": null
+          },
+          {
+           "id": "anth-m42-12",
+           "title": "Этнография конфликта: методы и этика",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "2 год",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m43",
+         "number": 43,
+         "title": "Смешанные и количественные методы для антропологов",
+         "kind": "обязательная",
+         "basedOn": "UCL, Oxford, Chicago, Harvard",
+         "description": "Когда и как цифры помогают этнографии: выборка, опросы, статистика, сети и пространственный анализ.",
+         "lessons": [
+          {
+           "id": "anth-m43-1",
+           "title": "Когда цифры помогают этнографии",
+           "file": null
+          },
+          {
+           "id": "anth-m43-2",
+           "title": "Исследовательские вопросы для смешанных методов",
+           "file": null
+          },
+          {
+           "id": "anth-m43-3",
+           "title": "Выборка в полевом исследовании",
+           "file": null
+          },
+          {
+           "id": "anth-m43-4",
+           "title": "Опросы и анкеты",
+           "file": null
+          },
+          {
+           "id": "anth-m43-5",
+           "title": "Основы описательной статистики",
+           "file": null
+          },
+          {
+           "id": "anth-m43-6",
+           "title": "Основы статистического вывода",
+           "file": null
+          },
+          {
+           "id": "anth-m43-7",
+           "title": "Основы регрессионного анализа",
+           "file": null
+          },
+          {
+           "id": "anth-m43-8",
+           "title": "Анализ социальных сетей",
+           "file": null
+          },
+          {
+           "id": "anth-m43-9",
+           "title": "Пространственные методы и основы ГИС",
+           "file": null
+          },
+          {
+           "id": "anth-m43-10",
+           "title": "Статистическое программирование: первый учебный проект",
+           "file": null
+          },
+          {
+           "id": "anth-m43-11",
+           "title": "Интеграция качественных и количественных данных",
+           "file": null
+          },
+          {
+           "id": "anth-m43-12",
+           "title": "Управление данными и обмен ими",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m44",
+         "number": 44,
+         "title": "Региональная этнография: как изучать регион",
+         "kind": "по выбору",
+         "basedOn": "SOAS, Cambridge, Oxford, Edinburgh",
+         "description": "Шаблон углублённого изучения одного региона по выбору: история, классические этнографии, языки и текущие дебаты.",
+         "lessons": [
+          {
+           "id": "anth-m44-1",
+           "title": "Почему знание региона всё ещё важно",
+           "file": null
+          },
+          {
+           "id": "anth-m44-2",
+           "title": "История и колониальное прошлое региона",
+           "file": null
+          },
+          {
+           "id": "anth-m44-3",
+           "title": "Классические этнографии региона",
+           "file": null
+          },
+          {
+           "id": "anth-m44-4",
+           "title": "Родство и социальная организация в регионе",
+           "file": null
+          },
+          {
+           "id": "anth-m44-5",
+           "title": "Религия и ритуал в регионе",
+           "file": null
+          },
+          {
+           "id": "anth-m44-6",
+           "title": "Политика, государство и постколониальное нациестроительство",
+           "file": null
+          },
+          {
+           "id": "anth-m44-7",
+           "title": "Экономика, труд и глобализация",
+           "file": null
+          },
+          {
+           "id": "anth-m44-8",
+           "title": "Гендер в региональной этнографии",
+           "file": null
+          },
+          {
+           "id": "anth-m44-9",
+           "title": "Актуальные дебаты в антропологии региона",
+           "file": null
+          },
+          {
+           "id": "anth-m44-10",
+           "title": "Регионоведение и антропология: различие подходов",
+           "file": null
+          },
+          {
+           "id": "anth-m44-11",
+           "title": "Языки региона и почему они важны",
+           "file": null
+          },
+          {
+           "id": "anth-m44-12",
+           "title": "Как составить собственную региональную библиографию",
+           "file": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "2 семестр",
+       "modules": [
+        {
+         "id": "m45",
+         "number": 45,
+         "title": "Магистерская диссертация: от вопроса до готового текста",
+         "kind": "обязательная",
+         "basedOn": "Oxford, LSE, SOAS, Cambridge, UCL",
+         "description": "Как спланировать, провести и написать магистерскую диссертацию объёмом от 10 000 до 30 000 слов.",
+         "lessons": [
+          {
+           "id": "anth-m45-1",
+           "title": "Выбор исследовательского вопроса для магистерской работы",
+           "file": null
+          },
+          {
+           "id": "anth-m45-2",
+           "title": "Этнографический, архивный или библиотечный дизайн исследования",
+           "file": null
+          },
+          {
+           "id": "anth-m45-3",
+           "title": "Критический обзор литературы",
+           "file": null
+          },
+          {
+           "id": "anth-m45-4",
+           "title": "Методология и дизайн исследования",
+           "file": null
+          },
+          {
+           "id": "anth-m45-5",
+           "title": "Этическое одобрение магистерского проекта",
+           "file": null
+          },
+          {
+           "id": "anth-m45-6",
+           "title": "Короткая летняя полевая работа: планирование и безопасность",
+           "file": null
+          },
+          {
+           "id": "anth-m45-7",
+           "title": "Работа с научным руководителем",
+           "file": null
+          },
+          {
+           "id": "anth-m45-8",
+           "title": "Структура диссертации на 10 000 слов",
+           "file": null
+          },
+          {
+           "id": "anth-m45-9",
+           "title": "Построение аргумента на основе данных",
+           "file": null
+          },
+          {
+           "id": "anth-m45-10",
+           "title": "Расширенная диссертация на 30 000 слов",
+           "file": null
+          },
+          {
+           "id": "anth-m45-11",
+           "title": "Черновики, переработка и редактура",
+           "file": null
+          },
+          {
+           "id": "anth-m45-12",
+           "title": "Презентация проекта на семинаре",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Докторантура (PhD)",
+   "description": "Аспирантские курсы по образцу ведущих университетов США и Великобритании: теоретические просеминары, докторские методы, проект и гранты, этика и квалификационные экзамены. Затем — путь к защите: полевая работа длительностью около года и диссертация.",
+   "years": [
+    {
+     "title": "Курсовая подготовка",
+     "semesters": [
+      {
+       "title": "Обязательные курсы",
+       "modules": [
+        {
+         "id": "m46",
+         "number": 46,
+         "title": "Аспирантский просеминар I: история антропологической теории",
+         "kind": "обязательная",
+         "basedOn": "Harvard, Berkeley, Stanford, Chicago, Michigan",
+         "description": "Углублённое чтение первоисточников классической теории от эволюционизма до рефлексивного поворота.",
+         "lessons": [
+          {
+           "id": "anth-m46-1",
+           "title": "Эволюционизм: Морган, Тайлор и стадии развития общества",
+           "file": null
+          },
+          {
+           "id": "anth-m46-2",
+           "title": "Боас: исторический партикуляризм и культурный релятивизм",
+           "file": null
+          },
+          {
+           "id": "anth-m46-3",
+           "title": "Дюркгейм и Мосс: социальные факты, коллективные представления, дар",
+           "file": null
+          },
+          {
+           "id": "anth-m46-4",
+           "title": "Малиновский и функционализм: становление полевого метода",
+           "file": null
+          },
+          {
+           "id": "anth-m46-5",
+           "title": "Радклифф-Браун и понятие социальной структуры",
+           "file": null
+          },
+          {
+           "id": "anth-m46-6",
+           "title": "Бенедикт и Мид: наследие школы «культура и личность»",
+           "file": null
+          },
+          {
+           "id": "anth-m46-7",
+           "title": "Манчестерская школа: процесс, конфликт и ситуационный анализ",
+           "file": null
+          },
+          {
+           "id": "anth-m46-8",
+           "title": "Леви-Стросс: структурный анализ родства и мифа",
+           "file": null
+          },
+          {
+           "id": "anth-m46-9",
+           "title": "Интерпретативная антропология: Гирц и символические подходы",
+           "file": null
+          },
+          {
+           "id": "anth-m46-10",
+           "title": "Культурная экология и культурный материализм",
+           "file": null
+          },
+          {
+           "id": "anth-m46-11",
+           "title": "Марксистская антропология и мир-системная история: Эрик Вольф",
+           "file": null
+          },
+          {
+           "id": "anth-m46-12",
+           "title": "Теория практики: Бурдьё и Ортнер",
+           "file": null
+          },
+          {
+           "id": "anth-m46-13",
+           "title": "Феминистская антропология в истории дисциплины",
+           "file": null
+          },
+          {
+           "id": "anth-m46-14",
+           "title": "«Писать культуру»: рефлексивный поворот и его итоги",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m47",
+         "number": 47,
+         "title": "Аспирантский просеминар II: социальная теория и современные дебаты",
+         "kind": "обязательная",
+         "basedOn": "Harvard, Stanford, Berkeley, Yale, Chicago",
+         "description": "Ключевые социальные теоретики и современные дебаты, прочитанные через этнографию.",
+         "lessons": [
+          {
+           "id": "anth-m47-1",
+           "title": "Маркс: капитал, труд и стоимость",
+           "file": null
+          },
+          {
+           "id": "anth-m47-2",
+           "title": "Вебер: смысл, рационализация и господство",
+           "file": null
+          },
+          {
+           "id": "anth-m47-3",
+           "title": "Снова Дюркгейм: солидарность и сакральное",
+           "file": null
+          },
+          {
+           "id": "anth-m47-4",
+           "title": "Грамши и гегемония",
+           "file": null
+          },
+          {
+           "id": "anth-m47-5",
+           "title": "Фуко: власть, дисциплина и биополитика",
+           "file": null
+          },
+          {
+           "id": "anth-m47-6",
+           "title": "Постколониальная теория: Саид и Фанон",
+           "file": null
+          },
+          {
+           "id": "anth-m47-7",
+           "title": "Феминистская и квир-теория в антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m47-8",
+           "title": "Раса и критическая расовая теория",
+           "file": null
+          },
+          {
+           "id": "anth-m47-9",
+           "title": "Акторно-сетевая теория и исследования науки и технологий",
+           "file": null
+          },
+          {
+           "id": "anth-m47-10",
+           "title": "Онтологический поворот: аргументы и критика",
+           "file": null
+          },
+          {
+           "id": "anth-m47-11",
+           "title": "Антропология этики и блага",
+           "file": null
+          },
+          {
+           "id": "anth-m47-12",
+           "title": "Теория аффекта в антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m47-13",
+           "title": "Антропоцен и мультивидовая теория",
+           "file": null
+          },
+          {
+           "id": "anth-m47-14",
+           "title": "Теория через этнографию: как применять теорию",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m48",
+         "number": 48,
+         "title": "Докторские методы: длительная полевая работа",
+         "kind": "обязательная",
+         "basedOn": "Harvard, Stanford, Chicago, Cambridge",
+         "description": "Проектирование и проведение многомесячного полевого исследования и работа с собранными данными.",
+         "lessons": [
+          {
+           "id": "anth-m48-1",
+           "title": "Эпистемология: что считается этнографическим свидетельством",
+           "file": null
+          },
+          {
+           "id": "anth-m48-2",
+           "title": "Дизайн исследования для девяти и более месяцев",
+           "file": null
+          },
+          {
+           "id": "anth-m48-3",
+           "title": "Включённое наблюдение в масштабе диссертации",
+           "file": null
+          },
+          {
+           "id": "anth-m48-4",
+           "title": "Типы интервью: истории жизни, полуструктурированные, групповые",
+           "file": null
+          },
+          {
+           "id": "anth-m48-5",
+           "title": "Как хорошо проводить качественные интервью",
+           "file": null
+          },
+          {
+           "id": "anth-m48-6",
+           "title": "Исторические методы: архивы в докторском исследовании",
+           "file": null
+          },
+          {
+           "id": "anth-m48-7",
+           "title": "Опросы, переписи и данные о домохозяйствах",
+           "file": null
+          },
+          {
+           "id": "anth-m48-8",
+           "title": "Анализ дискурса и конверсационный анализ",
+           "file": null
+          },
+          {
+           "id": "anth-m48-9",
+           "title": "Визуальные и онлайн-методы в длительном поле",
+           "file": null
+          },
+          {
+           "id": "anth-m48-10",
+           "title": "Полевые записи, управление данными и их защита",
+           "file": null
+          },
+          {
+           "id": "anth-m48-11",
+           "title": "Кодирование и программы для качественного анализа",
+           "file": null
+          },
+          {
+           "id": "anth-m48-12",
+           "title": "Позиционированность, власть и работа с ассистентами",
+           "file": null
+          },
+          {
+           "id": "anth-m48-13",
+           "title": "Безопасность и риски при длительной полевой работе",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m49",
+         "number": 49,
+         "title": "Дизайн исследования, проспект и грантовые заявки",
+         "kind": "обязательная",
+         "basedOn": "Harvard, Stanford, Chicago, Michigan, Cambridge, Berkeley",
+         "description": "Как превратить научный интерес в защищённый проспект и успешные заявки на финансирование полевой работы.",
+         "lessons": [
+          {
+           "id": "anth-m49-1",
+           "title": "От интереса к исследовательскому вопросу",
+           "file": null
+          },
+          {
+           "id": "anth-m49-2",
+           "title": "Позиция в литературе: «лакуна» и вклад",
+           "file": null
+          },
+          {
+           "id": "anth-m49-3",
+           "title": "Гипотезы или открытые этнографические вопросы",
+           "file": null
+          },
+          {
+           "id": "anth-m49-4",
+           "title": "Обоснование поля, выборки и методов",
+           "file": null
+          },
+          {
+           "id": "anth-m49-5",
+           "title": "Выполнимость, предварительное исследование и языковая готовность",
+           "file": null
+          },
+          {
+           "id": "anth-m49-6",
+           "title": "График и бюджет исследования",
+           "file": null
+          },
+          {
+           "id": "anth-m49-7",
+           "title": "Проспект: 8–10 или 25–30 страниц",
+           "file": null
+          },
+          {
+           "id": "anth-m49-8",
+           "title": "Грант фонда Веннера-Грена: чего ждут рецензенты",
+           "file": null
+          },
+          {
+           "id": "anth-m49-9",
+           "title": "Другие фонды: как адаптировать заявку под спонсора",
+           "file": null
+          },
+          {
+           "id": "anth-m49-10",
+           "title": "Подача заявок сразу в несколько фондов",
+           "file": null
+          },
+          {
+           "id": "anth-m49-11",
+           "title": "Взаимное рецензирование черновиков на семинаре",
+           "file": null
+          },
+          {
+           "id": "anth-m49-12",
+           "title": "Повторная подача: ответ на замечания рецензентов",
+           "file": null
+          },
+          {
+           "id": "anth-m49-13",
+           "title": "Защита проспекта и симпозиум по проспектам",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m50",
+         "number": 50,
+         "title": "Этика исследований, этическая экспертиза и добросовестность",
+         "kind": "обязательная",
+         "basedOn": "Michigan, Harvard, Stanford, Berkeley, Cambridge, SOAS, Edinburgh",
+         "description": "Профессиональная этика, этическая экспертиза проектов и ответственное ведение исследований на докторском уровне.",
+         "lessons": [
+          {
+           "id": "anth-m50-1",
+           "title": "Зачем антропологии этика: история громких споров",
+           "file": null
+          },
+          {
+           "id": "anth-m50-2",
+           "title": "Профессиональные этические кодексы в антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m50-3",
+           "title": "Информированное согласие: письменное, устное, продолжающееся",
+           "file": null
+          },
+          {
+           "id": "anth-m50-4",
+           "title": "«Не навреди»: уязвимые группы и риски",
+           "file": null
+          },
+          {
+           "id": "anth-m50-5",
+           "title": "Конфиденциальность, анонимность и псевдонимы",
+           "file": null
+          },
+          {
+           "id": "anth-m50-6",
+           "title": "Заявка в этический комитет университета",
+           "file": null
+          },
+          {
+           "id": "anth-m50-7",
+           "title": "Обучение защите участников исследований",
+           "file": null
+          },
+          {
+           "id": "anth-m50-8",
+           "title": "Разрешения принимающей страны на исследование",
+           "file": null
+          },
+          {
+           "id": "anth-m50-9",
+           "title": "Защита и хранение данных",
+           "file": null
+          },
+          {
+           "id": "anth-m50-10",
+           "title": "Безопасность исследователя: формальная оценка рисков",
+           "file": null
+          },
+          {
+           "id": "anth-m50-11",
+           "title": "Этика сотрудничества, взаимности и оплаты",
+           "file": null
+          },
+          {
+           "id": "anth-m50-12",
+           "title": "Ответственное ведение исследований: авторство и честность",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m51",
+         "number": 51,
+         "title": "Региональная литература, языки и обзорные эссе",
+         "kind": "обязательная",
+         "basedOn": "Harvard, Stanford, Berkeley, Cambridge, SOAS",
+         "description": "Подготовка к квалификационным экзаменам: списки литературы, обзорные эссе, языковые требования и устный экзамен.",
+         "lessons": [
+          {
+           "id": "anth-m51-1",
+           "title": "Зачем нужны квалификационные экзамены",
+           "file": null
+          },
+          {
+           "id": "anth-m51-2",
+           "title": "Как выбрать научный комитет",
+           "file": null
+          },
+          {
+           "id": "anth-m51-3",
+           "title": "Список литературы: до 200 позиций",
+           "file": null
+          },
+          {
+           "id": "anth-m51-4",
+           "title": "Тематические, региональные и теоретические обзорные эссе",
+           "file": null
+          },
+          {
+           "id": "anth-m51-5",
+           "title": "Форматы эссе: программа курса, генеалогия, аргумент, обзор",
+           "file": null
+          },
+          {
+           "id": "anth-m51-6",
+           "title": "Библиографическое эссе, которое не «о вашем проекте»",
+           "file": null
+          },
+          {
+           "id": "anth-m51-7",
+           "title": "Регион: история, классические этнографии, текущие дебаты",
+           "file": null
+          },
+          {
+           "id": "anth-m51-8",
+           "title": "Языковой план: научные и полевые языки",
+           "file": null
+          },
+          {
+           "id": "anth-m51-9",
+           "title": "Как сдать экзамен по переводу",
+           "file": null
+          },
+          {
+           "id": "anth-m51-10",
+           "title": "Языковое погружение и интенсивные курсы",
+           "file": null
+          },
+          {
+           "id": "anth-m51-11",
+           "title": "Подготовка к устному экзамену",
+           "file": null
+          },
+          {
+           "id": "anth-m51-12",
+           "title": "Результаты экзамена, пересдача и статус соискателя",
+           "file": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Курсы по выбору",
+       "modules": [
+        {
+         "id": "m52",
+         "number": 52,
+         "title": "Археологическая теория и метод: аспирантский курс",
+         "kind": "по выбору",
+         "basedOn": "Harvard, Stanford, Chicago, Michigan, Berkeley",
+         "description": "Продвинутая археологическая теория, систематика, анализ данных и лабораторные методы для аспирантов-археологов.",
+         "lessons": [
+          {
+           "id": "anth-m52-1",
+           "title": "История археологической мысли: культурно-историческая археология",
+           "file": null
+          },
+          {
+           "id": "anth-m52-2",
+           "title": "Процессуальная («новая») археология",
+           "file": null
+          },
+          {
+           "id": "anth-m52-3",
+           "title": "Постпроцессуальная и интерпретативная археология",
+           "file": null
+          },
+          {
+           "id": "anth-m52-4",
+           "title": "Современные дебаты: материальность, агентность, деколонизация",
+           "file": null
+          },
+          {
+           "id": "anth-m52-5",
+           "title": "Археологическая систематика: типология и классификация",
+           "file": null
+          },
+          {
+           "id": "anth-m52-6",
+           "title": "Проектирование разведок и раскопок",
+           "file": null
+          },
+          {
+           "id": "anth-m52-7",
+           "title": "Методы датирования и построение хронологии",
+           "file": null
+          },
+          {
+           "id": "anth-m52-8",
+           "title": "Анализ археологических массивов данных и статистика",
+           "file": null
+          },
+          {
+           "id": "anth-m52-9",
+           "title": "ГИС и пространственный анализ",
+           "file": null
+          },
+          {
+           "id": "anth-m52-10",
+           "title": "Лабораторные методы: стабильные изотопы, масс-спектрометрия, археометрия",
+           "file": null
+          },
+          {
+           "id": "anth-m52-11",
+           "title": "Наследие, местные сообщества и этика",
+           "file": null
+          },
+          {
+           "id": "anth-m52-12",
+           "title": "Профессионализация: публикации, разрешения и карьера",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m53",
+         "number": 53,
+         "title": "Широта четырёх областей: биологическая и лингвистическая антропология",
+         "kind": "по выбору",
+         "basedOn": "Michigan, Berkeley, Yale, UCL",
+         "description": "Аспирантский обзор исследовательских направлений биологической и лингвистической антропологии для широкой профессиональной подготовки.",
+         "lessons": [
+          {
+           "id": "anth-m53-1",
+           "title": "Эволюционная теория и генетика человека: обзор исследований",
+           "file": null
+          },
+          {
+           "id": "anth-m53-2",
+           "title": "Поведение и экология приматов: исследовательские вопросы",
+           "file": null
+          },
+          {
+           "id": "anth-m53-3",
+           "title": "Палеоантропология: ископаемая летопись гомининов",
+           "file": null
+          },
+          {
+           "id": "anth-m53-4",
+           "title": "Морфология человека и биология скелета",
+           "file": null
+          },
+          {
+           "id": "anth-m53-5",
+           "title": "Адаптация и изменчивость: почему «раса» биологически несостоятельна",
+           "file": null
+          },
+          {
+           "id": "anth-m53-6",
+           "title": "Поведенческая экология человека: исследовательская программа",
+           "file": null
+          },
+          {
+           "id": "anth-m53-7",
+           "title": "Эволюционная медицина: направления исследований",
+           "file": null
+          },
+          {
+           "id": "anth-m53-8",
+           "title": "Исследовательские стратегии и статистика в биоантропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m53-9",
+           "title": "Лабораторные и полевые методы биологической антропологии",
+           "file": null
+          },
+          {
+           "id": "anth-m53-10",
+           "title": "Язык, культура и мышление: аспирантский обзор",
+           "file": null
+          },
+          {
+           "id": "anth-m53-11",
+           "title": "Речевые сообщества и языковые идеологии",
+           "file": null
+          },
+          {
+           "id": "anth-m53-12",
+           "title": "Лингвистическая полевая работа и анализ дискурса",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Исследование и диссертация",
+     "semesters": [
+      {
+       "title": "Этапы докторского исследования",
+       "modules": [
+        {
+         "id": "m54",
+         "number": 54,
+         "title": "Путь докторанта: от проекта и полевой работы до защиты",
+         "kind": "обязательная",
+         "basedOn": "Harvard, Stanford, Berkeley, Chicago, Michigan, Yale, Cambridge",
+         "description": "Пошаговый путеводитель по докторантуре: экзамены, проспект, гранты, этика, полевая работа, написание и защита диссертации.",
+         "lessons": [
+          {
+           "id": "anth-m54-1",
+           "title": "Карта шестилетней программы и предельные сроки",
+           "file": null
+          },
+          {
+           "id": "anth-m54-2",
+           "title": "Первые два года: курсы, руководитель, комитет",
+           "file": null
+          },
+          {
+           "id": "anth-m54-3",
+           "title": "Предварительное летнее исследование и малые гранты",
+           "file": null
+          },
+          {
+           "id": "anth-m54-4",
+           "title": "Языковые требования: план и экзамены",
+           "file": null
+          },
+          {
+           "id": "anth-m54-5",
+           "title": "Квалификационные экзамены и статус соискателя",
+           "file": null
+          },
+          {
+           "id": "anth-m54-6",
+           "title": "Проспект и его защита",
+           "file": null
+          },
+          {
+           "id": "anth-m54-7",
+           "title": "Сезон грантов: Веннер-Грен и несколько фондов сразу",
+           "file": null
+          },
+          {
+           "id": "anth-m54-8",
+           "title": "Этическое одобрение, обучение и разрешения страны",
+           "file": null
+          },
+          {
+           "id": "anth-m54-9",
+           "title": "Полевая работа: девять и более месяцев",
+           "file": null
+          },
+          {
+           "id": "anth-m54-10",
+           "title": "Возвращение: отчёт, систематизация данных, обмен опытом",
+           "file": null
+          },
+          {
+           "id": "anth-m54-11",
+           "title": "Написание: главы, отзывы комитета, около 300 страниц",
+           "file": null
+          },
+          {
+           "id": "anth-m54-12",
+           "title": "Защита и что дальше: преподавание, публикации, работа",
+           "file": null
+          }
+         ]
         }
        ]
       }

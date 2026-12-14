@@ -1,295 +1,3680 @@
 {
- "code": "CRIM 101",
- "mark": "Cr",
- "title": "Criminology",
- "subtitle": "Why crime happens, how we measure it, and how society responds.",
- "description": "A first-year course in the scientific study of crime. You will learn how crime is defined and measured, the main theories that try to explain it, the main types of crime, the experience of victims, and how police, courts and prisons work. For understanding only.",
+ "code": "CRIM",
+ "mark": "Кр",
+ "title": "Криминология",
+ "subtitle": "Почему совершаются преступления, как их измеряют и как общество на них отвечает.",
+ "description": "Полная программа по криминологии по образцу ведущих университетов мира: бакалавриат, магистратура и докторантура. Определение и измерение преступности, теории, виды преступлений, жертвы, полиция, суды и тюрьмы, методы исследования. Только для понимания.",
  "color": "#a8323e",
- "level": "Undergraduate, Year 1",
- "language": "English (B2) with Russian key terms",
- "years": [
+ "level": "Бакалавриат · Магистратура · PhD",
+ "language": "ru",
+ "levels": [
   {
-   "title": "Year 1",
-   "semesters": [
+   "title": "Бакалавриат",
+   "description": "Четырёхлетняя программа даёт базовые знания о преступности, теориях её объяснения и устройстве уголовной юстиции, а также навыки исследования и анализа данных. В трёхлетних британских программах материал 3 и 4 курсов изучается за один последний год.",
+   "years": [
     {
-     "title": "Semester 1",
-     "modules": [
+     "title": "1 курс",
+     "semesters": [
       {
-       "id": "m1",
-       "number": 1,
-       "title": "What is crime?",
-       "description": "How crime is defined, how it differs from deviance and harm, and how we try to count it.",
-       "lessons": [
+       "title": "1 семестр",
+       "modules": [
         {
-         "id": "crim-1-1",
-         "title": "What is crime? Four ways to define it",
-         "file": "lessons/crim-1-1.json"
+         "id": "m1",
+         "number": 1,
+         "title": "Введение в криминологию",
+         "kind": "обязательная",
+         "basedOn": "Edinburgh, Toronto, Maryland, Leeds, KCL",
+         "description": "Обзор того, как криминология определяет, измеряет и объясняет преступность и реакцию общества на неё.",
+         "lessons": [
+          {
+           "id": "crim-m1-1",
+           "title": "Что такое преступление? Четыре способа его определить",
+           "file": "lessons/crim-m1-1.json",
+           "legacy": "crim-1-1"
+          },
+          {
+           "id": "crim-m1-2",
+           "title": "Преступление и наказание в истории: обзор",
+           "file": null
+          },
+          {
+           "id": "crim-m1-3",
+           "title": "Преступление и личность",
+           "file": null
+          },
+          {
+           "id": "crim-m1-4",
+           "title": "Преступление и общество",
+           "file": null
+          },
+          {
+           "id": "crim-m1-5",
+           "title": "Преступность и социальное неравенство",
+           "file": null
+          },
+          {
+           "id": "crim-m1-6",
+           "title": "Преступность и город",
+           "file": null
+          },
+          {
+           "id": "crim-m1-7",
+           "title": "Преступность и конформность",
+           "file": null
+          },
+          {
+           "id": "crim-m1-8",
+           "title": "Криминализация: как создаются законы",
+           "file": null
+          },
+          {
+           "id": "crim-m1-9",
+           "title": "Что мы знаем и чего не знаем о преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m1-10",
+           "title": "Преступность в зеркале СМИ",
+           "file": null
+          },
+          {
+           "id": "crim-m1-11",
+           "title": "Политика и контроль над преступностью",
+           "file": null
+          },
+          {
+           "id": "crim-m1-12",
+           "title": "«Забытая криминология» и объяснение современного мира",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-1-2",
-         "title": "Crime, deviance and social harm",
-         "file": null
+         "id": "m2",
+         "number": 2,
+         "title": "Введение в систему уголовной юстиции",
+         "kind": "обязательная",
+         "basedOn": "Maryland, Toronto, Leeds, UC Irvine, KCL",
+         "description": "Как устроены и взаимодействуют полиция, обвинение, суды и органы исполнения наказаний — на примере англо-американской модели в сравнении с другими системами.",
+         "lessons": [
+          {
+           "id": "crim-m2-1",
+           "title": "Система уголовной юстиции: институты и ведомства",
+           "file": null
+          },
+          {
+           "id": "crim-m2-2",
+           "title": "Цели уголовной юстиции и функции наказания",
+           "file": null
+          },
+          {
+           "id": "crim-m2-3",
+           "title": "Полиция: роль и полномочия",
+           "file": null
+          },
+          {
+           "id": "crim-m2-4",
+           "title": "Уголовный процесс: от задержания до обвинения",
+           "file": null
+          },
+          {
+           "id": "crim-m2-5",
+           "title": "Уголовное преследование: роль обвинения",
+           "file": null
+          },
+          {
+           "id": "crim-m2-6",
+           "title": "Судебное разбирательство и уголовные суды",
+           "file": null
+          },
+          {
+           "id": "crim-m2-7",
+           "title": "Назначение наказания: цели и процедура",
+           "file": null
+          },
+          {
+           "id": "crim-m2-8",
+           "title": "Лишение свободы как вид наказания",
+           "file": null
+          },
+          {
+           "id": "crim-m2-9",
+           "title": "Пробация и исправительные меры в обществе",
+           "file": null
+          },
+          {
+           "id": "crim-m2-10",
+           "title": "Потерпевший в уголовном процессе",
+           "file": null
+          },
+          {
+           "id": "crim-m2-11",
+           "title": "Правосудие в отношении несовершеннолетних: особая система",
+           "file": null
+          },
+          {
+           "id": "crim-m2-12",
+           "title": "Надлежащая правовая процедура или контроль над преступностью?",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-1-3",
-         "title": "Measuring crime: police-recorded statistics",
-         "file": null
+         "id": "m3",
+         "number": 3,
+         "title": "Право и общество: введение в социально-правовые исследования",
+         "kind": "обязательная",
+         "basedOn": "Toronto, UC Irvine",
+         "description": "Как право создаётся, применяется и работает в реальной жизни общества, политики и неравенства.",
+         "lessons": [
+          {
+           "id": "crim-m3-1",
+           "title": "Что такое право? Смысл права",
+           "file": null
+          },
+          {
+           "id": "crim-m3-2",
+           "title": "Как создаются законы и правовые институты",
+           "file": null
+          },
+          {
+           "id": "crim-m3-3",
+           "title": "Правотворчество и правоприменение в социально-политическом контексте",
+           "file": null
+          },
+          {
+           "id": "crim-m3-4",
+           "title": "Теории права и государства",
+           "file": null
+          },
+          {
+           "id": "crim-m3-5",
+           "title": "Право в книгах и право в действии",
+           "file": null
+          },
+          {
+           "id": "crim-m3-6",
+           "title": "Правовые семьи и правовые культуры: сравнение",
+           "file": null
+          },
+          {
+           "id": "crim-m3-7",
+           "title": "От правового классицизма к движению «право и общество»",
+           "file": null
+          },
+          {
+           "id": "crim-m3-8",
+           "title": "Критическая правовая теория, феминизм и критическая расовая теория",
+           "file": null
+          },
+          {
+           "id": "crim-m3-9",
+           "title": "Право, неравенство и социальный контроль",
+           "file": null
+          },
+          {
+           "id": "crim-m3-10",
+           "title": "Методы социально-правовых исследований: введение",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-1-4",
-         "title": "Victim surveys, self-report studies and the dark figure",
-         "file": null
-        },
-        {
-         "id": "crim-1-5",
-         "title": "Comparing crime across countries",
-         "file": null
+         "id": "m4",
+         "number": 4,
+         "title": "Навыки криминологического исследования и данные о преступности",
+         "kind": "обязательная",
+         "basedOn": "Leeds, KCL, UCL, UC Irvine",
+         "description": "Учебные и исследовательские навыки криминолога и умение критически читать статистику преступности.",
+         "lessons": [
+          {
+           "id": "crim-m4-1",
+           "title": "Как изучать криминологию: чтение, конспекты, академическое письмо",
+           "file": null
+          },
+          {
+           "id": "crim-m4-2",
+           "title": "Исследовательский процесс: от вопроса к доказательствам",
+           "file": null
+          },
+          {
+           "id": "crim-m4-3",
+           "title": "Типы данных: качественные и количественные, первичные и вторичные",
+           "file": null
+          },
+          {
+           "id": "crim-m4-4",
+           "title": "Полицейская статистика зарегистрированных преступлений",
+           "file": null
+          },
+          {
+           "id": "crim-m4-5",
+           "title": "Виктимизационные опросы: что они показывают",
+           "file": null
+          },
+          {
+           "id": "crim-m4-6",
+           "title": "Самоотчёты о правонарушениях как источник данных",
+           "file": null
+          },
+          {
+           "id": "crim-m4-7",
+           "title": "Надёжность и валидность измерения преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m4-8",
+           "title": "Как читать динамику преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m4-9",
+           "title": "Введение в методы анализа данных",
+           "file": null
+          },
+          {
+           "id": "crim-m4-10",
+           "title": "Как оценивать научные публикации и доказательства",
+           "file": null
+          }
+         ]
         }
        ]
       },
       {
-       "id": "m2",
-       "number": 2,
-       "title": "Classical and positivist theories",
-       "description": "The first scientific theories of crime: free will and deterrence versus biological causes.",
-       "lessons": [
+       "title": "2 семестр",
+       "modules": [
         {
-         "id": "crim-2-1",
-         "title": "Punishment before criminology",
-         "file": null
+         "id": "m5",
+         "number": 5,
+         "title": "Уголовное право: общие принципы (сравнительный подход)",
+         "kind": "обязательная",
+         "basedOn": "Maryland, Toronto, Leeds, KCL, UC Irvine, Manchester",
+         "description": "Основные понятия уголовного права в англо-американской традиции в сравнении с подходами казахстанского и российского права.",
+         "lessons": [
+          {
+           "id": "crim-m5-1",
+           "title": "Принципы уголовного права и его источники: прецедент и закон",
+           "file": null
+          },
+          {
+           "id": "crim-m5-2",
+           "title": "Объективная сторона преступления: деяние",
+           "file": null
+          },
+          {
+           "id": "crim-m5-3",
+           "title": "Субъективная сторона преступления: вина и умысел",
+           "file": null
+          },
+          {
+           "id": "crim-m5-4",
+           "title": "Причинная связь в уголовном праве",
+           "file": null
+          },
+          {
+           "id": "crim-m5-5",
+           "title": "Бездействие и строгая ответственность: сравнительный взгляд",
+           "file": null
+          },
+          {
+           "id": "crim-m5-6",
+           "title": "Убийство и иные преступления против жизни",
+           "file": null
+          },
+          {
+           "id": "crim-m5-7",
+           "title": "Преступления против здоровья и неприкосновенности личности",
+           "file": null
+          },
+          {
+           "id": "crim-m5-8",
+           "title": "Преступления против собственности",
+           "file": null
+          },
+          {
+           "id": "crim-m5-9",
+           "title": "Неоконченное преступление и соучастие",
+           "file": null
+          },
+          {
+           "id": "crim-m5-10",
+           "title": "Необходимая оборона, принуждение и крайняя необходимость",
+           "file": null
+          },
+          {
+           "id": "crim-m5-11",
+           "title": "Невменяемость и иные психические состояния",
+           "file": null
+          },
+          {
+           "id": "crim-m5-12",
+           "title": "Пределы права государства на криминализацию",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-2-2",
-         "title": "The classical school: Beccaria and Bentham",
-         "file": null
+         "id": "m6",
+         "number": 6,
+         "title": "Преступность, девиантное поведение и неравенство",
+         "kind": "обязательная",
+         "basedOn": "Leeds, KCL, UC Irvine, Toronto",
+         "description": "Как девиантность и преступность связаны с бедностью, дискриминацией и неравенством и что с этим может сделать социальная политика.",
+         "lessons": [
+          {
+           "id": "crim-m6-1",
+           "title": "Девиантное поведение и преступление: в чём разница",
+           "file": null
+          },
+          {
+           "id": "crim-m6-2",
+           "title": "Девиантность в поведении, институтах и сообществах",
+           "file": null
+          },
+          {
+           "id": "crim-m6-3",
+           "title": "Преступность и неравенство: основные теории",
+           "file": null
+          },
+          {
+           "id": "crim-m6-4",
+           "title": "Бедность, безработица и районы с высокой преступностью",
+           "file": null
+          },
+          {
+           "id": "crim-m6-5",
+           "title": "Расовая дискриминация и социальный контекст района",
+           "file": null
+          },
+          {
+           "id": "crim-m6-6",
+           "title": "Неравенство в контактах с системой правосудия",
+           "file": null
+          },
+          {
+           "id": "crim-m6-7",
+           "title": "Раса, гендер, сексуальная ориентация, религия и правосудие",
+           "file": null
+          },
+          {
+           "id": "crim-m6-8",
+           "title": "Преступность и неравенство: британские и международные данные",
+           "file": null
+          },
+          {
+           "id": "crim-m6-9",
+           "title": "Точки вмешательства: ответы социальной политики",
+           "file": null
+          },
+          {
+           "id": "crim-m6-10",
+           "title": "Может ли снижение неравенства сократить преступность?",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-2-3",
-         "title": "Rational choice and deterrence today",
-         "file": null
-        },
-        {
-         "id": "crim-2-4",
-         "title": "Biological positivism: Lombroso and his critics",
-         "file": null
-        },
-        {
-         "id": "crim-2-5",
-         "title": "From positivism to modern biosocial research",
-         "file": null
-        }
-       ]
-      },
-      {
-       "id": "m3",
-       "number": 3,
-       "title": "Sociological theories",
-       "description": "How society, neighbourhoods, learning and labels shape crime.",
-       "lessons": [
-        {
-         "id": "crim-3-1",
-         "title": "Durkheim and anomie",
-         "file": null
-        },
-        {
-         "id": "crim-3-2",
-         "title": "Strain theory: Merton and Agnew",
-         "file": null
-        },
-        {
-         "id": "crim-3-3",
-         "title": "The Chicago School and social disorganization",
-         "file": null
-        },
-        {
-         "id": "crim-3-4",
-         "title": "Social learning: Sutherland and Akers",
-         "file": null
-        },
-        {
-         "id": "crim-3-5",
-         "title": "Labeling theory: Lemert and Becker",
-         "file": null
-        },
-        {
-         "id": "crim-3-6",
-         "title": "Control theory: Hirschi",
-         "file": null
-        }
-       ]
-      },
-      {
-       "id": "m4",
-       "number": 4,
-       "title": "Psychology of offending",
-       "description": "What psychology can and cannot tell us about why individuals offend.",
-       "lessons": [
-        {
-         "id": "crim-4-1",
-         "title": "Personality and crime",
-         "file": null
-        },
-        {
-         "id": "crim-4-2",
-         "title": "Offending across the life course",
-         "file": null
-        },
-        {
-         "id": "crim-4-3",
-         "title": "Self-control, cognition and decision-making",
-         "file": null
-        },
-        {
-         "id": "crim-4-4",
-         "title": "Mental disorder and crime: myths and evidence",
-         "file": null
-        },
-        {
-         "id": "crim-4-5",
-         "title": "Psychopathy: concept and controversy",
-         "file": null
+         "id": "m7",
+         "number": 7,
+         "title": "Преступность, СМИ и культура",
+         "kind": "обязательная",
+         "basedOn": "Toronto, Manchester, Melbourne, UC Irvine",
+         "description": "Как новости, кино, тру-крайм и социальные сети формируют представления о преступности и влияют на право и политику.",
+         "lessons": [
+          {
+           "id": "crim-m7-1",
+           "title": "Мифы и реальность: преступность в медиа",
+           "file": null
+          },
+          {
+           "id": "crim-m7-2",
+           "title": "Новостные ценности: что делает преступление «новостью»",
+           "file": null
+          },
+          {
+           "id": "crim-m7-3",
+           "title": "Моральная паника и «народные дьяволы»",
+           "file": null
+          },
+          {
+           "id": "crim-m7-4",
+           "title": "Тру-крайм как жанр: истории о реальных преступлениях",
+           "file": null
+          },
+          {
+           "id": "crim-m7-5",
+           "title": "Преступность в кино и на телевидении",
+           "file": null
+          },
+          {
+           "id": "crim-m7-6",
+           "title": "Медиа, страх перед преступностью и общественное мнение",
+           "file": null
+          },
+          {
+           "id": "crim-m7-7",
+           "title": "Влияние СМИ на право и правосудие",
+           "file": null
+          },
+          {
+           "id": "crim-m7-8",
+           "title": "Образ полиции и власти в медиа",
+           "file": null
+          },
+          {
+           "id": "crim-m7-9",
+           "title": "Социальные сети, преступность и правосудие",
+           "file": null
+          },
+          {
+           "id": "crim-m7-10",
+           "title": "Политика «закона и порядка»",
+           "file": null
+          }
+         ]
         }
        ]
       }
      ]
     },
     {
-     "title": "Semester 2",
-     "modules": [
+     "title": "2 курс",
+     "semesters": [
       {
-       "id": "m5",
-       "number": 5,
-       "title": "Types of crime",
-       "description": "The main families of crime and what makes each one different.",
-       "lessons": [
+       "title": "1 семестр",
+       "modules": [
         {
-         "id": "crim-5-1",
-         "title": "Violent crime",
-         "file": null
+         "id": "m8",
+         "number": 8,
+         "title": "Криминологические теории",
+         "kind": "обязательная",
+         "basedOn": "Leeds, Manchester, Maryland, UC Irvine",
+         "description": "Основные теоретические школы, объясняющие преступность, — от классической школы до южной и деколониальной криминологии.",
+         "lessons": [
+          {
+           "id": "crim-m8-1",
+           "title": "Классическая школа и позитивизм",
+           "file": null
+          },
+          {
+           "id": "crim-m8-2",
+           "title": "Биологический позитивизм в криминологии",
+           "file": null
+          },
+          {
+           "id": "crim-m8-3",
+           "title": "Психологический позитивизм в криминологии",
+           "file": null
+          },
+          {
+           "id": "crim-m8-4",
+           "title": "Дюркгейм, аномия и теория напряжения",
+           "file": null
+          },
+          {
+           "id": "crim-m8-5",
+           "title": "Чикагская школа, субкультуры и культурная криминология",
+           "file": null
+          },
+          {
+           "id": "crim-m8-6",
+           "title": "Интеракционизм и теория стигматизации",
+           "file": null
+          },
+          {
+           "id": "crim-m8-7",
+           "title": "Теории социального контроля",
+           "file": null
+          },
+          {
+           "id": "crim-m8-8",
+           "title": "Радикальная и критическая криминология: истоки",
+           "file": null
+          },
+          {
+           "id": "crim-m8-9",
+           "title": "Реалистическая криминология: левый и правый реализм",
+           "file": null
+          },
+          {
+           "id": "crim-m8-10",
+           "title": "Неоклассика: рациональный выбор и рутинная активность",
+           "file": null
+          },
+          {
+           "id": "crim-m8-11",
+           "title": "Феминистская криминология как теоретическая традиция",
+           "file": null
+          },
+          {
+           "id": "crim-m8-12",
+           "title": "Поздний модерн, правительственность и риск",
+           "file": null
+          },
+          {
+           "id": "crim-m8-13",
+           "title": "Южная и деколониальная криминология: введение",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-5-2",
-         "title": "Property crime",
-         "file": null
+         "id": "m9",
+         "number": 9,
+         "title": "Методы исследования в криминологии",
+         "kind": "обязательная",
+         "basedOn": "Maryland, Leeds, Manchester, LSE, Toronto, Melbourne, UC Irvine",
+         "description": "Как планировать и проводить эмпирические исследования преступности и оценивать качество чужих работ.",
+         "lessons": [
+          {
+           "id": "crim-m9-1",
+           "title": "Наука и псевдонаука: как мы узнаём о преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m9-2",
+           "title": "Дизайн исследования и исследовательские вопросы",
+           "file": null
+          },
+          {
+           "id": "crim-m9-3",
+           "title": "Этика криминологических исследований: базовые принципы",
+           "file": null
+          },
+          {
+           "id": "crim-m9-4",
+           "title": "Выборка: основные принципы",
+           "file": null
+          },
+          {
+           "id": "crim-m9-5",
+           "title": "Опросы и анкетирование в криминологии",
+           "file": null
+          },
+          {
+           "id": "crim-m9-6",
+           "title": "Качественное интервью в криминологических исследованиях",
+           "file": null
+          },
+          {
+           "id": "crim-m9-7",
+           "title": "Этнография и наблюдение",
+           "file": null
+          },
+          {
+           "id": "crim-m9-8",
+           "title": "Эксперимент в криминологии",
+           "file": null
+          },
+          {
+           "id": "crim-m9-9",
+           "title": "Квазиэксперименты и естественные эксперименты",
+           "file": null
+          },
+          {
+           "id": "crim-m9-10",
+           "title": "Оценочные исследования: «что работает?»",
+           "file": null
+          },
+          {
+           "id": "crim-m9-11",
+           "title": "Смешанные и критические методы",
+           "file": null
+          },
+          {
+           "id": "crim-m9-12",
+           "title": "Критическая оценка опубликованных исследований",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-5-3",
-         "title": "White-collar and corporate crime",
-         "file": null
+         "id": "m10",
+         "number": 10,
+         "title": "Полиция и полицейская деятельность",
+         "kind": "обязательная",
+         "basedOn": "Leeds, Maryland, Toronto, UC Irvine, LSE, UCL",
+         "description": "История, организация, стратегии и легитимность полиции, а также современные споры о её роли.",
+         "lessons": [
+          {
+           "id": "crim-m10-1",
+           "title": "История полиции: от истоков до наших дней",
+           "file": null
+          },
+          {
+           "id": "crim-m10-2",
+           "title": "Теории полицейской деятельности",
+           "file": null
+          },
+          {
+           "id": "crim-m10-3",
+           "title": "Структура и организация полицейских служб",
+           "file": null
+          },
+          {
+           "id": "crim-m10-4",
+           "title": "Набор, подготовка и полицейская субкультура",
+           "file": null
+          },
+          {
+           "id": "crim-m10-5",
+           "title": "Стратегии полицейской деятельности",
+           "file": null
+          },
+          {
+           "id": "crim-m10-6",
+           "title": "Расследование и раскрытие преступлений",
+           "file": null
+          },
+          {
+           "id": "crim-m10-7",
+           "title": "Охрана общественного порядка",
+           "file": null
+          },
+          {
+           "id": "crim-m10-8",
+           "title": "Полицейские злоупотребления и подотчётность",
+           "file": null
+          },
+          {
+           "id": "crim-m10-9",
+           "title": "Полиция глазами общества: легитимность",
+           "file": null
+          },
+          {
+           "id": "crim-m10-10",
+           "title": "Женщины в полиции",
+           "file": null
+          },
+          {
+           "id": "crim-m10-11",
+           "title": "Частная охрана и плюрализация полицейской функции",
+           "file": null
+          },
+          {
+           "id": "crim-m10-12",
+           "title": "Глобальная полиция и споры о сокращении её финансирования",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-5-4",
-         "title": "Cybercrime",
-         "file": null
+         "id": "m11",
+         "number": 11,
+         "title": "История преступности и уголовной юстиции",
+         "kind": "по выбору",
+         "basedOn": "Leeds, Toronto",
+         "description": "Как менялись представления о преступлении, наказании, тюрьме и полиции от досовременных обществ до карательного поворота.",
+         "lessons": [
+          {
+           "id": "crim-m11-1",
+           "title": "Зачем криминологии история",
+           "file": null
+          },
+          {
+           "id": "crim-m11-2",
+           "title": "Преступление и наказание в досовременных обществах",
+           "file": null
+          },
+          {
+           "id": "crim-m11-3",
+           "title": "«Кровавый кодекс» и публичные наказания",
+           "file": null
+          },
+          {
+           "id": "crim-m11-4",
+           "title": "Рождение тюрьмы как института наказания",
+           "file": null
+          },
+          {
+           "id": "crim-m11-5",
+           "title": "Возникновение современной полиции",
+           "file": null
+          },
+          {
+           "id": "crim-m11-6",
+           "title": "Как в истории обосновывали запреты и наказания",
+           "file": null
+          },
+          {
+           "id": "crim-m11-7",
+           "title": "Статистика преступности в исторической перспективе",
+           "file": null
+          },
+          {
+           "id": "crim-m11-8",
+           "title": "Ювенальная юстиция и «изобретение» делинквентности",
+           "file": null
+          },
+          {
+           "id": "crim-m11-9",
+           "title": "Пенальный велферизм XX века",
+           "file": null
+          },
+          {
+           "id": "crim-m11-10",
+           "title": "От велферизма к карательному повороту",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-5-5",
-         "title": "Organized crime",
-         "file": null
+         "id": "m12",
+         "number": 12,
+         "title": "Преступность несовершеннолетних и ювенальная юстиция",
+         "kind": "по выбору",
+         "basedOn": "Maryland, UC Irvine, Toronto, Cambridge",
+         "description": "Причины и формы преступности несовершеннолетних и то, как разные страны реагируют на неё.",
+         "lessons": [
+          {
+           "id": "crim-m12-1",
+           "title": "Закономерности преступности несовершеннолетних",
+           "file": null
+          },
+          {
+           "id": "crim-m12-2",
+           "title": "Теории причин делинквентности",
+           "file": null
+          },
+          {
+           "id": "crim-m12-3",
+           "title": "История законодательства о несовершеннолетних правонарушителях",
+           "file": null
+          },
+          {
+           "id": "crim-m12-4",
+           "title": "Системы ювенальной юстиции: сравнительный анализ",
+           "file": null
+          },
+          {
+           "id": "crim-m12-5",
+           "title": "Альтернативы уголовному преследованию и раннее вмешательство",
+           "file": null
+          },
+          {
+           "id": "crim-m12-6",
+           "title": "Банды и молодёжные группировки",
+           "file": null
+          },
+          {
+           "id": "crim-m12-7",
+           "title": "Молодёжная культура, расиализация и преступность",
+           "file": null
+          },
+          {
+           "id": "crim-m12-8",
+           "title": "Несовершеннолетние в местах лишения свободы",
+           "file": null
+          },
+          {
+           "id": "crim-m12-9",
+           "title": "Профилактика делинквентности: основные подходы",
+           "file": null
+          },
+          {
+           "id": "crim-m12-10",
+           "title": "Права ребёнка и возраст уголовной ответственности",
+           "file": null
+          }
+         ]
         }
        ]
       },
       {
-       "id": "m6",
-       "number": 6,
-       "title": "Victimology",
-       "description": "Who becomes a victim, what crime does to people, and how victims are treated.",
-       "lessons": [
+       "title": "2 семестр",
+       "modules": [
         {
-         "id": "crim-6-1",
-         "title": "What is victimology?",
-         "file": null
+         "id": "m13",
+         "number": 13,
+         "title": "Статистика для криминологов",
+         "kind": "обязательная",
+         "basedOn": "Maryland, Cambridge, LSE, UCL, Leeds, UC Irvine",
+         "description": "Базовые статистические методы — от описательной статистики до регрессии — на примерах данных о преступности.",
+         "lessons": [
+          {
+           "id": "crim-m13-1",
+           "title": "Переменные и уровни измерения",
+           "file": null
+          },
+          {
+           "id": "crim-m13-2",
+           "title": "Описательная статистика: центральная тенденция и разброс",
+           "file": null
+          },
+          {
+           "id": "crim-m13-3",
+           "title": "Визуализация данных о преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m13-4",
+           "title": "Вероятность и нормальное распределение",
+           "file": null
+          },
+          {
+           "id": "crim-m13-5",
+           "title": "Выборочные распределения и доверительные интервалы",
+           "file": null
+          },
+          {
+           "id": "crim-m13-6",
+           "title": "Проверка статистических гипотез",
+           "file": null
+          },
+          {
+           "id": "crim-m13-7",
+           "title": "Таблицы сопряжённости и критерий хи-квадрат",
+           "file": null
+          },
+          {
+           "id": "crim-m13-8",
+           "title": "Сравнение средних значений",
+           "file": null
+          },
+          {
+           "id": "crim-m13-9",
+           "title": "Корреляция: измерение связи между переменными",
+           "file": null
+          },
+          {
+           "id": "crim-m13-10",
+           "title": "Линейная регрессия: основы",
+           "file": null
+          },
+          {
+           "id": "crim-m13-11",
+           "title": "Логистическая регрессия: первое знакомство",
+           "file": null
+          },
+          {
+           "id": "crim-m13-12",
+           "title": "Работа с реальными данными в статистической программе",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-6-2",
-         "title": "Lifestyle and routine activity theories",
-         "file": null
+         "id": "m14",
+         "number": 14,
+         "title": "Профилактика преступности и наука о преступности",
+         "kind": "обязательная",
+         "basedOn": "Leeds, Maryland, UCL, UC Irvine",
+         "description": "Как предупреждать преступления через изменение среды, социальные программы и оценку того, «что работает».",
+         "lessons": [
+          {
+           "id": "crim-m14-1",
+           "title": "Наука о преступности: основной подход",
+           "file": null
+          },
+          {
+           "id": "crim-m14-2",
+           "title": "Временные и пространственные закономерности преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m14-3",
+           "title": "Ситуационная профилактика преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m14-4",
+           "title": "Изменение среды, отводящее правонарушителей от преступлений",
+           "file": null
+          },
+          {
+           "id": "crim-m14-5",
+           "title": "Ранняя и социальная профилактика преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m14-6",
+           "title": "Общественная безопасность на местном уровне",
+           "file": null
+          },
+          {
+           "id": "crim-m14-7",
+           "title": "Разработка профилактических программ",
+           "file": null
+          },
+          {
+           "id": "crim-m14-8",
+           "title": "Проблемы внедрения профилактических программ",
+           "file": null
+          },
+          {
+           "id": "crim-m14-9",
+           "title": "Схемы оценки эффективности профилактики",
+           "file": null
+          },
+          {
+           "id": "crim-m14-10",
+           "title": "Обобщение доказательств: «что работает»",
+           "file": null
+          },
+          {
+           "id": "crim-m14-11",
+           "title": "Профилактика преступности и государственная политика",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-6-3",
-         "title": "The impact of crime on victims",
-         "file": null
+         "id": "m15",
+         "number": 15,
+         "title": "Суды и назначение наказания",
+         "kind": "обязательная",
+         "basedOn": "Maryland, Cambridge, Toronto, UC Irvine",
+         "description": "Как работают уголовные суды, обвинение и назначение наказания и почему возникают неравенство и судебные ошибки.",
+         "lessons": [
+          {
+           "id": "crim-m15-1",
+           "title": "Уголовные суды и судебный процесс",
+           "file": null
+          },
+          {
+           "id": "crim-m15-2",
+           "title": "Уголовное преследование и усмотрение прокурора",
+           "file": null
+          },
+          {
+           "id": "crim-m15-3",
+           "title": "Залог и заключение под стражу до суда",
+           "file": null
+          },
+          {
+           "id": "crim-m15-4",
+           "title": "Признание вины и сделки: сравнительный взгляд",
+           "file": null
+          },
+          {
+           "id": "crim-m15-5",
+           "title": "Присяжные и судебное разбирательство",
+           "file": null
+          },
+          {
+           "id": "crim-m15-6",
+           "title": "Доказательства и показания очевидцев в суде",
+           "file": null
+          },
+          {
+           "id": "crim-m15-7",
+           "title": "Назначение наказания в социально-правовом контексте",
+           "file": null
+          },
+          {
+           "id": "crim-m15-8",
+           "title": "Наказания, не связанные с лишением свободы",
+           "file": null
+          },
+          {
+           "id": "crim-m15-9",
+           "title": "Неравенство при назначении наказания: раса, гендер, возраст",
+           "file": null
+          },
+          {
+           "id": "crim-m15-10",
+           "title": "Судебные ошибки: причины и примеры",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-6-4",
-         "title": "Victims in the justice system",
-         "file": null
+         "id": "m16",
+         "number": 16,
+         "title": "Психология, преступность и право",
+         "kind": "по выбору",
+         "basedOn": "UC Irvine, Toronto, UCL, Manchester, KCL",
+         "description": "Психологические объяснения преступного поведения и роль психологии в уголовном процессе.",
+         "lessons": [
+          {
+           "id": "crim-m16-1",
+           "title": "Биологические объяснения преступного поведения",
+           "file": null
+          },
+          {
+           "id": "crim-m16-2",
+           "title": "Психологические объяснения преступного поведения",
+           "file": null
+          },
+          {
+           "id": "crim-m16-3",
+           "title": "Личность, психопатия и преступность",
+           "file": null
+          },
+          {
+           "id": "crim-m16-4",
+           "title": "Психические расстройства и правонарушения",
+           "file": null
+          },
+          {
+           "id": "crim-m16-5",
+           "title": "Невменяемость как основание защиты: сравнительный взгляд",
+           "file": null
+          },
+          {
+           "id": "crim-m16-6",
+           "title": "Способность предстать перед судом",
+           "file": null
+          },
+          {
+           "id": "crim-m16-7",
+           "title": "Недобровольная госпитализация и правовое регулирование психиатрии",
+           "file": null
+          },
+          {
+           "id": "crim-m16-8",
+           "title": "Память очевидцев и ошибки опознания",
+           "file": null
+          },
+          {
+           "id": "crim-m16-9",
+           "title": "Как присяжные принимают решения",
+           "file": null
+          },
+          {
+           "id": "crim-m16-10",
+           "title": "Оценка и коррекционная работа с правонарушителями",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "3 курс",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m17",
+         "number": 17,
+         "title": "Пенология: наказание, тюрьмы и уголовная политика",
+         "kind": "обязательная",
+         "basedOn": "Leeds, Maryland, Toronto, UC Irvine, LSE, Cambridge",
+         "description": "Зачем общество наказывает, как устроены тюрьмы и альтернативы им и почему уголовная политика меняется.",
+         "lessons": [
+          {
+           "id": "crim-m17-1",
+           "title": "Обоснование наказания: возмездие, сдерживание, изоляция, исправление",
+           "file": null
+          },
+          {
+           "id": "crim-m17-2",
+           "title": "Формы наказания в разные эпохи и в разных странах",
+           "file": null
+          },
+          {
+           "id": "crim-m17-3",
+           "title": "Почему уголовная политика меняется в определённые моменты",
+           "file": null
+          },
+          {
+           "id": "crim-m17-4",
+           "title": "Политика, демократия и наказание",
+           "file": null
+          },
+          {
+           "id": "crim-m17-5",
+           "title": "Наказание и экономический строй общества",
+           "file": null
+          },
+          {
+           "id": "crim-m17-6",
+           "title": "Тюрьмы и тюремное заключение",
+           "file": null
+          },
+          {
+           "id": "crim-m17-7",
+           "title": "Альтернативы тюрьме в уголовной политике",
+           "file": null
+          },
+          {
+           "id": "crim-m17-8",
+           "title": "Массовое лишение свободы и социальное неравенство",
+           "file": null
+          },
+          {
+           "id": "crim-m17-9",
+           "title": "Тюремное заключение и возвращение в общество",
+           "file": null
+          },
+          {
+           "id": "crim-m17-10",
+           "title": "Смертная казнь: история и аргументы",
+           "file": null
+          },
+          {
+           "id": "crim-m17-11",
+           "title": "Реформа уголовно-исполнительной системы",
+           "file": null
+          },
+          {
+           "id": "crim-m17-12",
+           "title": "Психосоциальные теории наказания: введение",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-6-5",
-         "title": "Restorative justice",
-         "file": null
+         "id": "m18",
+         "number": 18,
+         "title": "Жертвы преступлений и виктимология",
+         "kind": "по выбору",
+         "basedOn": "Oxford, UC Irvine, Toronto",
+         "description": "Кто и почему становится жертвой преступлений, как виктимизация влияет на людей и какие права имеют потерпевшие.",
+         "lessons": [
+          {
+           "id": "crim-m18-1",
+           "title": "Виктимология: история и ключевые понятия",
+           "file": null
+          },
+          {
+           "id": "crim-m18-2",
+           "title": "Закономерности и распределение виктимизации",
+           "file": null
+          },
+          {
+           "id": "crim-m18-3",
+           "title": "Феномен повторной виктимизации",
+           "file": null
+          },
+          {
+           "id": "crim-m18-4",
+           "title": "Страх перед преступностью",
+           "file": null
+          },
+          {
+           "id": "crim-m18-5",
+           "title": "Домашнее насилие: понятие и масштабы",
+           "file": null
+          },
+          {
+           "id": "crim-m18-6",
+           "title": "Насилие в близких отношениях: динамика и последствия",
+           "file": null
+          },
+          {
+           "id": "crim-m18-7",
+           "title": "Межличностное насилие: формы и объяснения",
+           "file": null
+          },
+          {
+           "id": "crim-m18-8",
+           "title": "Психотравма и право",
+           "file": null
+          },
+          {
+           "id": "crim-m18-9",
+           "title": "Права жертв преступлений и правосудие",
+           "file": null
+          },
+          {
+           "id": "crim-m18-10",
+           "title": "Жертвы преступлений на почве ненависти",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m19",
+         "number": 19,
+         "title": "Раса, этничность, преступность и правосудие",
+         "kind": "по выбору",
+         "basedOn": "Leeds, UC Irvine, Toronto, Cambridge",
+         "description": "Как раса и этничность связаны с преступностью, работой полиции, судов и тюрем и с легитимностью правосудия.",
+         "lessons": [
+          {
+           "id": "crim-m19-1",
+           "title": "Раса, этничность и преступность: ключевые дискуссии",
+           "file": null
+          },
+          {
+           "id": "crim-m19-2",
+           "title": "Раса и статистика преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m19-3",
+           "title": "Раса и полиция: остановки и досмотры",
+           "file": null
+          },
+          {
+           "id": "crim-m19-4",
+           "title": "Раса, суды и назначение наказания",
+           "file": null
+          },
+          {
+           "id": "crim-m19-5",
+           "title": "Раса и лишение свободы",
+           "file": null
+          },
+          {
+           "id": "crim-m19-6",
+           "title": "Сравнение США и Великобритании",
+           "file": null
+          },
+          {
+           "id": "crim-m19-7",
+           "title": "Коренные народы и уголовная юстиция",
+           "file": null
+          },
+          {
+           "id": "crim-m19-8",
+           "title": "Преступления на почве ненависти: понятие и закономерности",
+           "file": null
+          },
+          {
+           "id": "crim-m19-9",
+           "title": "Критическая расовая теория",
+           "file": null
+          },
+          {
+           "id": "crim-m19-10",
+           "title": "Расизм и легитимность правосудия",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m20",
+         "number": 20,
+         "title": "Гендер, преступность и правосудие",
+         "kind": "по выбору",
+         "basedOn": "Toronto, UC Irvine, Leeds, Oxford, Cambridge",
+         "description": "Как гендер и сексуальность влияют на преступность, виктимизацию и отношение системы правосудия.",
+         "lessons": [
+          {
+           "id": "crim-m20-1",
+           "title": "Феминистская криминология: вклад в изучение гендера",
+           "file": null
+          },
+          {
+           "id": "crim-m20-2",
+           "title": "Гендерный разрыв в преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m20-3",
+           "title": "Женщины как правонарушители",
+           "file": null
+          },
+          {
+           "id": "crim-m20-4",
+           "title": "Женщины в местах лишения свободы",
+           "file": null
+          },
+          {
+           "id": "crim-m20-5",
+           "title": "Маскулинности и преступность",
+           "file": null
+          },
+          {
+           "id": "crim-m20-6",
+           "title": "Гендерное насилие: формы и масштабы",
+           "file": null
+          },
+          {
+           "id": "crim-m20-7",
+           "title": "Гендер и социальный контроль",
+           "file": null
+          },
+          {
+           "id": "crim-m20-8",
+           "title": "Гендер, пол и сексуальность в праве",
+           "file": null
+          },
+          {
+           "id": "crim-m20-9",
+           "title": "Квир-криминология: сексуальность и правосудие",
+           "file": null
+          },
+          {
+           "id": "crim-m20-10",
+           "title": "Интерсекциональность в криминологии",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m21",
+         "number": 21,
+         "title": "Беловоротничковая, корпоративная и организованная преступность",
+         "kind": "по выбору",
+         "basedOn": "Manchester, UC Irvine, Toronto, Leeds",
+         "description": "Преступления влиятельных людей, корпораций и организованных групп, их причины и способы противодействия.",
+         "lessons": [
+          {
+           "id": "crim-m21-1",
+           "title": "Понятие беловоротничковой преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m21-2",
+           "title": "Профессиональная и корпоративная преступность: различия",
+           "file": null
+          },
+          {
+           "id": "crim-m21-3",
+           "title": "Причины корпоративной преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m21-4",
+           "title": "Регулирование и контроль корпоративной преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m21-5",
+           "title": "Финансовые преступления и мошенничество: масштабы и вред",
+           "file": null
+          },
+          {
+           "id": "crim-m21-6",
+           "title": "Понятие организованной преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m21-7",
+           "title": "Организованные преступные группы и криминальные рынки",
+           "file": null
+          },
+          {
+           "id": "crim-m21-8",
+           "title": "Нелегальная и теневая экономика",
+           "file": null
+          },
+          {
+           "id": "crim-m21-9",
+           "title": "Коррупция: формы и последствия",
+           "file": null
+          },
+          {
+           "id": "crim-m21-10",
+           "title": "Противодействие организованной преступности",
+           "file": null
+          }
+         ]
         }
        ]
       },
       {
-       "id": "m7",
-       "number": 7,
-       "title": "Police, courts, punishment and prison",
-       "description": "How the criminal justice system works and what punishment is for.",
-       "lessons": [
+       "title": "2 семестр",
+       "modules": [
         {
-         "id": "crim-7-1",
-         "title": "The criminal justice process",
-         "file": null
+         "id": "m22",
+         "number": 22,
+         "title": "Транснациональная и сравнительная криминология",
+         "kind": "обязательная",
+         "basedOn": "Leeds, Toronto, UC Irvine, Oxford, LSE",
+         "description": "Преступность и правосудие в глобальном мире: сравнение систем, миграция, международное правосудие и права человека.",
+         "lessons": [
+          {
+           "id": "crim-m22-1",
+           "title": "Зачем сравнивать? Методы сравнительной криминологии",
+           "file": null
+          },
+          {
+           "id": "crim-m22-2",
+           "title": "Сравнение систем уголовной юстиции",
+           "file": null
+          },
+          {
+           "id": "crim-m22-3",
+           "title": "Глобализация и преступность",
+           "file": null
+          },
+          {
+           "id": "crim-m22-4",
+           "title": "Трансграничная преступность и безопасность",
+           "file": null
+          },
+          {
+           "id": "crim-m22-5",
+           "title": "Иммиграция и преступность: мифы и факты",
+           "file": null
+          },
+          {
+           "id": "crim-m22-6",
+           "title": "Иммиграционный контроль и задержание («кримиграция»)",
+           "file": null
+          },
+          {
+           "id": "crim-m22-7",
+           "title": "Полиция в переходных и молодых демократиях",
+           "file": null
+          },
+          {
+           "id": "crim-m22-8",
+           "title": "Международное уголовное правосудие: институты",
+           "file": null
+          },
+          {
+           "id": "crim-m22-9",
+           "title": "Права человека и уголовная юстиция",
+           "file": null
+          },
+          {
+           "id": "crim-m22-10",
+           "title": "Южные и постколониальные взгляды на глобальную преступность",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-7-2",
-         "title": "Policing: roles and models",
-         "file": null
+         "id": "m23",
+         "number": 23,
+         "title": "Наркотики, алкоголь и общество",
+         "kind": "по выбору",
+         "basedOn": "Manchester, UC Irvine",
+         "description": "Связь наркотиков и алкоголя с преступностью и сравнение моделей наркополитики — от запрета до снижения вреда.",
+         "lessons": [
+          {
+           "id": "crim-m23-1",
+           "title": "Наркотики и алкоголь: понятия и модели употребления",
+           "file": null
+          },
+          {
+           "id": "crim-m23-2",
+           "title": "Наркотики и преступность: в чём связь?",
+           "file": null
+          },
+          {
+           "id": "crim-m23-3",
+           "title": "Алкоголь и насилие",
+           "file": null
+          },
+          {
+           "id": "crim-m23-4",
+           "title": "Нелегальные рынки наркотиков",
+           "file": null
+          },
+          {
+           "id": "crim-m23-5",
+           "title": "История запрета наркотиков",
+           "file": null
+          },
+          {
+           "id": "crim-m23-6",
+           "title": "Политика «войны с наркотиками»",
+           "file": null
+          },
+          {
+           "id": "crim-m23-7",
+           "title": "Наркополитика: запрет, декриминализация, легализация",
+           "file": null
+          },
+          {
+           "id": "crim-m23-8",
+           "title": "Лечение зависимости и снижение вреда",
+           "file": null
+          },
+          {
+           "id": "crim-m23-9",
+           "title": "Наркотики, раса и социальный контроль",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-7-3",
-         "title": "Courts and sentencing",
-         "file": null
+         "id": "m24",
+         "number": 24,
+         "title": "Картирование преступности и пространственный анализ",
+         "kind": "по выбору",
+         "basedOn": "UCL, UC Irvine, Manchester",
+         "description": "Где и почему концентрируется преступность и как ГИС и карты помогают её анализировать и предупреждать.",
+         "lessons": [
+          {
+           "id": "crim-m24-1",
+           "title": "Пространственные закономерности преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m24-2",
+           "title": "Теории средовой криминологии",
+           "file": null
+          },
+          {
+           "id": "crim-m24-3",
+           "title": "Горячие точки преступности: понятие",
+           "file": null
+          },
+          {
+           "id": "crim-m24-4",
+           "title": "Пространственные данные и основы ГИС",
+           "file": null
+          },
+          {
+           "id": "crim-m24-5",
+           "title": "Картирование преступности: принципы и инструменты",
+           "file": null
+          },
+          {
+           "id": "crim-m24-6",
+           "title": "Методы анализа горячих точек",
+           "file": null
+          },
+          {
+           "id": "crim-m24-7",
+           "title": "Методы пространственных исследований",
+           "file": null
+          },
+          {
+           "id": "crim-m24-8",
+           "title": "Сообщество, контекст и место",
+           "file": null
+          },
+          {
+           "id": "crim-m24-9",
+           "title": "Патрулирование горячих точек и профилактика по месту",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-7-4",
-         "title": "Theories of punishment",
-         "file": null
+         "id": "m25",
+         "number": 25,
+         "title": "Киберпреступность, надзор и технологии",
+         "kind": "по выбору",
+         "basedOn": "Leeds, UC Irvine, UCL, Toronto",
+         "description": "Преступность и контроль в информационном обществе: киберпреступления, надзор, технологии безопасности и защита данных.",
+         "lessons": [
+          {
+           "id": "crim-m25-1",
+           "title": "Информационное общество и преступность",
+           "file": null
+          },
+          {
+           "id": "crim-m25-2",
+           "title": "Виды и классификация киберпреступлений",
+           "file": null
+          },
+          {
+           "id": "crim-m25-3",
+           "title": "Регулирование информационного общества",
+           "file": null
+          },
+          {
+           "id": "crim-m25-4",
+           "title": "Вред в интернете и регулирование социальных сетей",
+           "file": null
+          },
+          {
+           "id": "crim-m25-5",
+           "title": "Надзор и общество: введение",
+           "file": null
+          },
+          {
+           "id": "crim-m25-6",
+           "title": "Технологии безопасности в современном обществе",
+           "file": null
+          },
+          {
+           "id": "crim-m25-7",
+           "title": "Управление в сфере безопасности",
+           "file": null
+          },
+          {
+           "id": "crim-m25-8",
+           "title": "Неприкосновенность частной жизни и защита данных",
+           "file": null
+          },
+          {
+           "id": "crim-m25-9",
+           "title": "Технологии в работе полиции",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-7-5",
-         "title": "Prisons and rehabilitation",
-         "file": null
+         "id": "m26",
+         "number": 26,
+         "title": "Отказ от преступного поведения, ресоциализация и восстановительное правосудие",
+         "kind": "по выбору",
+         "basedOn": "Manchester, Cambridge, UC Irvine",
+         "description": "Почему люди прекращают совершать преступления и что помогает им вернуться к законопослушной жизни.",
+         "lessons": [
+          {
+           "id": "crim-m26-1",
+           "title": "Криминальная карьера: основные понятия",
+           "file": null
+          },
+          {
+           "id": "crim-m26-2",
+           "title": "Пути в преступность и из неё",
+           "file": null
+          },
+          {
+           "id": "crim-m26-3",
+           "title": "Теории отказа от преступного поведения",
+           "file": null
+          },
+          {
+           "id": "crim-m26-4",
+           "title": "Исправление и ресоциализация правонарушителей",
+           "file": null
+          },
+          {
+           "id": "crim-m26-5",
+           "title": "Снижение рецидива: что показывают данные",
+           "file": null
+          },
+          {
+           "id": "crim-m26-6",
+           "title": "Реинтеграция после освобождения из тюрьмы",
+           "file": null
+          },
+          {
+           "id": "crim-m26-7",
+           "title": "Восстановительное правосудие: введение",
+           "file": null
+          },
+          {
+           "id": "crim-m26-8",
+           "title": "Роль сообщества и семьи в отказе от преступности",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "4 курс",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m27",
+         "number": 27,
+         "title": "Критические и современные криминологии",
+         "kind": "обязательная",
+         "basedOn": "Oxford, Cambridge, Leeds",
+         "description": "Новые критические направления криминологии и споры о будущем уголовной юстиции.",
+         "lessons": [
+          {
+           "id": "crim-m27-1",
+           "title": "Криминология как междисциплинарная область",
+           "file": null
+          },
+          {
+           "id": "crim-m27-2",
+           "title": "Критическая криминология сегодня",
+           "file": null
+          },
+          {
+           "id": "crim-m27-3",
+           "title": "Феминистская и интерсекциональная криминология: новые направления",
+           "file": null
+          },
+          {
+           "id": "crim-m27-4",
+           "title": "Квир-криминология как критический проект",
+           "file": null
+          },
+          {
+           "id": "crim-m27-5",
+           "title": "Южная криминология: знание глобального Юга",
+           "file": null
+          },
+          {
+           "id": "crim-m27-6",
+           "title": "Деколониальные криминологии и криминологии коренных народов",
+           "file": null
+          },
+          {
+           "id": "crim-m27-7",
+           "title": "Риск, управление и поздний модерн: современные дискуссии",
+           "file": null
+          },
+          {
+           "id": "crim-m27-8",
+           "title": "Легитимность и будущее уголовной юстиции",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-7-6",
-         "title": "Reoffending and desistance",
-         "file": null
+         "id": "m28",
+         "number": 28,
+         "title": "Наука о данных для криминологов",
+         "kind": "по выбору",
+         "basedOn": "UCL, Leeds, Manchester",
+         "description": "Программирование и анализ больших массивов данных о преступности — от очистки данных до машинного обучения.",
+         "lessons": [
+          {
+           "id": "crim-m28-1",
+           "title": "Основы программирования для криминологов",
+           "file": null
+          },
+          {
+           "id": "crim-m28-2",
+           "title": "Работа с данными о преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m28-3",
+           "title": "Очистка и подготовка данных",
+           "file": null
+          },
+          {
+           "id": "crim-m28-4",
+           "title": "Разведочный анализ данных",
+           "file": null
+          },
+          {
+           "id": "crim-m28-5",
+           "title": "Продвинутое статистическое моделирование",
+           "file": null
+          },
+          {
+           "id": "crim-m28-6",
+           "title": "Обработка пространственных данных программными средствами",
+           "file": null
+          },
+          {
+           "id": "crim-m28-7",
+           "title": "Прогнозирование и машинное обучение",
+           "file": null
+          },
+          {
+           "id": "crim-m28-8",
+           "title": "Этика работы с данными",
+           "file": null
+          },
+          {
+           "id": "crim-m28-9",
+           "title": "Итоговый проект на реальных данных",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m29",
+         "number": 29,
+         "title": "Государственная преступность, терроризм и политическое насилие",
+         "kind": "по выбору",
+         "basedOn": "Leeds, UC Irvine, Toronto",
+         "description": "Преступления государств, терроризм и политическое насилие с точки зрения криминологии и прав человека.",
+         "lessons": [
+          {
+           "id": "crim-m29-1",
+           "title": "Государственная преступность: понятие и формы",
+           "file": null
+          },
+          {
+           "id": "crim-m29-2",
+           "title": "Геноцид и массовые злодеяния",
+           "file": null
+          },
+          {
+           "id": "crim-m29-3",
+           "title": "Терроризм: понятие и формы",
+           "file": null
+          },
+          {
+           "id": "crim-m29-4",
+           "title": "Радикализация: объяснительные модели",
+           "file": null
+          },
+          {
+           "id": "crim-m29-5",
+           "title": "Стратегии противодействия терроризму",
+           "file": null
+          },
+          {
+           "id": "crim-m29-6",
+           "title": "Политическое насилие: формы и причины",
+           "file": null
+          },
+          {
+           "id": "crim-m29-7",
+           "title": "Права человека и государственная преступность",
+           "file": null
+          },
+          {
+           "id": "crim-m29-8",
+           "title": "Международное уголовное правосудие и преступления государств",
+           "file": null
+          }
+         ]
         }
        ]
       },
       {
-       "id": "m8",
-       "number": 8,
-       "title": "Prevention, research methods and ethics",
-       "description": "How criminologists study crime and what actually reduces it.",
-       "lessons": [
+       "title": "2 семестр",
+       "modules": [
         {
-         "id": "crim-8-1",
-         "title": "Situational crime prevention",
-         "file": null
+         "id": "m30",
+         "number": 30,
+         "title": "Выпускная квалификационная работа: исследовательский проект",
+         "kind": "обязательная",
+         "basedOn": "Manchester, Leeds, UCL, Cambridge, LSE, Melbourne, UC Irvine, Toronto",
+         "description": "Пошаговое проведение собственного исследования — от вопроса до представления результатов.",
+         "lessons": [
+          {
+           "id": "crim-m30-1",
+           "title": "Выбор исследовательского вопроса",
+           "file": null
+          },
+          {
+           "id": "crim-m30-2",
+           "title": "Как написать обзор литературы",
+           "file": null
+          },
+          {
+           "id": "crim-m30-3",
+           "title": "Дизайн собственного исследования",
+           "file": null
+          },
+          {
+           "id": "crim-m30-4",
+           "title": "Получение этического одобрения проекта",
+           "file": null
+          },
+          {
+           "id": "crim-m30-5",
+           "title": "Сбор данных для дипломного исследования",
+           "file": null
+          },
+          {
+           "id": "crim-m30-6",
+           "title": "Качественный анализ данных",
+           "file": null
+          },
+          {
+           "id": "crim-m30-7",
+           "title": "Количественный анализ данных",
+           "file": null
+          },
+          {
+           "id": "crim-m30-8",
+           "title": "Написание дипломной работы",
+           "file": null
+          },
+          {
+           "id": "crim-m30-9",
+           "title": "Представление результатов исследования",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-8-2",
-         "title": "Social and developmental prevention",
-         "file": null
+         "id": "m31",
+         "number": 31,
+         "title": "Зелёная криминология и экологический вред",
+         "kind": "по выбору",
+         "basedOn": "Toronto, Oxford, UC Irvine",
+         "description": "Экологические преступления и вред природе как предмет криминологии, права и политики.",
+         "lessons": [
+          {
+           "id": "crim-m31-1",
+           "title": "Зелёная криминология: предмет и подходы",
+           "file": null
+          },
+          {
+           "id": "crim-m31-2",
+           "title": "Экологический вред и экологическое преступление",
+           "file": null
+          },
+          {
+           "id": "crim-m31-3",
+           "title": "Концепция экологической справедливости",
+           "file": null
+          },
+          {
+           "id": "crim-m31-4",
+           "title": "Преступления против дикой природы",
+           "file": null
+          },
+          {
+           "id": "crim-m31-5",
+           "title": "Загрязнение и корпоративные экологические преступления",
+           "file": null
+          },
+          {
+           "id": "crim-m31-6",
+           "title": "Экоцид: понятие и споры о криминализации",
+           "file": null
+          },
+          {
+           "id": "crim-m31-7",
+           "title": "Экологическое право и политика",
+           "file": null
+          },
+          {
+           "id": "crim-m31-8",
+           "title": "Изменение климата и преступность",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Магистратура",
+   "description": "Углублённое изучение криминологических теорий, уголовной юстиции и методов исследования с выбором специализации. Второй год соответствует двухлетним программам США; в Великобритании эти курсы входят в однолетнюю программу как курсы по выбору.",
+   "years": [
+    {
+     "title": "1 год",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m32",
+         "number": 32,
+         "title": "Криминологические теории (углублённый курс)",
+         "kind": "обязательная",
+         "basedOn": "Cambridge, Oxford, Edinburgh, Penn, LSE, Maryland",
+         "description": "Углублённый анализ ключевых объяснений преступности, их эмпирической проверки и значения для уголовной политики.",
+         "lessons": [
+          {
+           "id": "crim-m32-1",
+           "title": "Что такое теория: объяснение и доказательства",
+           "file": null
+          },
+          {
+           "id": "crim-m32-2",
+           "title": "Измерение преступности: сопоставление трёх источников данных",
+           "file": null
+          },
+          {
+           "id": "crim-m32-3",
+           "title": "Рациональный выбор: экономика преступности и сдерживание",
+           "file": null
+          },
+          {
+           "id": "crim-m32-4",
+           "title": "Биологические и психологические объяснения: эмпирическая проверка",
+           "file": null
+          },
+          {
+           "id": "crim-m32-5",
+           "title": "Социальная дезорганизация и наследие Чикагской школы",
+           "file": null
+          },
+          {
+           "id": "crim-m32-6",
+           "title": "Теории аномии и напряжения: эмпирическая проверка",
+           "file": null
+          },
+          {
+           "id": "crim-m32-7",
+           "title": "Социальное научение и дифференциальная ассоциация",
+           "file": null
+          },
+          {
+           "id": "crim-m32-8",
+           "title": "Теории контроля: социальные связи и самоконтроль",
+           "file": null
+          },
+          {
+           "id": "crim-m32-9",
+           "title": "Стигматизация, конфликт и критическая криминология",
+           "file": null
+          },
+          {
+           "id": "crim-m32-10",
+           "title": "Криминология развития и жизненного пути",
+           "file": null
+          },
+          {
+           "id": "crim-m32-11",
+           "title": "Гендер и феминистская криминология",
+           "file": null
+          },
+          {
+           "id": "crim-m32-12",
+           "title": "Раса, колониализм и деколонизация криминологии",
+           "file": null
+          },
+          {
+           "id": "crim-m32-13",
+           "title": "Глобальная, сравнительная и транснациональная криминология",
+           "file": null
+          },
+          {
+           "id": "crim-m32-14",
+           "title": "От теории к уголовной политике",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-8-3",
-         "title": "Research methods in criminology",
-         "file": null
+         "id": "m33",
+         "number": 33,
+         "title": "Методы криминологических исследований (углублённый курс)",
+         "kind": "обязательная",
+         "basedOn": "Oxford, Cambridge, Edinburgh, UCL, Maryland, Penn",
+         "description": "Логика научного исследования, измерение и основные методы сбора данных для самостоятельного проекта.",
+         "lessons": [
+          {
+           "id": "crim-m33-1",
+           "title": "Научный метод и проверка теорий",
+           "file": null
+          },
+          {
+           "id": "crim-m33-2",
+           "title": "Вопросы, гипотезы и дизайн исследования",
+           "file": null
+          },
+          {
+           "id": "crim-m33-3",
+           "title": "Измерение: валидность и надёжность инструментов",
+           "file": null
+          },
+          {
+           "id": "crim-m33-4",
+           "title": "Выборочные стратегии и их ограничения",
+           "file": null
+          },
+          {
+           "id": "crim-m33-5",
+           "title": "Эксперименты и квазиэксперименты: логика планирования",
+           "file": null
+          },
+          {
+           "id": "crim-m33-6",
+           "title": "Анкеты и опросные исследования: конструирование инструментов",
+           "file": null
+          },
+          {
+           "id": "crim-m33-7",
+           "title": "Полевое исследование и наблюдение",
+           "file": null
+          },
+          {
+           "id": "crim-m33-8",
+           "title": "Документальные исследования в криминологии",
+           "file": null
+          },
+          {
+           "id": "crim-m33-9",
+           "title": "Этические дилеммы в исследованиях преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m33-10",
+           "title": "Риски и безопасность в полевой работе",
+           "file": null
+          },
+          {
+           "id": "crim-m33-11",
+           "title": "Оценка исследований: связь теории, методов и результатов",
+           "file": null
+          },
+          {
+           "id": "crim-m33-12",
+           "title": "Проектирование собственного исследования и его презентация",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-8-4",
-         "title": "Ethics in criminological research",
-         "file": null
+         "id": "m34",
+         "number": 34,
+         "title": "Введение в количественный анализ на языке R",
+         "kind": "обязательная",
+         "basedOn": "Cambridge, Penn, Oxford, UCL, Maryland",
+         "description": "Статистический анализ криминологических данных в среде R с упором на воспроизводимость и открытую науку.",
+         "lessons": [
+          {
+           "id": "crim-m34-1",
+           "title": "Начало работы в R",
+           "file": null
+          },
+          {
+           "id": "crim-m34-2",
+           "title": "Переменные и шкалы измерения в R",
+           "file": null
+          },
+          {
+           "id": "crim-m34-3",
+           "title": "Описательная статистика в R",
+           "file": null
+          },
+          {
+           "id": "crim-m34-4",
+           "title": "Распределения и нормальная кривая",
+           "file": null
+          },
+          {
+           "id": "crim-m34-5",
+           "title": "Доверительные интервалы и выборочные распределения в R",
+           "file": null
+          },
+          {
+           "id": "crim-m34-6",
+           "title": "Проверка гипотез и статистическая значимость",
+           "file": null
+          },
+          {
+           "id": "crim-m34-7",
+           "title": "Меры связи: таблицы сопряжённости и хи-квадрат",
+           "file": null
+          },
+          {
+           "id": "crim-m34-8",
+           "title": "Корреляционный анализ в R",
+           "file": null
+          },
+          {
+           "id": "crim-m34-9",
+           "title": "Сравнение групп: t-критерий и дисперсионный анализ",
+           "file": null
+          },
+          {
+           "id": "crim-m34-10",
+           "title": "Простая линейная регрессия в R",
+           "file": null
+          },
+          {
+           "id": "crim-m34-11",
+           "title": "Воспроизводимое управление исследовательским проектом",
+           "file": null
+          },
+          {
+           "id": "crim-m34-12",
+           "title": "Открытая наука: предрегистрация и репликация",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "crim-8-5",
-         "title": "Evidence-based policy: what works?",
-         "file": null
+         "id": "m35",
+         "number": 35,
+         "title": "Доказательная профилактика преступности и наука о преступности",
+         "kind": "по выбору",
+         "basedOn": "Penn, UCL, Cambridge, Rutgers",
+         "description": "Оценка того, какие меры — от полиции и тюрьмы до образования и социальных программ — действительно снижают преступность.",
+         "lessons": [
+          {
+           "id": "crim-m35-1",
+           "title": "Что работает? Методы выявления эффективных программ",
+           "file": null
+          },
+          {
+           "id": "crim-m35-2",
+           "title": "Ситуационная профилактика: механизмы и доказательная база",
+           "file": null
+          },
+          {
+           "id": "crim-m35-3",
+           "title": "Люди и места: рутинная активность и паттерны преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m35-4",
+           "title": "Вмешательства, привязанные к месту: доказательная база",
+           "file": null
+          },
+          {
+           "id": "crim-m35-5",
+           "title": "Лишение свободы как средство контроля преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m35-6",
+           "title": "Полиция как инструмент профилактики преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m35-7",
+           "title": "Контроль над оборотом оружия",
+           "file": null
+          },
+          {
+           "id": "crim-m35-8",
+           "title": "Регулирование наркотиков как профилактическая политика",
+           "file": null
+          },
+          {
+           "id": "crim-m35-9",
+           "title": "Образование и программы раннего детства",
+           "file": null
+          },
+          {
+           "id": "crim-m35-10",
+           "title": "Социальные программы и политика на рынке труда",
+           "file": null
+          },
+          {
+           "id": "crim-m35-11",
+           "title": "Анализ затрат и выгод в профилактике",
+           "file": null
+          },
+          {
+           "id": "crim-m35-12",
+           "title": "Аналитическая записка для лиц, принимающих решения",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m36",
+         "number": 36,
+         "title": "Насилие в глобальной перспективе",
+         "kind": "по выбору",
+         "basedOn": "Cambridge, Penn, LSE",
+         "description": "Масштабы, причины и профилактика насилия в мире — от нейронауки агрессии до массовых беспорядков.",
+         "lessons": [
+          {
+           "id": "crim-m36-1",
+           "title": "Глобальная эпидемиология насилия и убийств",
+           "file": null
+          },
+          {
+           "id": "crim-m36-2",
+           "title": "Индивидуальные факторы риска насилия",
+           "file": null
+          },
+          {
+           "id": "crim-m36-3",
+           "title": "Социальные и структурные факторы насилия",
+           "file": null
+          },
+          {
+           "id": "crim-m36-4",
+           "title": "Нейронаука агрессии и насилия",
+           "file": null
+          },
+          {
+           "id": "crim-m36-5",
+           "title": "Психопатия и расстройства личности: клинический подход",
+           "file": null
+          },
+          {
+           "id": "crim-m36-6",
+           "title": "Насилие в отношении женщин: глобальные данные",
+           "file": null
+          },
+          {
+           "id": "crim-m36-7",
+           "title": "Телесные наказания и насилие над детьми",
+           "file": null
+          },
+          {
+           "id": "crim-m36-8",
+           "title": "Насилие банд и организованных групп",
+           "file": null
+          },
+          {
+           "id": "crim-m36-9",
+           "title": "Самосуд и полицейское насилие",
+           "file": null
+          },
+          {
+           "id": "crim-m36-10",
+           "title": "Беспорядки, массовые волнения и городское насилие",
+           "file": null
+          },
+          {
+           "id": "crim-m36-11",
+           "title": "Предотвращение насилия: программы и вмешательства",
+           "file": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "2 семестр",
+       "modules": [
+        {
+         "id": "m37",
+         "number": 37,
+         "title": "Уголовная юстиция и система наказаний (углублённый курс)",
+         "kind": "обязательная",
+         "basedOn": "Oxford, Edinburgh, Penn, Maryland, LSE",
+         "description": "Анализ работы уголовной юстиции и институтов наказания с акцентом на качество доказательств для политики.",
+         "lessons": [
+          {
+           "id": "crim-m37-1",
+           "title": "От преступления до приговора: движение дел в системе",
+           "file": null
+          },
+          {
+           "id": "crim-m37-2",
+           "title": "Модели Пэкера: надлежащая процедура и контроль над преступностью",
+           "file": null
+          },
+          {
+           "id": "crim-m37-3",
+           "title": "Применение силы полицией как проблема политики",
+           "file": null
+          },
+          {
+           "id": "crim-m37-4",
+           "title": "Обвинение, сделки и суды: сравнительный анализ",
+           "file": null
+          },
+          {
+           "id": "crim-m37-5",
+           "title": "Досудебное содержание под стражей и залог: эмпирические данные",
+           "file": null
+          },
+          {
+           "id": "crim-m37-6",
+           "title": "Назначение наказания и пенитенциарные учреждения",
+           "file": null
+          },
+          {
+           "id": "crim-m37-7",
+           "title": "Смертная казнь: качество доказательств о сдерживании",
+           "file": null
+          },
+          {
+           "id": "crim-m37-8",
+           "title": "Прогностические алгоритмы в решениях правосудия",
+           "file": null
+          },
+          {
+           "id": "crim-m37-9",
+           "title": "Иммиграция и преступность: эмпирические исследования",
+           "file": null
+          },
+          {
+           "id": "crim-m37-10",
+           "title": "США и другие развитые страны: сравнение систем",
+           "file": null
+          },
+          {
+           "id": "crim-m37-11",
+           "title": "Как оценивать качество доказательств в уголовной политике",
+           "file": null
+          },
+          {
+           "id": "crim-m37-12",
+           "title": "Актуальные проблемы наказания",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m38",
+         "number": 38,
+         "title": "Полицейская деятельность (углублённый курс)",
+         "kind": "по выбору",
+         "basedOn": "Cambridge, Oxford, Edinburgh, LSE, Penn",
+         "description": "Исследования полицейской деятельности: усмотрение, применение силы, легитимность, технологии и доказательный подход.",
+         "lessons": [
+          {
+           "id": "crim-m38-1",
+           "title": "История и функции полиции: теоретические модели",
+           "file": null
+          },
+          {
+           "id": "crim-m38-2",
+           "title": "Полицейское усмотрение и профессиональная культура",
+           "file": null
+          },
+          {
+           "id": "crim-m38-3",
+           "title": "Легитимность и процессуальная справедливость",
+           "file": null
+          },
+          {
+           "id": "crim-m38-4",
+           "title": "Применение силы полицией: эмпирические исследования",
+           "file": null
+          },
+          {
+           "id": "crim-m38-5",
+           "title": "Государственная и частная полицейская деятельность",
+           "file": null
+          },
+          {
+           "id": "crim-m38-6",
+           "title": "Полиция, ориентированная на сообщество",
+           "file": null
+          },
+          {
+           "id": "crim-m38-7",
+           "title": "Горячие точки и проблемно-ориентированная полицейская деятельность",
+           "file": null
+          },
+          {
+           "id": "crim-m38-8",
+           "title": "Остановки, досмотры и расовые диспропорции",
+           "file": null
+          },
+          {
+           "id": "crim-m38-9",
+           "title": "Подотчётность полиции и внешний надзор",
+           "file": null
+          },
+          {
+           "id": "crim-m38-10",
+           "title": "Полиция, безопасность и глобализация",
+           "file": null
+          },
+          {
+           "id": "crim-m38-11",
+           "title": "Технологии: видеонаблюдение, нагрудные камеры, прогнозные системы",
+           "file": null
+          },
+          {
+           "id": "crim-m38-12",
+           "title": "Доказательная полицейская деятельность",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m39",
+         "number": 39,
+         "title": "Наказание, тюрьмы и назначение наказания (углублённый курс)",
+         "kind": "по выбору",
+         "basedOn": "LSE, Oxford, Cambridge, Edinburgh",
+         "description": "Теории, история и политэкономия наказания, социология тюрьмы и сравнительный анализ практики назначения наказаний.",
+         "lessons": [
+          {
+           "id": "crim-m39-1",
+           "title": "Философия наказания: современные споры об обоснованиях",
+           "file": null
+          },
+          {
+           "id": "crim-m39-2",
+           "title": "Государственное наказание: сравнительно-исторический анализ",
+           "file": null
+          },
+          {
+           "id": "crim-m39-3",
+           "title": "Наказание, политические режимы и демократизация",
+           "file": null
+          },
+          {
+           "id": "crim-m39-4",
+           "title": "Политэкономия наказания: от велфер-капитализма к неолиберализму",
+           "file": null
+          },
+          {
+           "id": "crim-m39-5",
+           "title": "Психосоциальные теории наказания: критический анализ",
+           "file": null
+          },
+          {
+           "id": "crim-m39-6",
+           "title": "Принципы назначения наказания и рекомендательные руководства",
+           "file": null
+          },
+          {
+           "id": "crim-m39-7",
+           "title": "Назначение наказания в сравнительной перспективе",
+           "file": null
+          },
+          {
+           "id": "crim-m39-8",
+           "title": "Массовое лишение свободы: объяснения и последствия",
+           "file": null
+          },
+          {
+           "id": "crim-m39-9",
+           "title": "Социология тюремной жизни",
+           "file": null
+          },
+          {
+           "id": "crim-m39-10",
+           "title": "Милосердие, помилование и снисхождение",
+           "file": null
+          },
+          {
+           "id": "crim-m39-11",
+           "title": "Смертная казнь в сравнительной и международной перспективе",
+           "file": null
+          },
+          {
+           "id": "crim-m39-12",
+           "title": "Пробация, условно-досрочное освобождение и общественные наказания",
+           "file": null
+          },
+          {
+           "id": "crim-m39-13",
+           "title": "Возвращение в общество после тюрьмы: исследования",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m40",
+         "number": 40,
+         "title": "Организованная преступность, терроризм и глобальная безопасность",
+         "kind": "по выбору",
+         "basedOn": "Cambridge, UCL, Edinburgh, Oxford",
+         "description": "Организованные формы преступности и терроризм как глобальные угрозы и стратегии противодействия им.",
+         "lessons": [
+          {
+           "id": "crim-m40-1",
+           "title": "Определение организованной преступности: научные споры",
+           "file": null
+          },
+          {
+           "id": "crim-m40-2",
+           "title": "Мафиозные группы и торговля «защитой»",
+           "file": null
+          },
+          {
+           "id": "crim-m40-3",
+           "title": "Уличные банды: криминологические исследования",
+           "file": null
+          },
+          {
+           "id": "crim-m40-4",
+           "title": "Незаконный оборот наркотиков: транснациональные сети",
+           "file": null
+          },
+          {
+           "id": "crim-m40-5",
+           "title": "Торговля людьми: формы и противодействие",
+           "file": null
+          },
+          {
+           "id": "crim-m40-6",
+           "title": "Организованная киберпреступность: сети и рынки",
+           "file": null
+          },
+          {
+           "id": "crim-m40-7",
+           "title": "Терроризм и радикализация: проблемы определения",
+           "file": null
+          },
+          {
+           "id": "crim-m40-8",
+           "title": "Онлайн-экстремизм и преступления на почве ненависти",
+           "file": null
+          },
+          {
+           "id": "crim-m40-9",
+           "title": "Сбор и анализ разведывательных данных",
+           "file": null
+          },
+          {
+           "id": "crim-m40-10",
+           "title": "Стратегии предупреждения и пресечения",
+           "file": null
+          },
+          {
+           "id": "crim-m40-11",
+           "title": "Ответы на глобальную преступность и угрозы безопасности",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m41",
+         "number": 41,
+         "title": "Жертвы, несправедливость и восстановительное правосудие",
+         "kind": "по выбору",
+         "basedOn": "Cambridge, Oxford, Rutgers",
+         "description": "Углублённое изучение виктимизации, судебных ошибок и теории и практики восстановительного правосудия.",
+         "lessons": [
+          {
+           "id": "crim-m41-1",
+           "title": "Кто становится жертвой: объяснительные модели виктимизации",
+           "file": null
+          },
+          {
+           "id": "crim-m41-2",
+           "title": "Измерение виктимизации: методология крупных опросов",
+           "file": null
+          },
+          {
+           "id": "crim-m41-3",
+           "title": "Дети как жертвы преступлений",
+           "file": null
+          },
+          {
+           "id": "crim-m41-4",
+           "title": "Виктимизация со стороны интимного партнёра",
+           "file": null
+          },
+          {
+           "id": "crim-m41-5",
+           "title": "Жестокое обращение с пожилыми людьми",
+           "file": null
+          },
+          {
+           "id": "crim-m41-6",
+           "title": "Психологическая травма у пострадавших",
+           "file": null
+          },
+          {
+           "id": "crim-m41-7",
+           "title": "Голос жертвы и её права в правосудии",
+           "file": null
+          },
+          {
+           "id": "crim-m41-8",
+           "title": "Судебные ошибки и осуждение невиновных: систематический анализ",
+           "file": null
+          },
+          {
+           "id": "crim-m41-9",
+           "title": "Восстановительное правосудие: теоретические основания",
+           "file": null
+          },
+          {
+           "id": "crim-m41-10",
+           "title": "Восстановительное правосудие: эффективность и практика",
+           "file": null
+          },
+          {
+           "id": "crim-m41-11",
+           "title": "Преступность и семья",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "2 год",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m42",
+         "number": 42,
+         "title": "Качественные методы исследования",
+         "kind": "обязательная",
+         "basedOn": "Oxford, Rutgers, UC Irvine, Edinburgh",
+         "description": "Проектирование и проведение качественных исследований в учреждениях правосудия — от доступа к полю до анализа и текста; обязателен для исследовательского трека.",
+         "lessons": [
+          {
+           "id": "crim-m42-1",
+           "title": "Логика качественного исследования",
+           "file": null
+          },
+          {
+           "id": "crim-m42-2",
+           "title": "Дизайн исследования и целевая выборка",
+           "file": null
+          },
+          {
+           "id": "crim-m42-3",
+           "title": "Глубинное интервью: подготовка и проведение",
+           "file": null
+          },
+          {
+           "id": "crim-m42-4",
+           "title": "Этнография и включённое наблюдение",
+           "file": null
+          },
+          {
+           "id": "crim-m42-5",
+           "title": "Фокус-группы в криминологических исследованиях",
+           "file": null
+          },
+          {
+           "id": "crim-m42-6",
+           "title": "Доступ в тюрьмы, полицию и суды",
+           "file": null
+          },
+          {
+           "id": "crim-m42-7",
+           "title": "Позициональность и рефлексивность исследователя",
+           "file": null
+          },
+          {
+           "id": "crim-m42-8",
+           "title": "Кодирование и тематический анализ",
+           "file": null
+          },
+          {
+           "id": "crim-m42-9",
+           "title": "Метод обоснованной теории",
+           "file": null
+          },
+          {
+           "id": "crim-m42-10",
+           "title": "Анализ документов и дискурса",
+           "file": null
+          },
+          {
+           "id": "crim-m42-11",
+           "title": "Строгость и достоверность качественного исследования",
+           "file": null
+          },
+          {
+           "id": "crim-m42-12",
+           "title": "Как писать о качественных результатах",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m43",
+         "number": 43,
+         "title": "Общая линейная модель: регрессия для криминологов",
+         "kind": "обязательная",
+         "basedOn": "Maryland, Rutgers, Penn, UC Irvine",
+         "description": "Множественная регрессия и её диагностика как основной инструмент количественной криминологии.",
+         "lessons": [
+          {
+           "id": "crim-m43-1",
+           "title": "От корреляции к регрессии",
+           "file": null
+          },
+          {
+           "id": "crim-m43-2",
+           "title": "Метод наименьших квадратов",
+           "file": null
+          },
+          {
+           "id": "crim-m43-3",
+           "title": "Множественная регрессия и статистический контроль",
+           "file": null
+          },
+          {
+           "id": "crim-m43-4",
+           "title": "Фиктивные переменные для категориальных признаков",
+           "file": null
+          },
+          {
+           "id": "crim-m43-5",
+           "title": "Эффекты взаимодействия в регрессии",
+           "file": null
+          },
+          {
+           "id": "crim-m43-6",
+           "title": "Нелинейность и преобразования переменных",
+           "file": null
+          },
+          {
+           "id": "crim-m43-7",
+           "title": "Допущения модели и диагностика",
+           "file": null
+          },
+          {
+           "id": "crim-m43-8",
+           "title": "Выбросы и мультиколлинеарность",
+           "file": null
+          },
+          {
+           "id": "crim-m43-9",
+           "title": "Дисперсионный анализ как линейная модель",
+           "file": null
+          },
+          {
+           "id": "crim-m43-10",
+           "title": "Качество модели и сравнение моделей",
+           "file": null
+          },
+          {
+           "id": "crim-m43-11",
+           "title": "Логистическая регрессия: переход от линейной модели",
+           "file": null
+          },
+          {
+           "id": "crim-m43-12",
+           "title": "Представление результатов регрессионного анализа",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m44",
+         "number": 44,
+         "title": "Раса, гендер, миграция и уголовная юстиция",
+         "kind": "по выбору",
+         "basedOn": "Oxford, Cambridge, LSE, Rutgers",
+         "description": "Углублённый анализ неравенства в правосудии по признакам расы, гендера и миграционного статуса.",
+         "lessons": [
+          {
+           "id": "crim-m44-1",
+           "title": "Расовые и этнические категории в статистике преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m44-2",
+           "title": "Диспропорциональность на каждом этапе правосудия",
+           "file": null
+          },
+          {
+           "id": "crim-m44-3",
+           "title": "Объяснение диспропорций: предвзятость или различия в вовлечённости",
+           "file": null
+          },
+          {
+           "id": "crim-m44-4",
+           "title": "Этнические меньшинства и полицейская деятельность",
+           "file": null
+          },
+          {
+           "id": "crim-m44-5",
+           "title": "Женская преступность: современные исследования",
+           "file": null
+          },
+          {
+           "id": "crim-m44-6",
+           "title": "Гендер и виктимизация",
+           "file": null
+          },
+          {
+           "id": "crim-m44-7",
+           "title": "Маскулинности и преступность: теоретические дискуссии",
+           "file": null
+          },
+          {
+           "id": "crim-m44-8",
+           "title": "Интерсекциональный анализ в уголовной юстиции",
+           "file": null
+          },
+          {
+           "id": "crim-m44-9",
+           "title": "«Кримиграция»: сближение уголовного и миграционного контроля",
+           "file": null
+          },
+          {
+           "id": "crim-m44-10",
+           "title": "Задержание и депортация мигрантов",
+           "file": null
+          },
+          {
+           "id": "crim-m44-11",
+           "title": "Гражданство и принадлежность",
+           "file": null
+          },
+          {
+           "id": "crim-m44-12",
+           "title": "Стратегии реформирования системы правосудия",
+           "file": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "2 семестр",
+       "modules": [
+        {
+         "id": "m45",
+         "number": 45,
+         "title": "Анализ данных о преступности и картирование",
+         "kind": "по выбору",
+         "basedOn": "Penn, UCL, Rutgers",
+         "description": "Сбор, связывание, визуализация и картирование данных о преступности на R на реальных исследовательских кейсах.",
+         "lessons": [
+          {
+           "id": "crim-m45-1",
+           "title": "Источники данных о преступности и правосудии",
+           "file": null
+          },
+          {
+           "id": "crim-m45-2",
+           "title": "Программирование на R для обработки данных",
+           "file": null
+          },
+          {
+           "id": "crim-m45-3",
+           "title": "Организация и связывание наборов данных",
+           "file": null
+          },
+          {
+           "id": "crim-m45-4",
+           "title": "Язык запросов SQL для данных о преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m45-5",
+           "title": "Регулярные выражения и текстовые данные",
+           "file": null
+          },
+          {
+           "id": "crim-m45-6",
+           "title": "Веб-скрейпинг как способ сбора данных",
+           "file": null
+          },
+          {
+           "id": "crim-m45-7",
+           "title": "Продвинутая визуализация данных в R",
+           "file": null
+          },
+          {
+           "id": "crim-m45-8",
+           "title": "Геоданные и картирование преступности в R",
+           "file": null
+          },
+          {
+           "id": "crim-m45-9",
+           "title": "Анализ горячих точек на реальных данных",
+           "file": null
+          },
+          {
+           "id": "crim-m45-10",
+           "title": "Кейс: случаи применения оружия полицией",
+           "file": null
+          },
+          {
+           "id": "crim-m45-11",
+           "title": "Кейс: стоимость преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m45-12",
+           "title": "Кейс: преступность и погода",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m46",
+         "number": 46,
+         "title": "Технологии, киберпреступность и надзор (углублённый курс)",
+         "kind": "по выбору",
+         "basedOn": "LSE, Edinburgh, UCL",
+         "description": "Киберпреступность, цифровой надзор и алгоритмы в правосудии с точки зрения криминологии и прав человека.",
+         "lessons": [
+          {
+           "id": "crim-m46-1",
+           "title": "Киберзависимые и киберсопряжённые преступления: типология",
+           "file": null
+          },
+          {
+           "id": "crim-m46-2",
+           "title": "Онлайн-мошенничество: масштабы и жертвы",
+           "file": null
+          },
+          {
+           "id": "crim-m46-3",
+           "title": "Взломы и программы-вымогатели: криминологический анализ",
+           "file": null
+          },
+          {
+           "id": "crim-m46-4",
+           "title": "Сексуальная эксплуатация детей в интернете: противодействие",
+           "file": null
+          },
+          {
+           "id": "crim-m46-5",
+           "title": "Даркнет-рынки и криптовалюты: криминологический взгляд",
+           "file": null
+          },
+          {
+           "id": "crim-m46-6",
+           "title": "Основы кибербезопасности для криминологов",
+           "file": null
+          },
+          {
+           "id": "crim-m46-7",
+           "title": "Общество надзора: теоретические подходы",
+           "file": null
+          },
+          {
+           "id": "crim-m46-8",
+           "title": "Видеонаблюдение, биометрия и распознавание лиц",
+           "file": null
+          },
+          {
+           "id": "crim-m46-9",
+           "title": "Алгоритмы и инструменты оценки риска",
+           "file": null
+          },
+          {
+           "id": "crim-m46-10",
+           "title": "Цифровые доказательства и расследование",
+           "file": null
+          },
+          {
+           "id": "crim-m46-11",
+           "title": "Регулирование, приватность и права человека",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Докторантура (PhD)",
+   "description": "Продвинутые курсы по теории, уголовной политике, методологии и статистике, а затем квалификационные экзамены, самостоятельное исследование и защита диссертации.",
+   "years": [
+    {
+     "title": "Курсовая подготовка",
+     "semesters": [
+      {
+       "title": "Обязательные курсы",
+       "modules": [
+        {
+         "id": "m47",
+         "number": 47,
+         "title": "Криминологическая теория: продвинутый уровень",
+         "kind": "обязательная",
+         "basedOn": "Maryland, Penn, Rutgers, UC Irvine, Toronto",
+         "description": "Классические и современные теории на микро- и макроуровне, их построение, проверка и подготовка к экзамену по теории.",
+         "lessons": [
+          {
+           "id": "crim-m47-1",
+           "title": "Основополагающие тексты криминологии",
+           "file": null
+          },
+          {
+           "id": "crim-m47-2",
+           "title": "Микроуровневые теории: почему индивиды совершают преступления",
+           "file": null
+          },
+          {
+           "id": "crim-m47-3",
+           "title": "Макроуровневые теории: почему различается уровень преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m47-4",
+           "title": "Построение и проверка теорий",
+           "file": null
+          },
+          {
+           "id": "crim-m47-5",
+           "title": "Интегрированные теории преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m47-6",
+           "title": "Жизненный путь, криминальная карьера и отказ от преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m47-7",
+           "title": "Теории возможности и ситуационный подход",
+           "file": null
+          },
+          {
+           "id": "crim-m47-8",
+           "title": "Эффекты соседства и коллективная эффективность",
+           "file": null
+          },
+          {
+           "id": "crim-m47-9",
+           "title": "Современные теоретические дискуссии",
+           "file": null
+          },
+          {
+           "id": "crim-m47-10",
+           "title": "Критический разбор теоретических публикаций",
+           "file": null
+          },
+          {
+           "id": "crim-m47-11",
+           "title": "Подготовка к комплексному экзамену: теория",
+           "file": null
+          },
+          {
+           "id": "crim-m47-12",
+           "title": "Презентация замысла диссертации",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m48",
+         "number": 48,
+         "title": "Политика в сфере уголовной юстиции и её анализ",
+         "kind": "обязательная",
+         "basedOn": "Maryland, Penn, Rutgers",
+         "description": "Как анализировать, оценивать и внедрять уголовную политику и доносить результаты исследований до практиков.",
+         "lessons": [
+          {
+           "id": "crim-m48-1",
+           "title": "Как действуют системы уголовного права",
+           "file": null
+          },
+          {
+           "id": "crim-m48-2",
+           "title": "Процесс выработки политики и формирование повестки",
+           "file": null
+          },
+          {
+           "id": "crim-m48-3",
+           "title": "Рамка анализа политики: проблема, варианты, критерии",
+           "file": null
+          },
+          {
+           "id": "crim-m48-4",
+           "title": "Анализ затрат и выгод и экономической эффективности",
+           "file": null
+          },
+          {
+           "id": "crim-m48-5",
+           "title": "Оценка программ в уголовной юстиции",
+           "file": null
+          },
+          {
+           "id": "crim-m48-6",
+           "title": "Внедрение программ и верность модели",
+           "file": null
+          },
+          {
+           "id": "crim-m48-7",
+           "title": "Кейс: массовое лишение свободы и декарцерация",
+           "file": null
+          },
+          {
+           "id": "crim-m48-8",
+           "title": "Кейс: реформа полиции",
+           "file": null
+          },
+          {
+           "id": "crim-m48-9",
+           "title": "Кейс: анализ наркополитики",
+           "file": null
+          },
+          {
+           "id": "crim-m48-10",
+           "title": "Как сделать исследования полезными для практиков",
+           "file": null
+          },
+          {
+           "id": "crim-m48-11",
+           "title": "Критика опубликованных и неопубликованных исследований",
+           "file": null
+          },
+          {
+           "id": "crim-m48-12",
+           "title": "Подготовка к комплексному экзамену: система правосудия",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m49",
+         "number": 49,
+         "title": "Право и общество: продвинутый семинар",
+         "kind": "обязательная",
+         "basedOn": "UC Irvine, Toronto",
+         "description": "Ключевые направления социально-правовых исследований: правовое сознание, мобилизация права, легитимность и правовой плюрализм.",
+         "lessons": [
+          {
+           "id": "crim-m49-1",
+           "title": "Что такое исследования в области «право и общество»",
+           "file": null
+          },
+          {
+           "id": "crim-m49-2",
+           "title": "Право в книгах и в действии: исследовательская программа",
+           "file": null
+          },
+          {
+           "id": "crim-m49-3",
+           "title": "Правовое сознание: концепции и исследования",
+           "file": null
+          },
+          {
+           "id": "crim-m49-4",
+           "title": "Права и правовая мобилизация",
+           "file": null
+          },
+          {
+           "id": "crim-m49-5",
+           "title": "Суды и юридические профессии",
+           "file": null
+          },
+          {
+           "id": "crim-m49-6",
+           "title": "Легитимность и законопослушание",
+           "file": null
+          },
+          {
+           "id": "crim-m49-7",
+           "title": "Правовой плюрализм: сосуществование правовых порядков",
+           "file": null
+          },
+          {
+           "id": "crim-m49-8",
+           "title": "Право и социальное неравенство: современные исследования",
+           "file": null
+          },
+          {
+           "id": "crim-m49-9",
+           "title": "Регулирование и публичное управление",
+           "file": null
+          },
+          {
+           "id": "crim-m49-10",
+           "title": "Методология социально-правовых исследований: продвинутый уровень",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m50",
+         "number": 50,
+         "title": "Дизайн докторского исследования",
+         "kind": "обязательная",
+         "basedOn": "Maryland, UC Irvine, Rutgers, Toronto",
+         "description": "Методология докторского уровня: от философии причинного объяснения до написания исследовательской заявки.",
+         "lessons": [
+          {
+           "id": "crim-m50-1",
+           "title": "Философия социальных наук и причинное объяснение",
+           "file": null
+          },
+          {
+           "id": "crim-m50-2",
+           "title": "От исследовательского вопроса к дизайну",
+           "file": null
+          },
+          {
+           "id": "crim-m50-3",
+           "title": "Измерение и конструктная валидность",
+           "file": null
+          },
+          {
+           "id": "crim-m50-4",
+           "title": "Дизайн выборки и статистическая мощность",
+           "file": null
+          },
+          {
+           "id": "crim-m50-5",
+           "title": "Разработка опросов и источники ошибок опроса",
+           "file": null
+          },
+          {
+           "id": "crim-m50-6",
+           "title": "Вторичные данные: национальные базы о преступности и виктимизации",
+           "file": null
+          },
+          {
+           "id": "crim-m50-7",
+           "title": "Экспериментальные и квазиэкспериментальные планы",
+           "file": null
+          },
+          {
+           "id": "crim-m50-8",
+           "title": "Дизайн смешанных методов",
+           "file": null
+          },
+          {
+           "id": "crim-m50-9",
+           "title": "Этическая экспертиза и работа с уязвимыми группами",
+           "file": null
+          },
+          {
+           "id": "crim-m50-10",
+           "title": "Открытая наука и предрегистрация в диссертации",
+           "file": null
+          },
+          {
+           "id": "crim-m50-11",
+           "title": "Как написать исследовательскую заявку",
+           "file": null
+          },
+          {
+           "id": "crim-m50-12",
+           "title": "Подготовка к комплексному экзамену: методология",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m51",
+         "number": 51,
+         "title": "Продвинутая статистика: модели с ограниченными зависимыми переменными",
+         "kind": "обязательная",
+         "basedOn": "Maryland, Rutgers, UC Irvine, Penn",
+         "description": "Модели для бинарных, порядковых, счётных и цензурированных исходов, типичных для данных о преступности.",
+         "lessons": [
+          {
+           "id": "crim-m51-1",
+           "title": "Почему линейная регрессия не подходит для данных о преступности",
+           "file": null
+          },
+          {
+           "id": "crim-m51-2",
+           "title": "Метод максимального правдоподобия",
+           "file": null
+          },
+          {
+           "id": "crim-m51-3",
+           "title": "Бинарные исходы: логит- и пробит-модели",
+           "file": null
+          },
+          {
+           "id": "crim-m51-4",
+           "title": "Отношения шансов, предельные эффекты и прогнозные вероятности",
+           "file": null
+          },
+          {
+           "id": "crim-m51-5",
+           "title": "Порядковые исходы: упорядоченные модели",
+           "file": null
+          },
+          {
+           "id": "crim-m51-6",
+           "title": "Номинальные исходы: мультиномиальные модели",
+           "file": null
+          },
+          {
+           "id": "crim-m51-7",
+           "title": "Счётные данные: пуассоновская и отрицательная биномиальная регрессия",
+           "file": null
+          },
+          {
+           "id": "crim-m51-8",
+           "title": "Модели с избытком нулей",
+           "file": null
+          },
+          {
+           "id": "crim-m51-9",
+           "title": "Цензурированные исходы: тобит-модель",
+           "file": null
+          },
+          {
+           "id": "crim-m51-10",
+           "title": "Анализ времени до события: время до рецидива",
+           "file": null
+          },
+          {
+           "id": "crim-m51-11",
+           "title": "Многоуровневые модели: введение",
+           "file": null
+          },
+          {
+           "id": "crim-m51-12",
+           "title": "Представление результатов нелинейных моделей",
+           "file": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Курсы по выбору",
+       "modules": [
+        {
+         "id": "m52",
+         "number": 52,
+         "title": "Причинный вывод и экспериментальная криминология",
+         "kind": "по выбору",
+         "basedOn": "Maryland, Penn, Oxford",
+         "description": "Эксперименты и квазиэкспериментальные методы для надёжных выводов о причинах и эффектах в уголовной юстиции.",
+         "lessons": [
+          {
+           "id": "crim-m52-1",
+           "title": "Потенциальные исходы и контрфактическое мышление",
+           "file": null
+          },
+          {
+           "id": "crim-m52-2",
+           "title": "Рандомизированные контролируемые испытания в уголовной юстиции",
+           "file": null
+          },
+          {
+           "id": "crim-m52-3",
+           "title": "Полевые эксперименты с полицией и судами",
+           "file": null
+          },
+          {
+           "id": "crim-m52-4",
+           "title": "Угрозы валидности: выбывание, несоблюдение, эффекты перетекания",
+           "file": null
+          },
+          {
+           "id": "crim-m52-5",
+           "title": "Мэтчинг и индексы склонности",
+           "file": null
+          },
+          {
+           "id": "crim-m52-6",
+           "title": "Метод разности разностей",
+           "file": null
+          },
+          {
+           "id": "crim-m52-7",
+           "title": "Дизайн регрессионного разрыва",
+           "file": null
+          },
+          {
+           "id": "crim-m52-8",
+           "title": "Метод инструментальных переменных",
+           "file": null
+          },
+          {
+           "id": "crim-m52-9",
+           "title": "Метод синтетического контроля",
+           "file": null
+          },
+          {
+           "id": "crim-m52-10",
+           "title": "Естественные эксперименты в криминологии",
+           "file": null
+          },
+          {
+           "id": "crim-m52-11",
+           "title": "Систематические обзоры и метаанализ",
+           "file": null
+          },
+          {
+           "id": "crim-m52-12",
+           "title": "Этика экспериментов с участниками системы правосудия",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m53",
+         "number": 53,
+         "title": "Анализ лонгитюдных данных и криминальная карьера",
+         "kind": "по выбору",
+         "basedOn": "Maryland",
+         "description": "Методы анализа панельных и когортных данных для изучения того, как преступное поведение меняется на протяжении жизни.",
+         "lessons": [
+          {
+           "id": "crim-m53-1",
+           "title": "Панельные и когортные дизайны",
+           "file": null
+          },
+          {
+           "id": "crim-m53-2",
+           "title": "Классические криминологические когортные исследования",
+           "file": null
+          },
+          {
+           "id": "crim-m53-3",
+           "title": "Внутрииндивидуальные и межиндивидуальные изменения",
+           "file": null
+          },
+          {
+           "id": "crim-m53-4",
+           "title": "Модели с фиксированными эффектами",
+           "file": null
+          },
+          {
+           "id": "crim-m53-5",
+           "title": "Случайные эффекты и многоуровневые модели для панелей",
+           "file": null
+          },
+          {
+           "id": "crim-m53-6",
+           "title": "Модели кривых роста",
+           "file": null
+          },
+          {
+           "id": "crim-m53-7",
+           "title": "Модели групповых траекторий",
+           "file": null
+          },
+          {
+           "id": "crim-m53-8",
+           "title": "Кривая «возраст — преступность» и параметры криминальной карьеры",
+           "file": null
+          },
+          {
+           "id": "crim-m53-9",
+           "title": "Изменяющиеся во времени предикторы",
+           "file": null
+          },
+          {
+           "id": "crim-m53-10",
+           "title": "Пропущенные данные и выбывание участников панели",
+           "file": null
+          },
+          {
+           "id": "crim-m53-11",
+           "title": "Причинные вопросы на панельных данных",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m54",
+         "number": 54,
+         "title": "Продвинутые качественные исследования",
+         "kind": "по выбору",
+         "basedOn": "Rutgers, UC Irvine",
+         "description": "Качественная методология докторского уровня — альтернатива продвинутой статистике: этнография, архивы, построение теории и этика.",
+         "lessons": [
+          {
+           "id": "crim-m54-1",
+           "title": "Эпистемологии качественного исследования",
+           "file": null
+          },
+          {
+           "id": "crim-m54-2",
+           "title": "Отбор случаев и теоретическая выборка",
+           "file": null
+          },
+          {
+           "id": "crim-m54-3",
+           "title": "Долговременная этнография в учреждениях правосудия",
+           "file": null
+          },
+          {
+           "id": "crim-m54-4",
+           "title": "Интервью с правонарушителями, жертвами и должностными лицами",
+           "file": null
+          },
+          {
+           "id": "crim-m54-5",
+           "title": "Сравнительно-исторический метод в криминологии",
+           "file": null
+          },
+          {
+           "id": "crim-m54-6",
+           "title": "Архивные исследования в криминологии",
+           "file": null
+          },
+          {
+           "id": "crim-m54-7",
+           "title": "Кодирование с помощью специальных программ",
+           "file": null
+          },
+          {
+           "id": "crim-m54-8",
+           "title": "Абдуктивный анализ и построение теории",
+           "file": null
+          },
+          {
+           "id": "crim-m54-9",
+           "title": "Интеграция качественных и количественных данных",
+           "file": null
+          },
+          {
+           "id": "crim-m54-10",
+           "title": "Конфиденциальность и сведения о незаконных действиях",
+           "file": null
+          },
+          {
+           "id": "crim-m54-11",
+           "title": "Как писать качественные статьи и диссертации",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Исследование и диссертация",
+     "semesters": [
+      {
+       "title": "Путь к защите",
+       "modules": [
+        {
+         "id": "m55",
+         "number": 55,
+         "title": "Путь PhD: от замысла исследования до защиты диссертации",
+         "kind": "обязательная",
+         "basedOn": "Maryland, Penn, UC Irvine, Rutgers, Toronto, Cambridge",
+         "description": "Путеводитель по этапам докторантуры — от первого года и квалификационных экзаменов до защиты и выхода на академический рынок.",
+         "lessons": [
+          {
+           "id": "crim-m55-1",
+           "title": "Две модели PhD: курсовая подготовка или чистое исследование",
+           "file": null
+          },
+          {
+           "id": "crim-m55-2",
+           "title": "Первый год: курсы, семинары и промежуточная аттестация",
+           "file": null
+          },
+          {
+           "id": "crim-m55-3",
+           "title": "Магистерская работа или эмпирическая статья второго года",
+           "file": null
+          },
+          {
+           "id": "crim-m55-4",
+           "title": "Квалификационные и комплексные экзамены: форматы и альтернативы",
+           "file": null
+          },
+          {
+           "id": "crim-m55-5",
+           "title": "Допуск к диссертационному этапу (статус кандидата)",
+           "file": null
+          },
+          {
+           "id": "crim-m55-6",
+           "title": "Выбор научного руководителя и формирование комитета",
+           "file": null
+          },
+          {
+           "id": "crim-m55-7",
+           "title": "Подготовка и защита проспекта диссертации",
+           "file": null
+          },
+          {
+           "id": "crim-m55-8",
+           "title": "Этическое одобрение и доступ к данным",
+           "file": null
+          },
+          {
+           "id": "crim-m55-9",
+           "title": "Написание диссертации: форматы, объём и сроки",
+           "file": null
+          },
+          {
+           "id": "crim-m55-10",
+           "title": "Преподавательская и исследовательская ассистентура",
+           "file": null
+          },
+          {
+           "id": "crim-m55-11",
+           "title": "Итоговая защита диссертации и устный экзамен",
+           "file": null
+          },
+          {
+           "id": "crim-m55-12",
+           "title": "После защиты: депонирование, публикации и академический рынок труда",
+           "file": null
+          }
+         ]
         }
        ]
       }

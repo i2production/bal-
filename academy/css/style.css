@@ -316,3 +316,19 @@ mark { background: rgba(255, 200, 0, .35); color: inherit; border-radius: 3px; p
   .course-grid { overflow: hidden; margin: 0 -7px; }
   .course-grid .card { float: left; width: calc(50% - 14px); margin: 0 7px 14px; min-height: 210px; }
 }
+
+/* Levels (Бакалавриат / Магистратура / Докторантура) and collapsible years */
+.level { margin: 34px 0 10px; padding-top: 18px; border-top: 2px solid var(--border); }
+.level-title { font-size: 1.6rem; margin-bottom: 4px; }
+.level p { margin: 2px 0; }
+.year { margin: 10px 0; }
+.year-head {
+  display: block; width: 100%; text-align: left; background: var(--surface-2); border: 0; border-radius: 12px;
+  padding: 14px 74px 14px 16px; position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; min-height: 50px;
+}
+.y-title { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; }
+.year-head .m-prog { right: 16px; }
+.year-head:after { content: "+"; position: absolute; right: 54px; top: 50%; margin-top: -12px; color: var(--muted); font-size: 1.1rem; }
+.year.open > .year-head:after { content: "\2212"; }
+.year-body { display: none; padding: 4px 0 0; }
+.year.open > .year-body { display: block; }

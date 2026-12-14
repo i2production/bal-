@@ -1,399 +1,4180 @@
 {
- "code": "PSYC 101",
- "mark": "Ps",
- "title": "Psychology",
- "subtitle": "The science of behaviour and mental processes.",
- "description": "A first-year introduction to psychology as a science: its history and methods, the brain, perception, learning and memory, thinking, development, emotion, personality, social behaviour, and psychological disorders and therapy.",
+ "code": "PSYC",
+ "mark": "Пс",
+ "title": "Психология",
+ "subtitle": "Наука о поведении и психических процессах.",
+ "description": "Полная программа по психологии по образцу ведущих университетов мира: бакалавриат, магистратура и докторантура. История и методы, мозг, восприятие, научение и память, мышление, развитие, эмоции, личность, социальное поведение, психические расстройства и терапия, статистика и исследования.",
  "color": "#4f55c9",
- "level": "Undergraduate, Year 1",
- "language": "English (B2) with Russian key terms",
- "years": [
+ "level": "Бакалавриат · Магистратура · PhD",
+ "language": "ru",
+ "levels": [
   {
-   "title": "Year 1",
-   "semesters": [
+   "title": "Бакалавриат",
+   "description": "Четырёхлетняя программа по образцу шотландских и американских университетов: первые два курса дают широкую базу по всем основным областям психологии, статистике и методам исследования, а старшие курсы — углублённые дисциплины, курсы по выбору и собственное исследование.",
+   "years": [
     {
-     "title": "Semester 1",
-     "modules": [
+     "title": "1 курс",
+     "semesters": [
       {
-       "id": "m1",
-       "number": 1,
-       "title": "Introduction and history",
-       "description": "What psychology is and how it grew from philosophy into a science.",
-       "lessons": [
+       "title": "1 семестр",
+       "modules": [
         {
-         "id": "psy-1-1",
-         "title": "What is psychology? From philosophy to science",
-         "file": "lessons/psy-1-1.json"
+         "id": "m1",
+         "number": 1,
+         "title": "Введение в психологию",
+         "kind": "обязательная",
+         "basedOn": "Harvard (PSY 1), Stanford (PSYCH 1), Toronto (PSY100H1), MIT (9.00), Oxford (Prelims: Introduction to Psychology), OpenStax Psychology 2e",
+         "description": "Обзорный курс о предмете и истории психологии, её основных областях и о том, как психологи изучают мозг, психику и поведение.",
+         "lessons": [
+          {
+           "id": "psy-m1-1",
+           "title": "Что такое психология? От философии к науке",
+           "file": "lessons/psy-m1-1.json",
+           "legacy": "psy-1-1"
+          },
+          {
+           "id": "psy-m1-2",
+           "title": "Современная психология: основные подходы и области",
+           "file": null
+          },
+          {
+           "id": "psy-m1-3",
+           "title": "Профессия психолога: где работают психологи",
+           "file": null
+          },
+          {
+           "id": "psy-m1-4",
+           "title": "Как психологи проводят исследования: обзор методов",
+           "file": null
+          },
+          {
+           "id": "psy-m1-5",
+           "title": "Биопсихология: нейроны и мозг",
+           "file": null
+          },
+          {
+           "id": "psy-m1-6",
+           "title": "Состояния сознания: сон, сновидения, психоактивные вещества",
+           "file": null
+          },
+          {
+           "id": "psy-m1-7",
+           "title": "Ощущения и восприятие: от сигнала к образу",
+           "file": null
+          },
+          {
+           "id": "psy-m1-8",
+           "title": "Научение: классическое и оперантное обусловливание",
+           "file": null
+          },
+          {
+           "id": "psy-m1-9",
+           "title": "Память: запоминание, хранение и воспроизведение",
+           "file": null
+          },
+          {
+           "id": "psy-m1-10",
+           "title": "Мышление, язык и интеллект",
+           "file": null
+          },
+          {
+           "id": "psy-m1-11",
+           "title": "Развитие человека на протяжении жизни",
+           "file": null
+          },
+          {
+           "id": "psy-m1-12",
+           "title": "Эмоции и мотивация: основные понятия",
+           "file": null
+          },
+          {
+           "id": "psy-m1-13",
+           "title": "Личность и социальная психология",
+           "file": null
+          },
+          {
+           "id": "psy-m1-14",
+           "title": "Психические расстройства и психотерапия",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-1-2",
-         "title": "Early schools: structuralism and functionalism",
-         "file": null
+         "id": "m2",
+         "number": 2,
+         "title": "Методы исследования в психологии I",
+         "kind": "обязательная",
+         "basedOn": "King's College London (Research Methods 1–2), Harvard (PSY 1901), Toronto (PSY203H1), Cambridge (From Subjective Questions to Objective Science)",
+         "description": "Как задавать вопросы о психике научно: гипотезы, измерение, основные исследовательские планы, этика и чтение научных статей.",
+         "lessons": [
+          {
+           "id": "psy-m2-1",
+           "title": "Наука и здравый смысл: зачем нужны методы",
+           "file": null
+          },
+          {
+           "id": "psy-m2-2",
+           "title": "Теории, гипотезы и операциональные определения",
+           "file": null
+          },
+          {
+           "id": "psy-m2-3",
+           "title": "Переменные, шкалы измерения, надёжность и валидность",
+           "file": null
+          },
+          {
+           "id": "psy-m2-4",
+           "title": "Наблюдение, изучение случаев и опросы",
+           "file": null
+          },
+          {
+           "id": "psy-m2-5",
+           "title": "Корреляционные исследования и их ограничения",
+           "file": null
+          },
+          {
+           "id": "psy-m2-6",
+           "title": "Эксперимент: переменные, контроль и смешивающие факторы",
+           "file": null
+          },
+          {
+           "id": "psy-m2-7",
+           "title": "Межгрупповые и внутригрупповые планы, контрбалансировка",
+           "file": null
+          },
+          {
+           "id": "psy-m2-8",
+           "title": "Выборка и обобщаемость результатов: проблема WEIRD",
+           "file": null
+          },
+          {
+           "id": "psy-m2-9",
+           "title": "Этика исследований: информированное согласие, обман и дебрифинг",
+           "file": null
+          },
+          {
+           "id": "psy-m2-10",
+           "title": "Как читать научную статью",
+           "file": null
+          },
+          {
+           "id": "psy-m2-11",
+           "title": "Отчёт об исследовании по стандарту APA",
+           "file": null
+          },
+          {
+           "id": "psy-m2-12",
+           "title": "Кризис воспроизводимости и открытая наука",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-1-3",
-         "title": "Psychoanalysis, behaviourism and Gestalt",
-         "file": null
-        },
-        {
-         "id": "psy-1-4",
-         "title": "Humanism and the cognitive revolution",
-         "file": null
-        },
-        {
-         "id": "psy-1-5",
-         "title": "Modern perspectives and careers",
-         "file": null
+         "id": "m3",
+         "number": 3,
+         "title": "Мозг и поведение: введение в биологическую психологию",
+         "kind": "обязательная",
+         "basedOn": "King's College London (Psychology and the Brain), Oxford (Prelims: Psychobiology, Neurophysiology), MIT (9.01), Harvard (NEURO 80)",
+         "description": "Биологические основы поведения: нервные клетки, строение мозга, гормоны, гены и методы изучения мозга.",
+         "lessons": [
+          {
+           "id": "psy-m3-1",
+           "title": "Нейроны и глиальные клетки",
+           "file": null
+          },
+          {
+           "id": "psy-m3-2",
+           "title": "Потенциал действия и синаптическая передача",
+           "file": null
+          },
+          {
+           "id": "psy-m3-3",
+           "title": "Нейромедиаторы, психоактивные вещества и поведение",
+           "file": null
+          },
+          {
+           "id": "psy-m3-4",
+           "title": "Строение нервной системы: центральная и периферическая",
+           "file": null
+          },
+          {
+           "id": "psy-m3-5",
+           "title": "Анатомия мозга: доли коры и подкорковые структуры",
+           "file": null
+          },
+          {
+           "id": "psy-m3-6",
+           "title": "Методы изучения мозга: поражения, ЭЭГ, фМРТ, ТМС",
+           "file": null
+          },
+          {
+           "id": "psy-m3-7",
+           "title": "Гены, эволюция и поведение",
+           "file": null
+          },
+          {
+           "id": "psy-m3-8",
+           "title": "Гормоны и эндокринная система",
+           "file": null
+          },
+          {
+           "id": "psy-m3-9",
+           "title": "Сенсорные и двигательные системы мозга",
+           "file": null
+          },
+          {
+           "id": "psy-m3-10",
+           "title": "Сон и биологические ритмы",
+           "file": null
+          },
+          {
+           "id": "psy-m3-11",
+           "title": "Голод, жажда и мотивированное поведение",
+           "file": null
+          },
+          {
+           "id": "psy-m3-12",
+           "title": "Нейропластичность: как меняется мозг",
+           "file": null
+          }
+         ]
         }
        ]
       },
       {
-       "id": "m2",
-       "number": 2,
-       "title": "Research methods and statistics",
-       "description": "How psychologists collect evidence and how to judge it.",
-       "lessons": [
+       "title": "2 семестр",
+       "modules": [
         {
-         "id": "psy-2-1",
-         "title": "The scientific method in psychology",
-         "file": null
+         "id": "m4",
+         "number": 4,
+         "title": "Статистика в психологии I: описание данных и статистический вывод",
+         "kind": "обязательная",
+         "basedOn": "Edinburgh (Data Analysis for Psychology in R 1), Stanford (PSYCH 10), Oxford (Prelims: Introduction to Probability Theory and Statistics), Toronto (PSY201H1), Harvard (PSY 1900)",
+         "description": "Первые шаги в анализе данных: описательная статистика, вероятность, проверка гипотез и базовые критерии с примерами в R.",
+         "lessons": [
+          {
+           "id": "psy-m4-1",
+           "title": "Типы данных и опрятные данные: введение в R",
+           "file": null
+          },
+          {
+           "id": "psy-m4-2",
+           "title": "Описательная статистика: центральная тенденция и разброс",
+           "file": null
+          },
+          {
+           "id": "psy-m4-3",
+           "title": "Визуализация данных: графики и распределения",
+           "file": null
+          },
+          {
+           "id": "psy-m4-4",
+           "title": "Основы теории вероятностей",
+           "file": null
+          },
+          {
+           "id": "psy-m4-5",
+           "title": "Нормальное распределение и z-оценки",
+           "file": null
+          },
+          {
+           "id": "psy-m4-6",
+           "title": "Выборочные распределения и стандартная ошибка",
+           "file": null
+          },
+          {
+           "id": "psy-m4-7",
+           "title": "Доверительные интервалы и их интерпретация",
+           "file": null
+          },
+          {
+           "id": "psy-m4-8",
+           "title": "Проверка гипотез: p-значение, ошибки I и II рода",
+           "file": null
+          },
+          {
+           "id": "psy-m4-9",
+           "title": "t-критерий Стьюдента для одной, независимых и связанных выборок",
+           "file": null
+          },
+          {
+           "id": "psy-m4-10",
+           "title": "Критерий хи-квадрат для категориальных данных",
+           "file": null
+          },
+          {
+           "id": "psy-m4-11",
+           "title": "Корреляция: коэффициенты Пирсона и Спирмена",
+           "file": null
+          },
+          {
+           "id": "psy-m4-12",
+           "title": "Размер эффекта и статистическая мощность",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-2-2",
-         "title": "Descriptive and correlational research",
-         "file": null
+         "id": "m5",
+         "number": 5,
+         "title": "Когнитивная психология: как работает психика",
+         "kind": "обязательная",
+         "basedOn": "Harvard (PSY 11), Cambridge (Part IA: Introduction to Experimental Psychology), Oxford (Prelims: Cognitive Psychology), MIT (9.00)",
+         "description": "Психика как система переработки информации: внимание, память, представления, понятия, решение задач и суждения.",
+         "lessons": [
+          {
+           "id": "psy-m5-1",
+           "title": "Когнитивная революция и подход переработки информации",
+           "file": null
+          },
+          {
+           "id": "psy-m5-2",
+           "title": "Селективное и распределённое внимание",
+           "file": null
+          },
+          {
+           "id": "psy-m5-3",
+           "title": "Рабочая память: модель Бэддели",
+           "file": null
+          },
+          {
+           "id": "psy-m5-4",
+           "title": "Системы долговременной памяти",
+           "file": null
+          },
+          {
+           "id": "psy-m5-5",
+           "title": "Кодирование, извлечение и забывание",
+           "file": null
+          },
+          {
+           "id": "psy-m5-6",
+           "title": "Мысленные образы и ментальные репрезентации",
+           "file": null
+          },
+          {
+           "id": "psy-m5-7",
+           "title": "Понятия и категоризация",
+           "file": null
+          },
+          {
+           "id": "psy-m5-8",
+           "title": "Язык как когнитивная система",
+           "file": null
+          },
+          {
+           "id": "psy-m5-9",
+           "title": "Решение задач: стратегии и препятствия",
+           "file": null
+          },
+          {
+           "id": "psy-m5-10",
+           "title": "Эвристики в суждениях",
+           "file": null
+          },
+          {
+           "id": "psy-m5-11",
+           "title": "Автоматические и контролируемые процессы",
+           "file": null
+          },
+          {
+           "id": "psy-m5-12",
+           "title": "Вычислительные модели психики",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-2-3",
-         "title": "Experiments and causation",
-         "file": null
-        },
-        {
-         "id": "psy-2-4",
-         "title": "Basic statistics: describing data",
-         "file": null
-        },
-        {
-         "id": "psy-2-5",
-         "title": "Ethics in psychological research",
-         "file": null
-        },
-        {
-         "id": "psy-2-6",
-         "title": "The replication crisis and open science",
-         "file": null
-        }
-       ]
-      },
-      {
-       "id": "m3",
-       "number": 3,
-       "title": "Biological psychology and the brain",
-       "description": "Neurons, the nervous system, the brain and genes.",
-       "lessons": [
-        {
-         "id": "psy-3-1",
-         "title": "Neurons and neural communication",
-         "file": null
-        },
-        {
-         "id": "psy-3-2",
-         "title": "The nervous and endocrine systems",
-         "file": null
-        },
-        {
-         "id": "psy-3-3",
-         "title": "The structure of the brain",
-         "file": null
-        },
-        {
-         "id": "psy-3-4",
-         "title": "Methods for studying the brain",
-         "file": null
-        },
-        {
-         "id": "psy-3-5",
-         "title": "Genes, evolution and behaviour",
-         "file": null
-        }
-       ]
-      },
-      {
-       "id": "m4",
-       "number": 4,
-       "title": "Sensation, perception and consciousness",
-       "description": "How we take in the world, organise it, and experience it.",
-       "lessons": [
-        {
-         "id": "psy-4-1",
-         "title": "Sensation and thresholds",
-         "file": null
-        },
-        {
-         "id": "psy-4-2",
-         "title": "Vision and hearing",
-         "file": null
-        },
-        {
-         "id": "psy-4-3",
-         "title": "Perceptual organization and illusions",
-         "file": null
-        },
-        {
-         "id": "psy-4-4",
-         "title": "Sleep and dreams",
-         "file": null
-        },
-        {
-         "id": "psy-4-5",
-         "title": "Consciousness and altered states",
-         "file": null
-        }
-       ]
-      },
-      {
-       "id": "m5",
-       "number": 5,
-       "title": "Learning and memory",
-       "description": "How experience changes behaviour, and how memory works and fails.",
-       "lessons": [
-        {
-         "id": "psy-5-1",
-         "title": "Classical conditioning",
-         "file": null
-        },
-        {
-         "id": "psy-5-2",
-         "title": "Operant conditioning",
-         "file": null
-        },
-        {
-         "id": "psy-5-3",
-         "title": "Observational learning",
-         "file": null
-        },
-        {
-         "id": "psy-5-4",
-         "title": "How memory works",
-         "file": null
-        },
-        {
-         "id": "psy-5-5",
-         "title": "Forgetting and memory errors",
-         "file": null
-        }
-       ]
-      },
-      {
-       "id": "m6",
-       "number": 6,
-       "title": "Cognition, language and intelligence",
-       "description": "Thinking, problem solving, language and the measurement of intelligence.",
-       "lessons": [
-        {
-         "id": "psy-6-1",
-         "title": "Concepts and problem solving",
-         "file": null
-        },
-        {
-         "id": "psy-6-2",
-         "title": "Heuristics and biases",
-         "file": null
-        },
-        {
-         "id": "psy-6-3",
-         "title": "Language and its development",
-         "file": null
-        },
-        {
-         "id": "psy-6-4",
-         "title": "Theories of intelligence",
-         "file": null
-        },
-        {
-         "id": "psy-6-5",
-         "title": "Measuring intelligence: tests and debates",
-         "file": null
+         "id": "m6",
+         "number": 6,
+         "title": "Психология развития",
+         "kind": "обязательная",
+         "basedOn": "King's College London (Psychology and Development), Oxford (Prelims: Developmental Psychology), Harvard (PSY 16), Stanford (PSYCH 60), Cambridge (Part IB: Developmental Psychology)",
+         "description": "Как меняются мышление, речь, эмоции и отношения от рождения до старости и что влияет на развитие.",
+         "lessons": [
+          {
+           "id": "psy-m6-1",
+           "title": "Наследственность, среда и методы изучения развития",
+           "file": null
+          },
+          {
+           "id": "psy-m6-2",
+           "title": "Пренатальное развитие и ранние влияния",
+           "file": null
+          },
+          {
+           "id": "psy-m6-3",
+           "title": "Восприятие и моторное развитие младенца",
+           "file": null
+          },
+          {
+           "id": "psy-m6-4",
+           "title": "Теория когнитивного развития Пиаже",
+           "file": null
+          },
+          {
+           "id": "psy-m6-5",
+           "title": "Выготский и культурно-исторический подход",
+           "file": null
+          },
+          {
+           "id": "psy-m6-6",
+           "title": "Базовое знание и переработка информации у младенцев",
+           "file": null
+          },
+          {
+           "id": "psy-m6-7",
+           "title": "Усвоение языка ребёнком",
+           "file": null
+          },
+          {
+           "id": "psy-m6-8",
+           "title": "Привязанность: Боулби и Эйнсворт",
+           "file": null
+          },
+          {
+           "id": "psy-m6-9",
+           "title": "Теория психического и социальное познание",
+           "file": null
+          },
+          {
+           "id": "psy-m6-10",
+           "title": "Моральное развитие: от Пиаже до Кольберга",
+           "file": null
+          },
+          {
+           "id": "psy-m6-11",
+           "title": "Родители, сверстники и семья",
+           "file": null
+          },
+          {
+           "id": "psy-m6-12",
+           "title": "Подростковый возраст: идентичность и развивающийся мозг",
+           "file": null
+          },
+          {
+           "id": "psy-m6-13",
+           "title": "Взрослость и старение: обзор",
+           "file": null
+          }
+         ]
         }
        ]
       }
      ]
     },
     {
-     "title": "Semester 2",
-     "modules": [
+     "title": "2 курс",
+     "semesters": [
       {
-       "id": "m7",
-       "number": 7,
-       "title": "Development across life",
-       "description": "How people change from before birth to old age.",
-       "lessons": [
+       "title": "1 семестр",
+       "modules": [
         {
-         "id": "psy-7-1",
-         "title": "Prenatal development and infancy",
-         "file": null
+         "id": "m7",
+         "number": 7,
+         "title": "Статистика в психологии II: регрессия и дисперсионный анализ",
+         "kind": "обязательная",
+         "basedOn": "Edinburgh (Data Analysis for Psychology in R 2), Toronto (PSY202H1), Harvard (PSY 1900), MIT (9.07)",
+         "description": "Общая линейная модель как единая основа анализа: регрессия, дисперсионный анализ и их корректное применение.",
+         "lessons": [
+          {
+           "id": "psy-m7-1",
+           "title": "Идея общей линейной модели",
+           "file": null
+          },
+          {
+           "id": "psy-m7-2",
+           "title": "Простая линейная регрессия",
+           "file": null
+          },
+          {
+           "id": "psy-m7-3",
+           "title": "Множественная регрессия: несколько предикторов",
+           "file": null
+          },
+          {
+           "id": "psy-m7-4",
+           "title": "Категориальные предикторы и фиктивное кодирование",
+           "file": null
+          },
+          {
+           "id": "psy-m7-5",
+           "title": "Взаимодействия: модерация в регрессии",
+           "file": null
+          },
+          {
+           "id": "psy-m7-6",
+           "title": "Однофакторный дисперсионный анализ",
+           "file": null
+          },
+          {
+           "id": "psy-m7-7",
+           "title": "Многофакторный дисперсионный анализ",
+           "file": null
+          },
+          {
+           "id": "psy-m7-8",
+           "title": "Повторные измерения и смешанные планы",
+           "file": null
+          },
+          {
+           "id": "psy-m7-9",
+           "title": "Апостериорные тесты и множественные сравнения",
+           "file": null
+          },
+          {
+           "id": "psy-m7-10",
+           "title": "Проверка допущений и диагностика модели",
+           "file": null
+          },
+          {
+           "id": "psy-m7-11",
+           "title": "Непараметрические критерии как альтернатива",
+           "file": null
+          },
+          {
+           "id": "psy-m7-12",
+           "title": "Введение в логистическую регрессию",
+           "file": null
+          },
+          {
+           "id": "psy-m7-13",
+           "title": "Представление результатов по стандарту APA",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-7-2",
-         "title": "Cognitive development: Piaget and Vygotsky",
-         "file": null
+         "id": "m8",
+         "number": 8,
+         "title": "Социальная психология",
+         "kind": "обязательная",
+         "basedOn": "Harvard (PSY 15), Stanford (PSYCH 70), Oxford (Part I: Social Psychology), Cambridge (Part IA: Social Psychology and Individual Differences), King's College London (Psychology and Society), Toronto (Cluster A)",
+         "description": "Как другие люди влияют на наши мысли, чувства и поступки: установки, влияние, группы, предубеждения и отношения.",
+         "lessons": [
+          {
+           "id": "psy-m8-1",
+           "title": "Социальное познание и атрибуция",
+           "file": null
+          },
+          {
+           "id": "psy-m8-2",
+           "title": "Я-концепция и самооценка",
+           "file": null
+          },
+          {
+           "id": "psy-m8-3",
+           "title": "Установки и их изменение",
+           "file": null
+          },
+          {
+           "id": "psy-m8-4",
+           "title": "Убеждающее воздействие и его факторы",
+           "file": null
+          },
+          {
+           "id": "psy-m8-5",
+           "title": "Конформизм и давление группы",
+           "file": null
+          },
+          {
+           "id": "psy-m8-6",
+           "title": "Подчинение авторитету: эксперименты Милгрэма",
+           "file": null
+          },
+          {
+           "id": "psy-m8-7",
+           "title": "Групповые процессы: фасилитация, социальная леность, групповое мышление",
+           "file": null
+          },
+          {
+           "id": "psy-m8-8",
+           "title": "Предрассудки, стереотипы и дискриминация",
+           "file": null
+          },
+          {
+           "id": "psy-m8-9",
+           "title": "Социальная идентичность и межгрупповые отношения",
+           "file": null
+          },
+          {
+           "id": "psy-m8-10",
+           "title": "Агрессия: причины и теории",
+           "file": null
+          },
+          {
+           "id": "psy-m8-11",
+           "title": "Просоциальное поведение и помощь",
+           "file": null
+          },
+          {
+           "id": "psy-m8-12",
+           "title": "Межличностная привлекательность и отношения",
+           "file": null
+          },
+          {
+           "id": "psy-m8-13",
+           "title": "Культура и социальное поведение",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-7-3",
-         "title": "Attachment and social development",
-         "file": null
+         "id": "m9",
+         "number": 9,
+         "title": "Ощущение и восприятие",
+         "kind": "обязательная",
+         "basedOn": "Stanford (PSYCH 30), Oxford (Prelims: Sensory Processes and Perception; Part I: Perception), MIT (9.35), Edinburgh (Perception, Action, Cognition), Toronto (Cluster B)",
+         "description": "Как органы чувств и мозг превращают физические сигналы в осмысленный образ мира: зрение, слух, осязание, вкус и обоняние.",
+         "lessons": [
+          {
+           "id": "psy-m9-1",
+           "title": "Психофизика: пороги и теория обнаружения сигнала",
+           "file": null
+          },
+          {
+           "id": "psy-m9-2",
+           "title": "Глаз и сетчатка",
+           "file": null
+          },
+          {
+           "id": "psy-m9-3",
+           "title": "Зрительные пути и зрительная кора",
+           "file": null
+          },
+          {
+           "id": "psy-m9-4",
+           "title": "Цветовое зрение и теории цвета",
+           "file": null
+          },
+          {
+           "id": "psy-m9-5",
+           "title": "Восприятие объектов и сцен: гештальт-принципы",
+           "file": null
+          },
+          {
+           "id": "psy-m9-6",
+           "title": "Восприятие глубины и пространства",
+           "file": null
+          },
+          {
+           "id": "psy-m9-7",
+           "title": "Восприятие движения и его нейронные механизмы",
+           "file": null
+          },
+          {
+           "id": "psy-m9-8",
+           "title": "Зрительное внимание и поиск объектов",
+           "file": null
+          },
+          {
+           "id": "psy-m9-9",
+           "title": "Слух: ухо и слуховые пути",
+           "file": null
+          },
+          {
+           "id": "psy-m9-10",
+           "title": "Восприятие речи и музыки",
+           "file": null
+          },
+          {
+           "id": "psy-m9-11",
+           "title": "Осязание, боль и телесная чувствительность",
+           "file": null
+          },
+          {
+           "id": "psy-m9-12",
+           "title": "Вкус и обоняние",
+           "file": null
+          },
+          {
+           "id": "psy-m9-13",
+           "title": "Мультисенсорная интеграция: объединение разных чувств",
+           "file": null
+          },
+          {
+           "id": "psy-m9-14",
+           "title": "Иллюзии и восприятие как вывод",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-7-4",
-         "title": "Adolescence",
-         "file": null
-        },
-        {
-         "id": "psy-7-5",
-         "title": "Adulthood and ageing",
-         "file": null
+         "id": "m10",
+         "number": 10,
+         "title": "Научение и память",
+         "kind": "обязательная",
+         "basedOn": "Stanford (PSYCH 45), Oxford (Part I: Memory, Attention and Information Processing), Toronto (Cluster B)",
+         "description": "Как опыт меняет поведение и мозг: формы научения, системы памяти, забывание и искажения воспоминаний.",
+         "lessons": [
+          {
+           "id": "psy-m10-1",
+           "title": "Привыкание и сенситизация",
+           "file": null
+          },
+          {
+           "id": "psy-m10-2",
+           "title": "Классическое обусловливание: от Павлова до современности",
+           "file": null
+          },
+          {
+           "id": "psy-m10-3",
+           "title": "Оперантное обусловливание и режимы подкрепления",
+           "file": null
+          },
+          {
+           "id": "psy-m10-4",
+           "title": "Научение через наблюдение",
+           "file": null
+          },
+          {
+           "id": "psy-m10-5",
+           "title": "Нейронные основы научения: долговременная потенциация",
+           "file": null
+          },
+          {
+           "id": "psy-m10-6",
+           "title": "Кратковременная и рабочая память: экспериментальные данные",
+           "file": null
+          },
+          {
+           "id": "psy-m10-7",
+           "title": "Эпизодическая и семантическая память",
+           "file": null
+          },
+          {
+           "id": "psy-m10-8",
+           "title": "Имплицитная память и формирование навыков",
+           "file": null
+          },
+          {
+           "id": "psy-m10-9",
+           "title": "Забывание и интерференция",
+           "file": null
+          },
+          {
+           "id": "psy-m10-10",
+           "title": "Ложные воспоминания и искажения памяти",
+           "file": null
+          },
+          {
+           "id": "psy-m10-11",
+           "title": "Амнезия: что она говорит о памяти",
+           "file": null
+          },
+          {
+           "id": "psy-m10-12",
+           "title": "Сон и консолидация памяти",
+           "file": null
+          },
+          {
+           "id": "psy-m10-13",
+           "title": "Научно обоснованное обучение: интервальное повторение и самопроверка",
+           "file": null
+          }
+         ]
         }
        ]
       },
       {
-       "id": "m8",
-       "number": 8,
-       "title": "Motivation and emotion",
-       "description": "What drives behaviour, what emotions are, and how stress affects health.",
-       "lessons": [
+       "title": "2 семестр",
+       "modules": [
         {
-         "id": "psy-8-1",
-         "title": "Theories of motivation",
-         "file": null
+         "id": "m11",
+         "number": 11,
+         "title": "Методы исследования II и лабораторный практикум",
+         "kind": "обязательная",
+         "basedOn": "Edinburgh (Psychology 2A/2B labs), Harvard (PSY 1901), Toronto (PSY319–PSY389), Cambridge (Part IB research skills), MIT (9.59)",
+         "description": "Практика полного цикла исследования: от вопроса и дизайна эксперимента до сбора данных, отчёта и презентации.",
+         "lessons": [
+          {
+           "id": "psy-m11-1",
+           "title": "От обзора литературы к исследовательскому вопросу",
+           "file": null
+          },
+          {
+           "id": "psy-m11-2",
+           "title": "Планирование эксперимента шаг за шагом",
+           "file": null
+          },
+          {
+           "id": "psy-m11-3",
+           "title": "Квазиэксперименты и полевые исследования",
+           "file": null
+          },
+          {
+           "id": "psy-m11-4",
+           "title": "Разработка опросников и конструирование шкал",
+           "file": null
+          },
+          {
+           "id": "psy-m11-5",
+           "title": "Время реакции и точность как показатели",
+           "file": null
+          },
+          {
+           "id": "psy-m11-6",
+           "title": "Физиологические и нейровизуализационные показатели: обзор",
+           "file": null
+          },
+          {
+           "id": "psy-m11-7",
+           "title": "Анализ мощности и планирование объёма выборки",
+           "file": null
+          },
+          {
+           "id": "psy-m11-8",
+           "title": "Предрегистрация и открытые материалы исследования",
+           "file": null
+          },
+          {
+           "id": "psy-m11-9",
+           "title": "Сбор данных и их очистка",
+           "file": null
+          },
+          {
+           "id": "psy-m11-10",
+           "title": "Как написать введение и раздел «Метод»",
+           "file": null
+          },
+          {
+           "id": "psy-m11-11",
+           "title": "Как написать «Результаты» и «Обсуждение»",
+           "file": null
+          },
+          {
+           "id": "psy-m11-12",
+           "title": "Представление исследования: постеры и доклады",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-8-2",
-         "title": "Biological motives: hunger, thirst and sleep",
-         "file": null
+         "id": "m12",
+         "number": 12,
+         "title": "Психология личности и дифференциальная психология",
+         "kind": "обязательная",
+         "basedOn": "Stanford (PSYCH 80), Oxford (Part I: Individual Differences and Psychological Disorders), Cambridge (Part IA: Social Psychology and Individual Differences), King's College London (Psychology and the Individual), Edinburgh (Human Personality), Toronto (Cluster A)",
+         "description": "Чем люди устойчиво отличаются друг от друга: теории личности, черты, интеллект, их измерение и биологические основы.",
+         "lessons": [
+          {
+           "id": "psy-m12-1",
+           "title": "Что такое личность: основные подходы",
+           "file": null
+          },
+          {
+           "id": "psy-m12-2",
+           "title": "Психодинамические теории личности",
+           "file": null
+          },
+          {
+           "id": "psy-m12-3",
+           "title": "Гуманистические теории личности",
+           "file": null
+          },
+          {
+           "id": "psy-m12-4",
+           "title": "Теория черт: Большая пятёрка и HEXACO",
+           "file": null
+          },
+          {
+           "id": "psy-m12-5",
+           "title": "Измерение личности: основы психометрики",
+           "file": null
+          },
+          {
+           "id": "psy-m12-6",
+           "title": "Биологические основы и генетика личности",
+           "file": null
+          },
+          {
+           "id": "psy-m12-7",
+           "title": "Стабильность и изменения личности в течение жизни",
+           "file": null
+          },
+          {
+           "id": "psy-m12-8",
+           "title": "Социально-когнитивные теории: Бандура и Мишел",
+           "file": null
+          },
+          {
+           "id": "psy-m12-9",
+           "title": "Теории интеллекта: g-фактор и множественный интеллект",
+           "file": null
+          },
+          {
+           "id": "psy-m12-10",
+           "title": "Тестирование интеллекта и споры вокруг него",
+           "file": null
+          },
+          {
+           "id": "psy-m12-11",
+           "title": "Личность и жизненные результаты: здоровье, работа",
+           "file": null
+          },
+          {
+           "id": "psy-m12-12",
+           "title": "Культура и личность",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-8-3",
-         "title": "Theories of emotion",
-         "file": null
+         "id": "m13",
+         "number": 13,
+         "title": "Психопатология",
+         "kind": "обязательная",
+         "basedOn": "Harvard (PSY 18), Stanford (PSYCH 95), Oxford (Part I: Individual Differences and Psychological Disorders), Toronto (Cluster A)",
+         "description": "Что считается психическим расстройством, как расстройства классифицируют и диагностируют и чем характеризуются основные из них.",
+         "lessons": [
+          {
+           "id": "psy-m13-1",
+           "title": "Критерии аномальности и история психических болезней",
+           "file": null
+          },
+          {
+           "id": "psy-m13-2",
+           "title": "Классификация расстройств: DSM-5-TR и МКБ-11",
+           "file": null
+          },
+          {
+           "id": "psy-m13-3",
+           "title": "Оценка и диагностика расстройств",
+           "file": null
+          },
+          {
+           "id": "psy-m13-4",
+           "title": "Биопсихосоциальная модель и модель диатез-стресса",
+           "file": null
+          },
+          {
+           "id": "psy-m13-5",
+           "title": "Тревожные расстройства: виды и проявления",
+           "file": null
+          },
+          {
+           "id": "psy-m13-6",
+           "title": "Обсессивно-компульсивное расстройство и ПТСР",
+           "file": null
+          },
+          {
+           "id": "psy-m13-7",
+           "title": "Депрессивные расстройства: симптомы и причины",
+           "file": null
+          },
+          {
+           "id": "psy-m13-8",
+           "title": "Биполярное аффективное расстройство",
+           "file": null
+          },
+          {
+           "id": "psy-m13-9",
+           "title": "Расстройства шизофренического спектра",
+           "file": null
+          },
+          {
+           "id": "psy-m13-10",
+           "title": "Расстройства личности: кластеры и критерии",
+           "file": null
+          },
+          {
+           "id": "psy-m13-11",
+           "title": "Расстройства, связанные с употреблением психоактивных веществ",
+           "file": null
+          },
+          {
+           "id": "psy-m13-12",
+           "title": "Расстройства пищевого поведения",
+           "file": null
+          },
+          {
+           "id": "psy-m13-13",
+           "title": "Нарушения нейроразвития: СДВГ и аутизм",
+           "file": null
+          },
+          {
+           "id": "psy-m13-14",
+           "title": "Обзор методов лечения психических расстройств",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "3 курс",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m14",
+         "number": 14,
+         "title": "Когнитивная нейронаука",
+         "kind": "обязательная",
+         "basedOn": "Harvard (PSY 14), Stanford (PSYCH 50), Oxford (Part I: Cognitive Neuroscience), Cambridge (Part IB: Behavioural and Cognitive Neuroscience), MIT (9.13)",
+         "description": "Как мозг порождает восприятие, внимание, память, речь, эмоции и решения: ключевые данные и методы.",
+         "lessons": [
+          {
+           "id": "psy-m14-1",
+           "title": "Методы когнитивной нейронауки: возможности и ограничения",
+           "file": null
+          },
+          {
+           "id": "psy-m14-2",
+           "title": "Зрение и распознавание объектов в мозге",
+           "file": null
+          },
+          {
+           "id": "psy-m14-3",
+           "title": "Сети внимания в мозге",
+           "file": null
+          },
+          {
+           "id": "psy-m14-4",
+           "title": "Память и гиппокамп",
+           "file": null
+          },
+          {
+           "id": "psy-m14-5",
+           "title": "Исполнительные функции и префронтальная кора",
+           "file": null
+          },
+          {
+           "id": "psy-m14-6",
+           "title": "Языковые сети мозга",
+           "file": null
+          },
+          {
+           "id": "psy-m14-7",
+           "title": "Эмоции и миндалевидное тело",
+           "file": null
+          },
+          {
+           "id": "psy-m14-8",
+           "title": "Вознаграждение, дофамин и принятие решений",
+           "file": null
+          },
+          {
+           "id": "psy-m14-9",
+           "title": "Социальная когнитивная нейронаука",
+           "file": null
+          },
+          {
+           "id": "psy-m14-10",
+           "title": "Двигательный контроль и организация действий",
+           "file": null
+          },
+          {
+           "id": "psy-m14-11",
+           "title": "Межполушарная асимметрия и расщеплённый мозг",
+           "file": null
+          },
+          {
+           "id": "psy-m14-12",
+           "title": "Нейронные корреляты сознания",
+           "file": null
+          },
+          {
+           "id": "psy-m14-13",
+           "title": "Пластичность мозга и восстановление функций",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-8-4",
-         "title": "Stress and health",
-         "file": null
+         "id": "m15",
+         "number": 15,
+         "title": "Продвинутая статистика и психометрика",
+         "kind": "обязательная",
+         "basedOn": "Edinburgh (Data Analysis for Psychology in R 3), Toronto (Cluster C: Methods and Applications), MIT (9.07)",
+         "description": "Модели для сложных данных и основы психометрики: многоуровневые модели, факторный анализ, надёжность и валидность тестов.",
+         "lessons": [
+          {
+           "id": "psy-m15-1",
+           "title": "Многоуровневые модели со смешанными эффектами",
+           "file": null
+          },
+          {
+           "id": "psy-m15-2",
+           "title": "Смешанные модели для повторных измерений",
+           "file": null
+          },
+          {
+           "id": "psy-m15-3",
+           "title": "Обобщённые линейные модели",
+           "file": null
+          },
+          {
+           "id": "psy-m15-4",
+           "title": "Анализ медиации и модерации",
+           "file": null
+          },
+          {
+           "id": "psy-m15-5",
+           "title": "Эксплораторный факторный анализ",
+           "file": null
+          },
+          {
+           "id": "psy-m15-6",
+           "title": "Конфирматорный факторный анализ и структурное моделирование",
+           "file": null
+          },
+          {
+           "id": "psy-m15-7",
+           "title": "Надёжность шкал: альфа Кронбаха и омега",
+           "file": null
+          },
+          {
+           "id": "psy-m15-8",
+           "title": "Конструирование тестов и проверка валидности",
+           "file": null
+          },
+          {
+           "id": "psy-m15-9",
+           "title": "Основы байесовского вывода",
+           "file": null
+          },
+          {
+           "id": "psy-m15-10",
+           "title": "Метаанализ: объединение результатов исследований",
+           "file": null
+          },
+          {
+           "id": "psy-m15-11",
+           "title": "Воспроизводимый анализ данных в R",
+           "file": null
+          },
+          {
+           "id": "psy-m15-12",
+           "title": "Основы машинного обучения для психологов",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-8-5",
-         "title": "Positive psychology and well-being",
-         "file": null
+         "id": "m16",
+         "number": 16,
+         "title": "Качественные методы исследования",
+         "kind": "обязательная",
+         "basedOn": "Edinburgh (Qualitative Methods in Psychology)",
+         "description": "Как изучать опыт и смыслы людей через интервью, фокус-группы и анализ текстов и как оценивать качество таких исследований.",
+         "lessons": [
+          {
+           "id": "psy-m16-1",
+           "title": "Эпистемология: позитивизм и интерпретативизм",
+           "file": null
+          },
+          {
+           "id": "psy-m16-2",
+           "title": "Когда нужны качественные методы",
+           "file": null
+          },
+          {
+           "id": "psy-m16-3",
+           "title": "Интервью как метод сбора данных",
+           "file": null
+          },
+          {
+           "id": "psy-m16-4",
+           "title": "Фокус-группы: организация и проведение",
+           "file": null
+          },
+          {
+           "id": "psy-m16-5",
+           "title": "Тематический анализ: основные шаги",
+           "file": null
+          },
+          {
+           "id": "psy-m16-6",
+           "title": "Интерпретативный феноменологический анализ",
+           "file": null
+          },
+          {
+           "id": "psy-m16-7",
+           "title": "Метод обоснованной теории",
+           "file": null
+          },
+          {
+           "id": "psy-m16-8",
+           "title": "Дискурс-анализ в психологии",
+           "file": null
+          },
+          {
+           "id": "psy-m16-9",
+           "title": "Качество, строгость и рефлексивность",
+           "file": null
+          },
+          {
+           "id": "psy-m16-10",
+           "title": "Смешанные методы исследования",
+           "file": null
+          },
+          {
+           "id": "psy-m16-11",
+           "title": "Этика качественных исследований",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m17",
+         "number": 17,
+         "title": "Мышление, рассуждение и принятие решений",
+         "kind": "по выбору",
+         "basedOn": "Edinburgh (Thinking and Reasoning; Causal Cognition)",
+         "description": "Как люди рассуждают, делают выводы и выбирают, где они ошибаются и можно ли научиться думать лучше.",
+         "lessons": [
+          {
+           "id": "psy-m17-1",
+           "title": "Дедуктивные рассуждения и задача Уэйсона",
+           "file": null
+          },
+          {
+           "id": "psy-m17-2",
+           "title": "Теория ментальных моделей",
+           "file": null
+          },
+          {
+           "id": "psy-m17-3",
+           "title": "Теории двух процессов мышления",
+           "file": null
+          },
+          {
+           "id": "psy-m17-4",
+           "title": "Индуктивные рассуждения и обобщение",
+           "file": null
+          },
+          {
+           "id": "psy-m17-5",
+           "title": "Причинное мышление: как мы выводим причины",
+           "file": null
+          },
+          {
+           "id": "psy-m17-6",
+           "title": "Рассуждения по аналогии",
+           "file": null
+          },
+          {
+           "id": "psy-m17-7",
+           "title": "Интуитивные суждения о вероятности",
+           "file": null
+          },
+          {
+           "id": "psy-m17-8",
+           "title": "Эвристики и когнитивные искажения",
+           "file": null
+          },
+          {
+           "id": "psy-m17-9",
+           "title": "Теория перспектив и рискованный выбор",
+           "file": null
+          },
+          {
+           "id": "psy-m17-10",
+           "title": "Решение задач и инсайт",
+           "file": null
+          },
+          {
+           "id": "psy-m17-11",
+           "title": "Экспертность: как мыслят эксперты",
+           "file": null
+          },
+          {
+           "id": "psy-m17-12",
+           "title": "Что такое рациональность?",
+           "file": null
+          },
+          {
+           "id": "psy-m17-13",
+           "title": "Совершенствование рассуждений: снижение когнитивных искажений",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m18",
+         "number": 18,
+         "title": "Эмоции и мотивация: введение в аффективную науку",
+         "kind": "по выбору",
+         "basedOn": "Stanford (PSYCH 124; PSYCH 80)",
+         "description": "Что такое эмоции, как они устроены и регулируются и что побуждает людей действовать и стремиться к целям.",
+         "lessons": [
+          {
+           "id": "psy-m18-1",
+           "title": "Что такое эмоция: её компоненты",
+           "file": null
+          },
+          {
+           "id": "psy-m18-2",
+           "title": "Классические теории эмоций: Джеймс-Ланге, Кэннон-Бард, Шехтер-Сингер",
+           "file": null
+          },
+          {
+           "id": "psy-m18-3",
+           "title": "Теории когнитивной оценки",
+           "file": null
+          },
+          {
+           "id": "psy-m18-4",
+           "title": "Базовые или конструируемые эмоции?",
+           "file": null
+          },
+          {
+           "id": "psy-m18-5",
+           "title": "Мимика и эмоции в разных культурах",
+           "file": null
+          },
+          {
+           "id": "psy-m18-6",
+           "title": "Эмоциональный мозг: ключевые структуры",
+           "file": null
+          },
+          {
+           "id": "psy-m18-7",
+           "title": "Регуляция эмоций: стратегии и последствия",
+           "file": null
+          },
+          {
+           "id": "psy-m18-8",
+           "title": "Эмоции, память и принятие решений",
+           "file": null
+          },
+          {
+           "id": "psy-m18-9",
+           "title": "Мотивация: влечения и внешние стимулы",
+           "file": null
+          },
+          {
+           "id": "psy-m18-10",
+           "title": "Внутренняя мотивация и теория самодетерминации",
+           "file": null
+          },
+          {
+           "id": "psy-m18-11",
+           "title": "Цели и саморегуляция",
+           "file": null
+          },
+          {
+           "id": "psy-m18-12",
+           "title": "Счастье и благополучие",
+           "file": null
+          }
+         ]
         }
        ]
       },
       {
-       "id": "m9",
-       "number": 9,
-       "title": "Personality",
-       "description": "The main approaches to describing and explaining personality.",
-       "lessons": [
+       "title": "2 семестр",
+       "modules": [
         {
-         "id": "psy-9-1",
-         "title": "Psychodynamic approaches",
-         "file": null
+         "id": "m19",
+         "number": 19,
+         "title": "Психолингвистика",
+         "kind": "обязательная",
+         "basedOn": "Oxford (Part I: Language and Cognition), MIT (9.39; 9.19), Edinburgh (Neurobiology of Language; The Psychology of Conversation)",
+         "description": "Как мы понимаем и порождаем речь, читаем, ведём диалог и осваиваем языки и как всё это устроено в мозге.",
+         "lessons": [
+          {
+           "id": "psy-m19-1",
+           "title": "Устройство языка: звуки, слова, предложения, значения",
+           "file": null
+          },
+          {
+           "id": "psy-m19-2",
+           "title": "Восприятие устной речи",
+           "file": null
+          },
+          {
+           "id": "psy-m19-3",
+           "title": "Распознавание письменных слов и чтение",
+           "file": null
+          },
+          {
+           "id": "psy-m19-4",
+           "title": "Ментальный лексикон: как хранятся слова",
+           "file": null
+          },
+          {
+           "id": "psy-m19-5",
+           "title": "Понимание предложений и синтаксический анализ",
+           "file": null
+          },
+          {
+           "id": "psy-m19-6",
+           "title": "Дискурс и прагматика",
+           "file": null
+          },
+          {
+           "id": "psy-m19-7",
+           "title": "Порождение речи и речевые ошибки",
+           "file": null
+          },
+          {
+           "id": "psy-m19-8",
+           "title": "Разговор и диалог: как люди общаются",
+           "file": null
+          },
+          {
+           "id": "psy-m19-9",
+           "title": "Детская речь: этапы и механизмы освоения",
+           "file": null
+          },
+          {
+           "id": "psy-m19-10",
+           "title": "Билингвизм: два языка в одном сознании",
+           "file": null
+          },
+          {
+           "id": "psy-m19-11",
+           "title": "Язык и мышление",
+           "file": null
+          },
+          {
+           "id": "psy-m19-12",
+           "title": "Речевые нарушения: афазия и дислексия",
+           "file": null
+          },
+          {
+           "id": "psy-m19-13",
+           "title": "Нейробиологические основы языка",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-9-2",
-         "title": "Humanistic approaches",
-         "file": null
+         "id": "m20",
+         "number": 20,
+         "title": "История психологии и её концептуальные проблемы",
+         "kind": "обязательная",
+         "basedOn": "BPS (core area: conceptual and historical issues), Edinburgh (History and Theory of Psychology; Psychology 2A/2B), Cambridge (From Subjective Questions to Objective Science)",
+         "description": "Откуда пришла психология, какие школы её сформировали и какие философские вопросы она решает до сих пор.",
+         "lessons": [
+          {
+           "id": "psy-m20-1",
+           "title": "Философские корни: рационализм и эмпиризм",
+           "file": null
+          },
+          {
+           "id": "psy-m20-2",
+           "title": "Рождение экспериментальной психологии: Вундт и Джеймс",
+           "file": null
+          },
+          {
+           "id": "psy-m20-3",
+           "title": "Структурализм и функционализм",
+           "file": null
+          },
+          {
+           "id": "psy-m20-4",
+           "title": "Психоанализ: Фрейд и его последователи",
+           "file": null
+          },
+          {
+           "id": "psy-m20-5",
+           "title": "Бихевиоризм: наука о поведении",
+           "file": null
+          },
+          {
+           "id": "psy-m20-6",
+           "title": "Гештальтпсихология и целостность восприятия",
+           "file": null
+          },
+          {
+           "id": "psy-m20-7",
+           "title": "Когнитивная революция в психологии",
+           "file": null
+          },
+          {
+           "id": "psy-m20-8",
+           "title": "Психофизическая проблема: соотношение психики и тела",
+           "file": null
+          },
+          {
+           "id": "psy-m20-9",
+           "title": "Философия науки: Поппер, Кун, Лакатос",
+           "file": null
+          },
+          {
+           "id": "psy-m20-10",
+           "title": "Редукционизм и уровни объяснения",
+           "file": null
+          },
+          {
+           "id": "psy-m20-11",
+           "title": "Свобода воли и детерминизм",
+           "file": null
+          },
+          {
+           "id": "psy-m20-12",
+           "title": "Спор о природе и воспитании",
+           "file": null
+          },
+          {
+           "id": "psy-m20-13",
+           "title": "Культура, социальный конструкционизм и критическая психология",
+           "file": null
+          },
+          {
+           "id": "psy-m20-14",
+           "title": "Кризис воспроизводимости как концептуальная проблема",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-9-3",
-         "title": "Trait theories and the Big Five",
-         "file": null
+         "id": "m21",
+         "number": 21,
+         "title": "Клиническая психология и психотерапия",
+         "kind": "по выбору",
+         "basedOn": "Stanford (PSYCH 90), Toronto (Cluster A: Psychopathology and Clinical Science)",
+         "description": "Чем занимаются клинические психологи, какие виды психологической помощи существуют и насколько они эффективны.",
+         "lessons": [
+          {
+           "id": "psy-m21-1",
+           "title": "Чем занимается клинический психолог",
+           "file": null
+          },
+          {
+           "id": "psy-m21-2",
+           "title": "Клиническая оценка и концептуализация случая",
+           "file": null
+          },
+          {
+           "id": "psy-m21-3",
+           "title": "Доказательная практика в психологии",
+           "file": null
+          },
+          {
+           "id": "psy-m21-4",
+           "title": "Когнитивно-поведенческая терапия (КПТ)",
+           "file": null
+          },
+          {
+           "id": "psy-m21-5",
+           "title": "Терапии третьей волны и практики осознанности",
+           "file": null
+          },
+          {
+           "id": "psy-m21-6",
+           "title": "Психодинамическая психотерапия: основные принципы",
+           "file": null
+          },
+          {
+           "id": "psy-m21-7",
+           "title": "Клиент-центрированная и гуманистическая терапия",
+           "file": null
+          },
+          {
+           "id": "psy-m21-8",
+           "title": "Семейная и системная терапия",
+           "file": null
+          },
+          {
+           "id": "psy-m21-9",
+           "title": "Медикаментозное и комбинированное лечение",
+           "file": null
+          },
+          {
+           "id": "psy-m21-10",
+           "title": "Исследования эффективности терапии и общие факторы",
+           "file": null
+          },
+          {
+           "id": "psy-m21-11",
+           "title": "Психическое здоровье детей и подростков",
+           "file": null
+          },
+          {
+           "id": "psy-m21-12",
+           "title": "Профилактика и общественное психическое здоровье",
+           "file": null
+          },
+          {
+           "id": "psy-m21-13",
+           "title": "Этика и терапевтические отношения",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-9-4",
-         "title": "Social-cognitive approaches",
-         "file": null
+         "id": "m22",
+         "number": 22,
+         "title": "Психология здоровья",
+         "kind": "по выбору",
+         "basedOn": "APA Guidelines 3.0 (indicator 1.4C); распространённый курс по выбору в британских университетах",
+         "description": "Как психологические факторы влияют на здоровье, болезнь и лечение и как менять поведение, связанное со здоровьем.",
+         "lessons": [
+          {
+           "id": "psy-m22-1",
+           "title": "Биопсихосоциальная модель здоровья",
+           "file": null
+          },
+          {
+           "id": "psy-m22-2",
+           "title": "Стресс: теории и физиология",
+           "file": null
+          },
+          {
+           "id": "psy-m22-3",
+           "title": "Совладание со стрессом и социальная поддержка",
+           "file": null
+          },
+          {
+           "id": "psy-m22-4",
+           "title": "Психонейроиммунология: стресс и иммунитет",
+           "file": null
+          },
+          {
+           "id": "psy-m22-5",
+           "title": "Модель убеждений о здоровье и теория запланированного поведения",
+           "file": null
+          },
+          {
+           "id": "psy-m22-6",
+           "title": "Разработка вмешательств для изменения поведения",
+           "file": null
+          },
+          {
+           "id": "psy-m22-7",
+           "title": "Курение, алкоголь, питание и физическая активность",
+           "file": null
+          },
+          {
+           "id": "psy-m22-8",
+           "title": "Психология боли и её контроль",
+           "file": null
+          },
+          {
+           "id": "psy-m22-9",
+           "title": "Жизнь с хроническим заболеванием",
+           "file": null
+          },
+          {
+           "id": "psy-m22-10",
+           "title": "Общение врача и пациента; приверженность лечению",
+           "file": null
+          },
+          {
+           "id": "psy-m22-11",
+           "title": "Сон и здоровье",
+           "file": null
+          },
+          {
+           "id": "psy-m22-12",
+           "title": "Благополучие и позитивная психология",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-9-5",
-         "title": "Assessing personality",
-         "file": null
+         "id": "m23",
+         "number": 23,
+         "title": "Юридическая психология",
+         "kind": "по выбору",
+         "basedOn": "Cambridge (Part IB: criminology option); распространённый курс по выбору в британских университетах",
+         "description": "Психология в системе правосудия: причины преступного поведения, свидетельские показания, допросы, профилирование и реабилитация.",
+         "lessons": [
+          {
+           "id": "psy-m23-1",
+           "title": "Психология и правовая система",
+           "file": null
+          },
+          {
+           "id": "psy-m23-2",
+           "title": "Психологические теории преступного поведения",
+           "file": null
+          },
+          {
+           "id": "psy-m23-3",
+           "title": "Свидетельские показания и их надёжность",
+           "file": null
+          },
+          {
+           "id": "psy-m23-4",
+           "title": "Следственное интервью и ложные признания",
+           "file": null
+          },
+          {
+           "id": "psy-m23-5",
+           "title": "Распознавание лжи: возможности и пределы",
+           "file": null
+          },
+          {
+           "id": "psy-m23-6",
+           "title": "Составление психологического профиля преступника",
+           "file": null
+          },
+          {
+           "id": "psy-m23-7",
+           "title": "Принятие решений присяжными",
+           "file": null
+          },
+          {
+           "id": "psy-m23-8",
+           "title": "Оценка риска насилия и рецидива",
+           "file": null
+          },
+          {
+           "id": "psy-m23-9",
+           "title": "Психические расстройства и преступность",
+           "file": null
+          },
+          {
+           "id": "psy-m23-10",
+           "title": "Психопатия: понятие и диагностика",
+           "file": null
+          },
+          {
+           "id": "psy-m23-11",
+           "title": "Насильственные преступления: психологические факторы",
+           "file": null
+          },
+          {
+           "id": "psy-m23-12",
+           "title": "Исправление и реабилитация правонарушителей",
+           "file": null
+          },
+          {
+           "id": "psy-m23-13",
+           "title": "Жертвы преступлений и восстановительное правосудие",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "4 курс",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m24",
+         "number": 24,
+         "title": "Интегративная психология и критический анализ",
+         "kind": "обязательная",
+         "basedOn": "Edinburgh (Integrative Psychology; Critical Analysis; Psychology in Action), Stanford (PSYCH 196), APA Guidelines 3.0 (Goals 2, 4, 5)",
+         "description": "Итоговый курс: критическая оценка исследований, связь уровней объяснения и применение психологии в обществе.",
+         "lessons": [
+          {
+           "id": "psy-m24-1",
+           "title": "Критическая оценка научных утверждений",
+           "file": null
+          },
+          {
+           "id": "psy-m24-2",
+           "title": "Интеграция уровней объяснения: мозг, психика, общество",
+           "file": null
+          },
+          {
+           "id": "psy-m24-3",
+           "title": "Оценка качества данных и размеров эффектов",
+           "file": null
+          },
+          {
+           "id": "psy-m24-4",
+           "title": "Психологические исследования в средствах массовой информации",
+           "file": null
+          },
+          {
+           "id": "psy-m24-5",
+           "title": "Психология и государственная политика: «подталкивание»",
+           "file": null
+          },
+          {
+           "id": "psy-m24-6",
+           "title": "Применение психологии в образовании",
+           "file": null
+          },
+          {
+           "id": "psy-m24-7",
+           "title": "Применение психологии в сфере труда",
+           "file": null
+          },
+          {
+           "id": "psy-m24-8",
+           "title": "Применение психологии в здравоохранении и клинике",
+           "file": null
+          },
+          {
+           "id": "psy-m24-9",
+           "title": "Этика и влияние на общество: данные и ИИ",
+           "file": null
+          },
+          {
+           "id": "psy-m24-10",
+           "title": "Как писать для разных аудиторий",
+           "file": null
+          },
+          {
+           "id": "psy-m24-11",
+           "title": "Научная коммуникация и популяризация психологии",
+           "file": null
+          },
+          {
+           "id": "psy-m24-12",
+           "title": "Карьера и профессиональное развитие психолога",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m25",
+         "number": 25,
+         "title": "Психопатология развития",
+         "kind": "по выбору",
+         "basedOn": "Edinburgh (Developmental Psychopathology)",
+         "description": "Как и почему психические трудности возникают в детстве и подростковом возрасте и что помогает их предотвратить.",
+         "lessons": [
+          {
+           "id": "psy-m25-1",
+           "title": "Подход психопатологии развития",
+           "file": null
+          },
+          {
+           "id": "psy-m25-2",
+           "title": "Факторы риска, защитные факторы и жизнестойкость",
+           "file": null
+          },
+          {
+           "id": "psy-m25-3",
+           "title": "Ранние неблагоприятные условия и травма",
+           "file": null
+          },
+          {
+           "id": "psy-m25-4",
+           "title": "Привязанность и психическое здоровье",
+           "file": null
+          },
+          {
+           "id": "psy-m25-5",
+           "title": "Расстройства аутистического спектра",
+           "file": null
+          },
+          {
+           "id": "psy-m25-6",
+           "title": "Синдром дефицита внимания и гиперактивности",
+           "file": null
+          },
+          {
+           "id": "psy-m25-7",
+           "title": "Тревога и депрессия у детей",
+           "file": null
+          },
+          {
+           "id": "psy-m25-8",
+           "title": "Нарушения поведения у детей",
+           "file": null
+          },
+          {
+           "id": "psy-m25-9",
+           "title": "Специфические нарушения обучения: дислексия и другие",
+           "file": null
+          },
+          {
+           "id": "psy-m25-10",
+           "title": "Психическое здоровье подростков",
+           "file": null
+          },
+          {
+           "id": "psy-m25-11",
+           "title": "Взаимодействие генов и среды",
+           "file": null
+          },
+          {
+           "id": "psy-m25-12",
+           "title": "Раннее вмешательство и профилактика",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m26",
+         "number": 26,
+         "title": "Социальная психология групп и предубеждений",
+         "kind": "по выбору",
+         "basedOn": "Edinburgh (Social Psychology of Groups and Bias), Stanford (PSYCH 180)",
+         "description": "Углублённый курс о группах, идентичности и предубеждениях: как они возникают, как их измеряют и как их уменьшить.",
+         "lessons": [
+          {
+           "id": "psy-m26-1",
+           "title": "Теория социальной идентичности Тэджфела и Тёрнера",
+           "file": null
+          },
+          {
+           "id": "psy-m26-2",
+           "title": "Теория самокатегоризации Тёрнера",
+           "file": null
+          },
+          {
+           "id": "psy-m26-3",
+           "title": "Внутригрупповой фаворитизм и его причины",
+           "file": null
+          },
+          {
+           "id": "psy-m26-4",
+           "title": "Имплицитные предубеждения и способы их измерения",
+           "file": null
+          },
+          {
+           "id": "psy-m26-5",
+           "title": "Угроза подтверждения стереотипа",
+           "file": null
+          },
+          {
+           "id": "psy-m26-6",
+           "title": "Гипотеза межгруппового контакта",
+           "file": null
+          },
+          {
+           "id": "psy-m26-7",
+           "title": "Коллективные действия и социальные движения",
+           "file": null
+          },
+          {
+           "id": "psy-m26-8",
+           "title": "Психология лидерства в группах",
+           "file": null
+          },
+          {
+           "id": "psy-m26-9",
+           "title": "Групповые решения и поляризация",
+           "file": null
+          },
+          {
+           "id": "psy-m26-10",
+           "title": "Структурное неравенство и предубеждения",
+           "file": null
+          },
+          {
+           "id": "psy-m26-11",
+           "title": "Вмешательства для снижения предрассудков",
+           "file": null
+          },
+          {
+           "id": "psy-m26-12",
+           "title": "Группы в интернете и социальных сетях",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m27",
+         "number": 27,
+         "title": "Вычислительная когнитивная наука: разум и машины",
+         "kind": "по выбору",
+         "basedOn": "MIT (9.66; 9.40), Stanford (PSYCH 35), Edinburgh (Induction: Analogy, Learning, and Generalisation in Humans and Machines; Natural Language Processing for Psychologists)",
+         "description": "Как строить вычислительные модели психики и что сравнение людей с искусственным интеллектом говорит о мышлении.",
+         "lessons": [
+          {
+           "id": "psy-m27-1",
+           "title": "Уровни анализа по Марру",
+           "file": null
+          },
+          {
+           "id": "psy-m27-2",
+           "title": "Символьные модели познания",
+           "file": null
+          },
+          {
+           "id": "psy-m27-3",
+           "title": "Коннекционизм и нейронные сети",
+           "file": null
+          },
+          {
+           "id": "psy-m27-4",
+           "title": "Байесовские модели познания",
+           "file": null
+          },
+          {
+           "id": "psy-m27-5",
+           "title": "Обучение с подкреплением",
+           "file": null
+          },
+          {
+           "id": "psy-m27-6",
+           "title": "Вычислительные модели категоризации",
+           "file": null
+          },
+          {
+           "id": "psy-m27-7",
+           "title": "Индукция и обобщение",
+           "file": null
+          },
+          {
+           "id": "psy-m27-8",
+           "title": "Языковые модели и психолингвистика",
+           "file": null
+          },
+          {
+           "id": "psy-m27-9",
+           "title": "Глубокие нейросети как модели зрения",
+           "file": null
+          },
+          {
+           "id": "psy-m27-10",
+           "title": "Сравнение человеческого и машинного интеллекта",
+           "file": null
+          },
+          {
+           "id": "psy-m27-11",
+           "title": "Когнитивные архитектуры: целостные модели разума",
+           "file": null
+          },
+          {
+           "id": "psy-m27-12",
+           "title": "Построение и подгонка простой модели",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m28",
+         "number": 28,
+         "title": "Эволюционная и сравнительная психология",
+         "kind": "по выбору",
+         "basedOn": "Edinburgh (Evolution and Cognition; The Social Psychology of Animals and Artificial Minds), Cambridge (Part IA: Evolution and Behaviour)",
+         "description": "Как эволюция сформировала психику человека и что сравнение с животными говорит о происхождении мышления и поведения.",
+         "lessons": [
+          {
+           "id": "psy-m28-1",
+           "title": "Естественный и половой отбор",
+           "file": null
+          },
+          {
+           "id": "psy-m28-2",
+           "title": "Адаптационизм и его критики",
+           "file": null
+          },
+          {
+           "id": "psy-m28-3",
+           "title": "Разум животных: сравнительное изучение познания",
+           "file": null
+          },
+          {
+           "id": "psy-m28-4",
+           "title": "Родственный отбор и социальное поведение",
+           "file": null
+          },
+          {
+           "id": "psy-m28-5",
+           "title": "Кооперация и реципрокный альтруизм",
+           "file": null
+          },
+          {
+           "id": "psy-m28-6",
+           "title": "Выбор полового партнёра",
+           "file": null
+          },
+          {
+           "id": "psy-m28-7",
+           "title": "Теория родительского вклада",
+           "file": null
+          },
+          {
+           "id": "psy-m28-8",
+           "title": "Происхождение и эволюция языка",
+           "file": null
+          },
+          {
+           "id": "psy-m28-9",
+           "title": "Культурная эволюция и передача знаний",
+           "file": null
+          },
+          {
+           "id": "psy-m28-10",
+           "title": "Эволюционное происхождение эмоций",
+           "file": null
+          },
+          {
+           "id": "psy-m28-11",
+           "title": "Эволюционное несоответствие современной среде",
+           "file": null
+          },
+          {
+           "id": "psy-m28-12",
+           "title": "Социальное познание у приматов",
+           "file": null
+          }
+         ]
         }
        ]
       },
       {
-       "id": "m10",
-       "number": 10,
-       "title": "Social psychology",
-       "description": "How other people shape what we think, feel and do.",
-       "lessons": [
+       "title": "2 семестр",
+       "modules": [
         {
-         "id": "psy-10-1",
-         "title": "Attribution and social cognition",
-         "file": null
+         "id": "m29",
+         "number": 29,
+         "title": "Когнитивное старение: подход жизненного пути",
+         "kind": "по выбору",
+         "basedOn": "Edinburgh (Cognitive Ageing: A Life-Course Perspective)",
+         "description": "Как меняются мышление и мозг с возрастом, почему люди стареют по-разному и что помогает сохранить когнитивные функции.",
+         "lessons": [
+          {
+           "id": "psy-m29-1",
+           "title": "Подход жизненного пути к старению",
+           "file": null
+          },
+          {
+           "id": "psy-m29-2",
+           "title": "Исследовательские планы в изучении старения",
+           "file": null
+          },
+          {
+           "id": "psy-m29-3",
+           "title": "Скорость обработки информации",
+           "file": null
+          },
+          {
+           "id": "psy-m29-4",
+           "title": "Возрастные изменения памяти",
+           "file": null
+          },
+          {
+           "id": "psy-m29-5",
+           "title": "Исполнительные функции и старение",
+           "file": null
+          },
+          {
+           "id": "psy-m29-6",
+           "title": "Стареющий мозг: структурные и функциональные изменения",
+           "file": null
+          },
+          {
+           "id": "psy-m29-7",
+           "title": "Когнитивный резерв: почему одни стареют лучше",
+           "file": null
+          },
+          {
+           "id": "psy-m29-8",
+           "title": "Образ жизни: физическая активность и образование",
+           "file": null
+          },
+          {
+           "id": "psy-m29-9",
+           "title": "Деменция: виды и ранние признаки",
+           "file": null
+          },
+          {
+           "id": "psy-m29-10",
+           "title": "Интеллект в детстве и жизненные исходы в старости",
+           "file": null
+          },
+          {
+           "id": "psy-m29-11",
+           "title": "Эмоциональное и социальное старение",
+           "file": null
+          },
+          {
+           "id": "psy-m29-12",
+           "title": "Вмешательства и «тренировка мозга»",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-10-2",
-         "title": "Attitudes and persuasion",
-         "file": null
+         "id": "m30",
+         "number": 30,
+         "title": "Психология близких отношений",
+         "kind": "по выбору",
+         "basedOn": "Edinburgh (Science of Close Relationships; Science of Singlehood)",
+         "description": "Научный взгляд на привязанность, любовь, конфликты и расставания, а также на жизнь без партнёра.",
+         "lessons": [
+          {
+           "id": "psy-m30-1",
+           "title": "Потребность в принадлежности",
+           "file": null
+          },
+          {
+           "id": "psy-m30-2",
+           "title": "Привлекательность на ранних этапах знакомства",
+           "file": null
+          },
+          {
+           "id": "psy-m30-3",
+           "title": "Привязанность у взрослых",
+           "file": null
+          },
+          {
+           "id": "psy-m30-4",
+           "title": "Как развиваются отношения",
+           "file": null
+          },
+          {
+           "id": "psy-m30-5",
+           "title": "Теория взаимозависимости в отношениях",
+           "file": null
+          },
+          {
+           "id": "psy-m30-6",
+           "title": "Общение и конфликты в паре",
+           "file": null
+          },
+          {
+           "id": "psy-m30-7",
+           "title": "Любовь: научные теории и виды",
+           "file": null
+          },
+          {
+           "id": "psy-m30-8",
+           "title": "Обязательства и модель инвестиций",
+           "file": null
+          },
+          {
+           "id": "psy-m30-9",
+           "title": "Удовлетворённость отношениями и её предикторы",
+           "file": null
+          },
+          {
+           "id": "psy-m30-10",
+           "title": "Расставания и развод",
+           "file": null
+          },
+          {
+           "id": "psy-m30-11",
+           "title": "Жизнь без постоянного партнёра",
+           "file": null
+          },
+          {
+           "id": "psy-m30-12",
+           "title": "Отношения и здоровье",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-10-3",
-         "title": "Conformity and obedience",
-         "file": null
+         "id": "m31",
+         "number": 31,
+         "title": "Когнитивная нейронаука развития",
+         "kind": "по выбору",
+         "basedOn": "Edinburgh (Developmental Cognitive Neuroscience: Infancy; Developmental Cognitive Neuroscience: Childhood), MIT (9.85; 9.18)",
+         "description": "Как развивающийся мозг связан с ростом восприятия, речи, самоконтроля и понимания других людей от младенчества до юности.",
+         "lessons": [
+          {
+           "id": "psy-m31-1",
+           "title": "Развитие мозга: от зачатия до юности",
+           "file": null
+          },
+          {
+           "id": "psy-m31-2",
+           "title": "Методы изучения младенцев: время взгляда и нейровизуализация",
+           "file": null
+          },
+          {
+           "id": "psy-m31-3",
+           "title": "Развитие восприятия и его мозговые основы",
+           "file": null
+          },
+          {
+           "id": "psy-m31-4",
+           "title": "Базовое знание: объекты и число",
+           "file": null
+          },
+          {
+           "id": "psy-m31-5",
+           "title": "Социальное познание у младенцев",
+           "file": null
+          },
+          {
+           "id": "psy-m31-6",
+           "title": "Ранняя речь и мозг младенца",
+           "file": null
+          },
+          {
+           "id": "psy-m31-7",
+           "title": "Развитие исполнительных функций",
+           "file": null
+          },
+          {
+           "id": "psy-m31-8",
+           "title": "Теория психического: мозговые механизмы развития",
+           "file": null
+          },
+          {
+           "id": "psy-m31-9",
+           "title": "Сенситивные периоды в развитии мозга",
+           "file": null
+          },
+          {
+           "id": "psy-m31-10",
+           "title": "Среда, бедность и развитие мозга",
+           "file": null
+          },
+          {
+           "id": "psy-m31-11",
+           "title": "Атипичное развитие: нейрокогнитивный взгляд",
+           "file": null
+          },
+          {
+           "id": "psy-m31-12",
+           "title": "Мозг подростка: перестройка и риски",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-10-4",
-         "title": "Groups and decision-making",
-         "file": null
+         "id": "m32",
+         "number": 32,
+         "title": "Исследовательский проект: выпускная работа",
+         "kind": "обязательная",
+         "basedOn": "Edinburgh (Dissertation in Psychology; Psychology Mini-Dissertation), Cambridge (Part II dissertation), Oxford (Part II research project), Newcastle (Stage 3 Project), Harvard (PSY 991A/B), Stanford (PSYCH 198), MIT (9.50; 9.URG)",
+         "description": "Самостоятельное эмпирическое исследование от выбора темы до защиты по образцу выпускных работ ведущих университетов.",
+         "lessons": [
+          {
+           "id": "psy-m32-1",
+           "title": "Выбор темы и исследовательского вопроса",
+           "file": null
+          },
+          {
+           "id": "psy-m32-2",
+           "title": "Систематический поиск литературы",
+           "file": null
+          },
+          {
+           "id": "psy-m32-3",
+           "title": "Как написать проект исследования",
+           "file": null
+          },
+          {
+           "id": "psy-m32-4",
+           "title": "Подача заявки в этический комитет",
+           "file": null
+          },
+          {
+           "id": "psy-m32-5",
+           "title": "Предрегистрация собственного исследования",
+           "file": null
+          },
+          {
+           "id": "psy-m32-6",
+           "title": "Подготовка и пилотирование материалов",
+           "file": null
+          },
+          {
+           "id": "psy-m32-7",
+           "title": "Организация и проведение сбора данных",
+           "file": null
+          },
+          {
+           "id": "psy-m32-8",
+           "title": "Анализ данных по заранее составленному плану",
+           "file": null
+          },
+          {
+           "id": "psy-m32-9",
+           "title": "Честная интерпретация результатов",
+           "file": null
+          },
+          {
+           "id": "psy-m32-10",
+           "title": "Написание выпускной работы",
+           "file": null
+          },
+          {
+           "id": "psy-m32-11",
+           "title": "Защита: устный экзамен и постер",
+           "file": null
+          },
+          {
+           "id": "psy-m32-12",
+           "title": "Публикация открытых данных и материалов",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Магистратура",
+   "description": "Углублённая исследовательская подготовка по образцу ведущих британских магистратур: продвинутые методы и статистика, философия психологии, нейронаука, курсы по выбору и магистерская диссертация. Второй год соответствует двухлетним программам с клинической специализацией.",
+   "years": [
+    {
+     "title": "1 год",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m33",
+         "number": 33,
+         "title": "Планирование исследований и экспериментальные методы",
+         "kind": "обязательная",
+         "basedOn": "Stanford (PSYCH 251), Oxford (Project design), Edinburgh (Psychological Research Skills)",
+         "description": "Продвинутый курс экспериментальной методологии с упором на открытую науку: от теории и дизайна до репликации опубликованного исследования.",
+         "lessons": [
+          {
+           "id": "psy-m33-1",
+           "title": "Эксперимент, причинный вывод и роль теории",
+           "file": null
+          },
+          {
+           "id": "psy-m33-2",
+           "title": "Воспроизводимость, репликация и устойчивость результатов",
+           "file": null
+          },
+          {
+           "id": "psy-m33-3",
+           "title": "Измерение в эксперименте: надёжность и валидность",
+           "file": null
+          },
+          {
+           "id": "psy-m33-4",
+           "title": "Дизайн эксперимента: условия, манипуляции, типы планов",
+           "file": null
+          },
+          {
+           "id": "psy-m33-5",
+           "title": "Выборка: репрезентативность и границы обобщения",
+           "file": null
+          },
+          {
+           "id": "psy-m33-6",
+           "title": "Оценивание эффектов и статистический вывод",
+           "file": null
+          },
+          {
+           "id": "psy-m33-7",
+           "title": "Планирование выборки: мощность и точность оценок",
+           "file": null
+          },
+          {
+           "id": "psy-m33-8",
+           "title": "Опросы и онлайн-эксперименты: проектирование и запуск",
+           "file": null
+          },
+          {
+           "id": "psy-m33-9",
+           "title": "Предрегистрация: гипотезы, план и анализ",
+           "file": null
+          },
+          {
+           "id": "psy-m33-10",
+           "title": "Сбор данных, этика участия и авторство",
+           "file": null
+          },
+          {
+           "id": "psy-m33-11",
+           "title": "Управление проектом: структура, документация, хранение",
+           "file": null
+          },
+          {
+           "id": "psy-m33-12",
+           "title": "Визуализация результатов и разведочный анализ данных",
+           "file": null
+          },
+          {
+           "id": "psy-m33-13",
+           "title": "Репликационный проект: от статьи к новым данным",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-10-5",
-         "title": "Prejudice and discrimination",
-         "file": null
+         "id": "m34",
+         "number": 34,
+         "title": "Одномерная статистика и методология в R",
+         "kind": "обязательная",
+         "basedOn": "Edinburgh (Univariate Statistics and Methodology using R), UCL (PALS0049), King's College London (Statistics for Mental Health Research I), Stanford (PSYCH 252)",
+         "description": "Статистический вывод и линейная модель на уровне самостоятельной работы в R: от подготовки данных до воспроизводимого отчёта.",
+         "lessons": [
+          {
+           "id": "psy-m34-1",
+           "title": "R и RStudio: рабочая среда и опрятные данные",
+           "file": null
+          },
+          {
+           "id": "psy-m34-2",
+           "title": "Преобразование данных с пакетами tidyverse",
+           "file": null
+          },
+          {
+           "id": "psy-m34-3",
+           "title": "Визуализация данных в ggplot2",
+           "file": null
+          },
+          {
+           "id": "psy-m34-4",
+           "title": "Вероятностные распределения и их моделирование в R",
+           "file": null
+          },
+          {
+           "id": "psy-m34-5",
+           "title": "Симуляция выборочных распределений",
+           "file": null
+          },
+          {
+           "id": "psy-m34-6",
+           "title": "Проверка гипотез или оценивание: p-значения и интервалы",
+           "file": null
+          },
+          {
+           "id": "psy-m34-7",
+           "title": "Классические критерии в R: t, хи-квадрат, корреляция",
+           "file": null
+          },
+          {
+           "id": "psy-m34-8",
+           "title": "Линейная модель: простая регрессия в R",
+           "file": null
+          },
+          {
+           "id": "psy-m34-9",
+           "title": "Множественная регрессия и дисперсионный анализ как линейная модель",
+           "file": null
+          },
+          {
+           "id": "psy-m34-10",
+           "title": "Взаимодействия: центрирование и простые наклоны",
+           "file": null
+          },
+          {
+           "id": "psy-m34-11",
+           "title": "Допущения модели и диагностика влиятельных наблюдений",
+           "file": null
+          },
+          {
+           "id": "psy-m34-12",
+           "title": "Логистическая регрессия: шансы и их интерпретация",
+           "file": null
+          },
+          {
+           "id": "psy-m34-13",
+           "title": "Анализ мощности в R",
+           "file": null
+          },
+          {
+           "id": "psy-m34-14",
+           "title": "Воспроизводимое представление статистических результатов",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-10-6",
-         "title": "Attraction and helping behaviour",
-         "file": null
+         "id": "m35",
+         "number": 35,
+         "title": "Качественные методологии психологического исследования",
+         "kind": "обязательная",
+         "basedOn": "Edinburgh (Qualitative Methodologies in Psychological Research Methods), LSE (PB411; PB437), King's College London (Qualitative Research: Theory, Methods and Practice)",
+         "description": "Продвинутая подготовка в качественных методах: от эпистемологических позиций и выборки до анализа интервью, дискурса и разговора.",
+         "lessons": [
+          {
+           "id": "psy-m35-1",
+           "title": "Эпистемологические позиции: позитивизм, интерпретативизм, конструкционизм",
+           "file": null
+          },
+          {
+           "id": "psy-m35-2",
+           "title": "Формулирование качественного исследовательского вопроса",
+           "file": null
+          },
+          {
+           "id": "psy-m35-3",
+           "title": "Выборка и насыщение в качественном исследовании",
+           "file": null
+          },
+          {
+           "id": "psy-m35-4",
+           "title": "Глубинное интервью: проведение и транскрибирование",
+           "file": null
+          },
+          {
+           "id": "psy-m35-5",
+           "title": "Фокус-группы: модерация и анализ взаимодействия",
+           "file": null
+          },
+          {
+           "id": "psy-m35-6",
+           "title": "Рефлексивный тематический анализ на практике",
+           "file": null
+          },
+          {
+           "id": "psy-m35-7",
+           "title": "ИФА: идиографический анализ отдельных случаев",
+           "file": null
+          },
+          {
+           "id": "psy-m35-8",
+           "title": "Обоснованная теория: кодирование и теоретическая выборка",
+           "file": null
+          },
+          {
+           "id": "psy-m35-9",
+           "title": "Дискурсивная психология и анализ дискурса",
+           "file": null
+          },
+          {
+           "id": "psy-m35-10",
+           "title": "Конверсационный анализ: последовательность реплик в разговоре",
+           "file": null
+          },
+          {
+           "id": "psy-m35-11",
+           "title": "Критерии качества и рефлексивность исследователя",
+           "file": null
+          },
+          {
+           "id": "psy-m35-12",
+           "title": "Этические дилеммы качественного исследования",
+           "file": null
+          },
+          {
+           "id": "psy-m35-13",
+           "title": "Интеграция данных в смешанных методах",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m36",
+         "number": 36,
+         "title": "Программирование для экспериментальной психологии",
+         "kind": "обязательная",
+         "basedOn": "Oxford (MATLAB programming for experimental psychology), Columbia Teachers College (Programming for Psych Research), Stanford (PSYCH 251)",
+         "description": "Основы программирования для исследователя: сценарии, функции, обработка данных, создание экспериментов и воспроизводимые отчёты.",
+         "lessons": [
+          {
+           "id": "psy-m36-1",
+           "title": "Переменные, типы данных и сценарии",
+           "file": null
+          },
+          {
+           "id": "psy-m36-2",
+           "title": "Управляющие конструкции: циклы и условия",
+           "file": null
+          },
+          {
+           "id": "psy-m36-3",
+           "title": "Написание собственных функций",
+           "file": null
+          },
+          {
+           "id": "psy-m36-4",
+           "title": "Импорт и предобработка сырых данных эксперимента",
+           "file": null
+          },
+          {
+           "id": "psy-m36-5",
+           "title": "Программное построение графиков для публикаций",
+           "file": null
+          },
+          {
+           "id": "psy-m36-6",
+           "title": "Создание эксперимента: стимулы, время, ответы",
+           "file": null
+          },
+          {
+           "id": "psy-m36-7",
+           "title": "Программирование онлайн-экспериментов в браузере",
+           "file": null
+          },
+          {
+           "id": "psy-m36-8",
+           "title": "Симуляция данных для проверки анализа",
+           "file": null
+          },
+          {
+           "id": "psy-m36-9",
+           "title": "Контроль версий: Git и GitHub",
+           "file": null
+          },
+          {
+           "id": "psy-m36-10",
+           "title": "Воспроизводимые отчёты: R Markdown и Quarto",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m37",
+         "number": 37,
+         "title": "Философские основания психологии",
+         "kind": "обязательная",
+         "basedOn": "Oxford (MSc Psychological Research: Philosophical foundations of psychology)",
+         "description": "Углублённый философский анализ психологии как науки: объяснение, редукция, сознание, репрезентация и измерение.",
+         "lessons": [
+          {
+           "id": "psy-m37-1",
+           "title": "Что делает психологию наукой?",
+           "file": null
+          },
+          {
+           "id": "psy-m37-2",
+           "title": "Фальсифицируемость и прогресс психологических теорий",
+           "file": null
+          },
+          {
+           "id": "psy-m37-3",
+           "title": "Теории, модели и объяснение в психологии",
+           "file": null
+          },
+          {
+           "id": "psy-m37-4",
+           "title": "Уровни объяснения: вычислительный, алгоритмический, реализационный",
+           "file": null
+          },
+          {
+           "id": "psy-m37-5",
+           "title": "Сводима ли психология к нейронауке?",
+           "file": null
+          },
+          {
+           "id": "psy-m37-6",
+           "title": "Физикализм и его критики в философии сознания",
+           "file": null
+          },
+          {
+           "id": "psy-m37-7",
+           "title": "Функционализм и вычислительная теория сознания",
+           "file": null
+          },
+          {
+           "id": "psy-m37-8",
+           "title": "Ментальная репрезентация как философская проблема",
+           "file": null
+          },
+          {
+           "id": "psy-m37-9",
+           "title": "Сознание: трудная проблема и научные теории",
+           "file": null
+          },
+          {
+           "id": "psy-m37-10",
+           "title": "Свобода воли и агентность: данные нейронауки",
+           "file": null
+          },
+          {
+           "id": "psy-m37-11",
+           "title": "Воплощённое и ситуативное познание",
+           "file": null
+          },
+          {
+           "id": "psy-m37-12",
+           "title": "«Кризис теорий» и проблема измерения в психологии",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m38",
+         "number": 38,
+         "title": "Современная социальная и культурная психология",
+         "kind": "по выбору",
+         "basedOn": "LSE (PB401; PB428; PB432; PB458), Stanford (PSYCH 212; PSYCH 215), Harvard (PSY 2500)",
+         "description": "Продвинутый курс о социальном мышлении, идентичности и культуре с приложениями к политике, организациям, диалогу и поведенческой науке.",
+         "lessons": [
+          {
+           "id": "psy-m38-1",
+           "title": "Социальное познание и атрибуция: современные исследования",
+           "file": null
+          },
+          {
+           "id": "psy-m38-2",
+           "title": "Установки и убеждение: современные модели",
+           "file": null
+          },
+          {
+           "id": "psy-m38-3",
+           "title": "Самость и социальная идентичность",
+           "file": null
+          },
+          {
+           "id": "psy-m38-4",
+           "title": "Межгрупповые отношения, предрассудки и дискриминация",
+           "file": null
+          },
+          {
+           "id": "psy-m38-5",
+           "title": "Социальное влияние и конформность: новые подходы",
+           "file": null
+          },
+          {
+           "id": "psy-m38-6",
+           "title": "Теория социальных представлений",
+           "file": null
+          },
+          {
+           "id": "psy-m38-7",
+           "title": "Культура и самость",
+           "file": null
+          },
+          {
+           "id": "psy-m38-8",
+           "title": "Коммуникация, диалог и конфликт",
+           "file": null
+          },
+          {
+           "id": "psy-m38-9",
+           "title": "Основы политической психологии",
+           "file": null
+          },
+          {
+           "id": "psy-m38-10",
+           "title": "Группы и организации",
+           "file": null
+          },
+          {
+           "id": "psy-m38-11",
+           "title": "Поведенческая наука и государственная политика",
+           "file": null
+          },
+          {
+           "id": "psy-m38-12",
+           "title": "Поведенческая наука в эпоху ИИ",
+           "file": null
+          }
+         ]
         }
        ]
       },
       {
-       "id": "m11",
-       "number": 11,
-       "title": "Abnormal psychology and therapy",
-       "description": "How psychological disorders are defined, classified and treated.",
-       "lessons": [
+       "title": "2 семестр",
+       "modules": [
         {
-         "id": "psy-11-1",
-         "title": "Defining and classifying disorders",
-         "file": null
+         "id": "m39",
+         "number": 39,
+         "title": "Многомерная статистика и методология в R",
+         "kind": "обязательная",
+         "basedOn": "Edinburgh (Multivariate Statistics and Methodology using R), UCL (PSYC0146), King's College London (Statistics for Mental Health Research II), Stanford (PSYCH 252; PSYCH 253)",
+         "description": "Продвинутое моделирование: многоуровневые модели, анализ скрытых переменных, бутстреп, байесовский подход и причинный вывод.",
+         "lessons": [
+          {
+           "id": "psy-m39-1",
+           "title": "Сравнение вложенных моделей: F-тест и правдоподобие",
+           "file": null
+          },
+          {
+           "id": "psy-m39-2",
+           "title": "Повторные измерения: почему наблюдения зависимы",
+           "file": null
+          },
+          {
+           "id": "psy-m39-3",
+           "title": "Многоуровневые модели: случайные интерсепты",
+           "file": null
+          },
+          {
+           "id": "psy-m39-4",
+           "title": "Случайные наклоны и перекрёстные случайные эффекты",
+           "file": null
+          },
+          {
+           "id": "psy-m39-5",
+           "title": "Лонгитюдные данные и модели роста",
+           "file": null
+          },
+          {
+           "id": "psy-m39-6",
+           "title": "Обобщённые смешанные модели: логистический случай",
+           "file": null
+          },
+          {
+           "id": "psy-m39-7",
+           "title": "Метод главных компонент: сжатие данных",
+           "file": null
+          },
+          {
+           "id": "psy-m39-8",
+           "title": "Эксплораторный факторный анализ: извлечение и вращение факторов",
+           "file": null
+          },
+          {
+           "id": "psy-m39-9",
+           "title": "Теория надёжности: истинный балл и ошибка",
+           "file": null
+          },
+          {
+           "id": "psy-m39-10",
+           "title": "Путевой анализ и моделирование структурными уравнениями",
+           "file": null
+          },
+          {
+           "id": "psy-m39-11",
+           "title": "Бутстреп: доверительные интервалы без строгих допущений",
+           "file": null
+          },
+          {
+           "id": "psy-m39-12",
+           "title": "Введение в байесовский анализ данных",
+           "file": null
+          },
+          {
+           "id": "psy-m39-13",
+           "title": "Причинность и смешивающие переменные",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-11-2",
-         "title": "Anxiety and related disorders",
-         "file": null
+         "id": "m40",
+         "number": 40,
+         "title": "Оценка исследований и синтез данных",
+         "kind": "обязательная",
+         "basedOn": "Oxford (Research evaluation), King's College London (Systematic Reviews in Mental Health), Stanford (Experimentology, PSYCH 251)",
+         "description": "Как критически оценивать исследования и обобщать доказательства: от разбора статьи до систематического обзора и метаанализа.",
+         "lessons": [
+          {
+           "id": "psy-m40-1",
+           "title": "Критическое чтение научной статьи: продвинутый уровень",
+           "file": null
+          },
+          {
+           "id": "psy-m40-2",
+           "title": "Оценка причинных утверждений",
+           "file": null
+          },
+          {
+           "id": "psy-m40-3",
+           "title": "Размер эффекта и практическая значимость",
+           "file": null
+          },
+          {
+           "id": "psy-m40-4",
+           "title": "Сомнительные исследовательские практики и p-хакинг",
+           "file": null
+          },
+          {
+           "id": "psy-m40-5",
+           "title": "Публикационное смещение и «эффект ящика стола»",
+           "file": null
+          },
+          {
+           "id": "psy-m40-6",
+           "title": "Кризис воспроизводимости: разбор конкретных случаев",
+           "file": null
+          },
+          {
+           "id": "psy-m40-7",
+           "title": "Систематический обзор: вопрос и протокол (PICO)",
+           "file": null
+          },
+          {
+           "id": "psy-m40-8",
+           "title": "Поиск и отбор исследований по PRISMA",
+           "file": null
+          },
+          {
+           "id": "psy-m40-9",
+           "title": "Оценка риска систематической ошибки",
+           "file": null
+          },
+          {
+           "id": "psy-m40-10",
+           "title": "Основы метаанализа: объединение эффектов и гетерогенность",
+           "file": null
+          },
+          {
+           "id": "psy-m40-11",
+           "title": "Рецензирование и написание критического разбора",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-11-3",
-         "title": "Mood disorders",
-         "file": null
+         "id": "m41",
+         "number": 41,
+         "title": "Структура и функции мозга и методы нейровизуализации",
+         "kind": "обязательная",
+         "basedOn": "UCL (PSYC0067; PSYC0064), Edinburgh (Brain Imaging in Cognitive Neuroscience), Oxford (Brain and cognition)",
+         "description": "Углублённое изучение анатомии здорового и повреждённого мозга и методов, которыми измеряют его структуру и работу.",
+         "lessons": [
+          {
+           "id": "psy-m41-1",
+           "title": "Функциональная нейроанатомия: углублённый обзор",
+           "file": null
+          },
+          {
+           "id": "psy-m41-2",
+           "title": "Нейромедиаторные системы мозга и их функции",
+           "file": null
+          },
+          {
+           "id": "psy-m41-3",
+           "title": "Метод поражений и нейропсихология",
+           "file": null
+          },
+          {
+           "id": "psy-m41-4",
+           "title": "Структурная МРТ и диффузионная томография",
+           "file": null
+          },
+          {
+           "id": "psy-m41-5",
+           "title": "фМРТ: BOLD-сигнал и физические основы",
+           "file": null
+          },
+          {
+           "id": "psy-m41-6",
+           "title": "фМРТ: планирование эксперимента и анализ данных",
+           "file": null
+          },
+          {
+           "id": "psy-m41-7",
+           "title": "ЭЭГ, вызванные потенциалы и МЭГ",
+           "file": null
+          },
+          {
+           "id": "psy-m41-8",
+           "title": "Неинвазивная стимуляция мозга: магнитная и токовая",
+           "file": null
+          },
+          {
+           "id": "psy-m41-9",
+           "title": "Мозговые сети и функциональная связность",
+           "file": null
+          },
+          {
+           "id": "psy-m41-10",
+           "title": "Повреждённый мозг: инсульт, деменция, нарушения развития",
+           "file": null
+          },
+          {
+           "id": "psy-m41-11",
+           "title": "Актуальные проблемы: восприятие, внимание, память",
+           "file": null
+          },
+          {
+           "id": "psy-m41-12",
+           "title": "Актуальные проблемы: трансляционные исследования",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-11-4",
-         "title": "Schizophrenia and psychotic disorders",
-         "file": null
+         "id": "m42",
+         "number": 42,
+         "title": "Вычислительное когнитивное моделирование",
+         "kind": "по выбору",
+         "basedOn": "UCL (PSYC0333), Oxford (Computer modelling of brain function), LSE (PB440 Modelling Minds in Society), Stanford (PSYCH 253)",
+         "description": "Как формализовать психологические теории в виде вычислительных моделей, подгонять их к данным и сравнивать между собой.",
+         "lessons": [
+          {
+           "id": "psy-m42-1",
+           "title": "Зачем строить модели психики?",
+           "file": null
+          },
+          {
+           "id": "psy-m42-2",
+           "title": "Теория обнаружения сигнала как модель решения",
+           "file": null
+          },
+          {
+           "id": "psy-m42-3",
+           "title": "Модели накопления свидетельств: диффузионная модель",
+           "file": null
+          },
+          {
+           "id": "psy-m42-4",
+           "title": "Обучение с подкреплением: Рескорла-Вагнер и ошибки предсказания",
+           "file": null
+          },
+          {
+           "id": "psy-m42-5",
+           "title": "Байесовские модели восприятия и обучения",
+           "file": null
+          },
+          {
+           "id": "psy-m42-6",
+           "title": "Нейросетевые модели психических процессов",
+           "file": null
+          },
+          {
+           "id": "psy-m42-7",
+           "title": "Подгонка моделей методом максимального правдоподобия",
+           "file": null
+          },
+          {
+           "id": "psy-m42-8",
+           "title": "Сравнение моделей и проверка их восстанавливаемости",
+           "file": null
+          },
+          {
+           "id": "psy-m42-9",
+           "title": "Сравнение моделей с мозгом: анализ репрезентационного сходства",
+           "file": null
+          },
+          {
+           "id": "psy-m42-10",
+           "title": "Агентные модели: разум в обществе",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-11-5",
-         "title": "Psychological therapies",
-         "file": null
+         "id": "m43",
+         "number": 43,
+         "title": "Аффективная наука",
+         "kind": "по выбору",
+         "basedOn": "Oxford (Affective science), Stanford (PSYCH 213), LSE (PB421 Happiness)",
+         "description": "Продвинутый курс об аффекте, настроении и эмоциях: теории, физиология, мозг, развитие, культура и измерение.",
+         "lessons": [
+          {
+           "id": "psy-m43-1",
+           "title": "Аффект, настроение и эмоция: разграничение понятий",
+           "file": null
+          },
+          {
+           "id": "psy-m43-2",
+           "title": "Теории эмоций: базовые, оценочные, конструкционистские",
+           "file": null
+          },
+          {
+           "id": "psy-m43-3",
+           "title": "Мимическая экспрессия и распознавание эмоций",
+           "file": null
+          },
+          {
+           "id": "psy-m43-4",
+           "title": "Физиология эмоций: вегетативные реакции",
+           "file": null
+          },
+          {
+           "id": "psy-m43-5",
+           "title": "Нейронные контуры эмоций: миндалина и префронтальная кора",
+           "file": null
+          },
+          {
+           "id": "psy-m43-6",
+           "title": "Эмоции и познание: внимание и память",
+           "file": null
+          },
+          {
+           "id": "psy-m43-7",
+           "title": "Регуляция эмоций: процессная модель Гросса",
+           "file": null
+          },
+          {
+           "id": "psy-m43-8",
+           "title": "Развитие эмоций от младенчества до взрослости",
+           "file": null
+          },
+          {
+           "id": "psy-m43-9",
+           "title": "Культурные различия в переживании эмоций",
+           "file": null
+          },
+          {
+           "id": "psy-m43-10",
+           "title": "Измерение аффекта: самоотчёт, физиология, поведение",
+           "file": null
+          },
+          {
+           "id": "psy-m43-11",
+           "title": "Наука о счастье: субъективное благополучие",
+           "file": null
+          },
+          {
+           "id": "psy-m43-12",
+           "title": "Аффективные расстройства и нарушения регуляции эмоций",
+           "file": null
+          }
+         ]
         },
         {
-         "id": "psy-11-6",
-         "title": "Biomedical treatments and evaluating therapy",
-         "file": null
+         "id": "m44",
+         "number": 44,
+         "title": "Наука о развитии: современные исследования",
+         "kind": "по выбору",
+         "basedOn": "Oxford (Developmental Science), Stanford (PSYCH 211), Harvard (PSY 2170)",
+         "description": "Продвинутый курс о развитии на протяжении всей жизни: ведущие теории, методы исследования детей и ключевые области развития.",
+         "lessons": [
+          {
+           "id": "psy-m44-1",
+           "title": "Ведущие теории развития: Пиаже, Выготский, динамические системы",
+           "file": null
+          },
+          {
+           "id": "psy-m44-2",
+           "title": "Методы исследования младенцев и детей",
+           "file": null
+          },
+          {
+           "id": "psy-m44-3",
+           "title": "Восприятие младенцев и споры о базовом знании",
+           "file": null
+          },
+          {
+           "id": "psy-m44-4",
+           "title": "Усвоение языка: современные теории",
+           "file": null
+          },
+          {
+           "id": "psy-m44-5",
+           "title": "Понимание чужого сознания: современные исследования",
+           "file": null
+          },
+          {
+           "id": "psy-m44-6",
+           "title": "Привязанность и ранние отношения",
+           "file": null
+          },
+          {
+           "id": "psy-m44-7",
+           "title": "Исполнительные функции: развитие и индивидуальные различия",
+           "file": null
+          },
+          {
+           "id": "psy-m44-8",
+           "title": "Гены, среда и развитие",
+           "file": null
+          },
+          {
+           "id": "psy-m44-9",
+           "title": "Подростковый возраст как период перестройки",
+           "file": null
+          },
+          {
+           "id": "psy-m44-10",
+           "title": "Развитие во взрослости и старении",
+           "file": null
+          },
+          {
+           "id": "psy-m44-11",
+           "title": "Психопатология развития: ключевые модели",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "2 год",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m45",
+         "number": 45,
+         "title": "Психопатология и нейронаука психического здоровья",
+         "kind": "обязательная",
+         "basedOn": "King's College London (Basic Mental Health; MSc Psychology & Neuroscience of Mental Health), Columbia Teachers College (Adult Psychopathology), UCL (DClinPsy: Processes, Problems and Disorders)",
+         "description": "Обязательный курс клинического профиля: классификация, эпидемиология, причины и нейробиология основных психических расстройств.",
+         "lessons": [
+          {
+           "id": "psy-m45-1",
+           "title": "Классификация расстройств: DSM, МКБ и альтернативные подходы",
+           "file": null
+          },
+          {
+           "id": "psy-m45-2",
+           "title": "Эпидемиология психических расстройств",
+           "file": null
+          },
+          {
+           "id": "psy-m45-3",
+           "title": "Депрессия: механизмы и современные модели",
+           "file": null
+          },
+          {
+           "id": "psy-m45-4",
+           "title": "Тревожные расстройства: когнитивные и биологические модели",
+           "file": null
+          },
+          {
+           "id": "psy-m45-5",
+           "title": "Психоз: от симптомов к механизмам",
+           "file": null
+          },
+          {
+           "id": "psy-m45-6",
+           "title": "Расстройства личности: дименсиональный подход",
+           "file": null
+          },
+          {
+           "id": "psy-m45-7",
+           "title": "Расстройства пищевого поведения: факторы риска и течение",
+           "file": null
+          },
+          {
+           "id": "psy-m45-8",
+           "title": "Нарушения нейроразвития: современные исследования",
+           "file": null
+          },
+          {
+           "id": "psy-m45-9",
+           "title": "Гены, среда и причины психических расстройств",
+           "file": null
+          },
+          {
+           "id": "psy-m45-10",
+           "title": "Нейронаука психических расстройств",
+           "file": null
+          },
+          {
+           "id": "psy-m45-11",
+           "title": "Социальные факторы и психиатрическая помощь в сообществе",
+           "file": null
+          },
+          {
+           "id": "psy-m45-12",
+           "title": "Взгляд изнутри: опыт людей с расстройствами",
+           "file": null
+          },
+          {
+           "id": "psy-m45-13",
+           "title": "Основы психофармакологии для психологов",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m46",
+         "number": 46,
+         "title": "Психологическая терапия и вмешательства",
+         "kind": "по выбору",
+         "basedOn": "King's College London (Cognitive Behavioural Therapy; Psychological Therapies), UCL (DClinPsy: Interventions; Assessment and Formulation), Columbia Teachers College (Psychotherapy specialisation)",
+         "description": "Углублённое теоретическое знакомство с оценкой, концептуализацией случая, основными видами психотерапии и измерением их результатов.",
+         "lessons": [
+          {
+           "id": "psy-m46-1",
+           "title": "Клиническое интервью и структурированная оценка",
+           "file": null
+          },
+          {
+           "id": "psy-m46-2",
+           "title": "Концептуализация случая: модели и практика",
+           "file": null
+          },
+          {
+           "id": "psy-m46-3",
+           "title": "Поведенческая терапия: экспозиция и поведенческая активация",
+           "file": null
+          },
+          {
+           "id": "psy-m46-4",
+           "title": "КПТ при депрессии и тревоге у взрослых",
+           "file": null
+          },
+          {
+           "id": "psy-m46-5",
+           "title": "Психоаналитическая психотерапия: перенос и интерпретация",
+           "file": null
+          },
+          {
+           "id": "psy-m46-6",
+           "title": "Системная семейная терапия: ключевые техники",
+           "file": null
+          },
+          {
+           "id": "psy-m46-7",
+           "title": "Терапии третьей волны: механизмы и доказательная база",
+           "file": null
+          },
+          {
+           "id": "psy-m46-8",
+           "title": "Терапевтический альянс и его значение",
+           "file": null
+          },
+          {
+           "id": "psy-m46-9",
+           "title": "Клинические испытания психотерапии и доказательная практика",
+           "file": null
+          },
+          {
+           "id": "psy-m46-10",
+           "title": "Измерение результатов и мониторинг прогресса терапии",
+           "file": null
+          },
+          {
+           "id": "psy-m46-11",
+           "title": "Этика, оценка риска и безопасность клиента",
+           "file": null
+          },
+          {
+           "id": "psy-m46-12",
+           "title": "Цифровые технологии и ИИ в психотерапии",
+           "file": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "2 семестр",
+       "modules": [
+        {
+         "id": "m47",
+         "number": 47,
+         "title": "Магистерская диссертация: от замысла до журнальной статьи",
+         "kind": "обязательная",
+         "basedOn": "Oxford (10,000-word dissertation), Edinburgh (Dissertation), UCL (PSYC0083 Project Report), LSE (PB410), Columbia Teachers College (Integrative Project)",
+         "description": "Самостоятельное исследование магистерского уровня, оформленное как научная статья для журнала.",
+         "lessons": [
+          {
+           "id": "psy-m47-1",
+           "title": "Выбор вопроса и научного руководителя",
+           "file": null
+          },
+          {
+           "id": "psy-m47-2",
+           "title": "Обзор литературы: поиск научного пробела",
+           "file": null
+          },
+          {
+           "id": "psy-m47-3",
+           "title": "Исследовательское предложение магистерской работы",
+           "file": null
+          },
+          {
+           "id": "psy-m47-4",
+           "title": "Этическая экспертиза магистерского исследования",
+           "file": null
+          },
+          {
+           "id": "psy-m47-5",
+           "title": "Предрегистрация плана диссертационного исследования",
+           "file": null
+          },
+          {
+           "id": "psy-m47-6",
+           "title": "Сбор новых данных или вторичный анализ",
+           "file": null
+          },
+          {
+           "id": "psy-m47-7",
+           "title": "План анализа и его выполнение",
+           "file": null
+          },
+          {
+           "id": "psy-m47-8",
+           "title": "Написание работы в формате журнальной статьи",
+           "file": null
+          },
+          {
+           "id": "psy-m47-9",
+           "title": "Презентация магистерского проекта",
+           "file": null
+          },
+          {
+           "id": "psy-m47-10",
+           "title": "Устная защита и отзывы экзаменаторов",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Докторантура (PhD)",
+   "description": "Курсовая подготовка первых лет американской PhD-программы и путеводитель по её исследовательской части: проекты, квалификационные экзамены, диссертация и защита. Клинические докторантуры (PhD/PsyD в США, DClinPsy в Великобритании) также включают супервизируемую клиническую практику, которую невозможно пройти в приложении.",
+   "years": [
+    {
+     "title": "Курсовая подготовка",
+     "semesters": [
+      {
+       "title": "Обязательные курсы",
+       "modules": [
+        {
+         "id": "m48",
+         "number": 48,
+         "title": "Профессиональный семинар: как стать учёным-психологом",
+         "kind": "обязательная",
+         "basedOn": "Stanford (PSYCH 207), Berkeley (Psych 292; Psych 293), Harvard (PSY 2010)",
+         "description": "Вводный семинар первого года: наставничество, этика, публикации, гранты, выступления и научная карьера.",
+         "lessons": [
+          {
+           "id": "psy-m48-1",
+           "title": "Наставничество и отношения с научным руководителем",
+           "file": null
+          },
+          {
+           "id": "psy-m48-2",
+           "title": "Этика исследований, этические комитеты и добросовестность",
+           "file": null
+          },
+          {
+           "id": "psy-m48-3",
+           "title": "Индивидуальный план развития аспиранта",
+           "file": null
+          },
+          {
+           "id": "psy-m48-4",
+           "title": "Эффективное чтение и обзор литературы",
+           "file": null
+          },
+          {
+           "id": "psy-m48-5",
+           "title": "Написание статей и процесс публикации",
+           "file": null
+          },
+          {
+           "id": "psy-m48-6",
+           "title": "Рецензирование: как писать и получать рецензии",
+           "file": null
+          },
+          {
+           "id": "psy-m48-7",
+           "title": "Доклады на конференциях и постерные сессии",
+           "file": null
+          },
+          {
+           "id": "psy-m48-8",
+           "title": "Как писать заявки на гранты и стипендии",
+           "file": null
+          },
+          {
+           "id": "psy-m48-9",
+           "title": "Открытая наука в работе лаборатории",
+           "file": null
+          },
+          {
+           "id": "psy-m48-10",
+           "title": "Разнообразие, инклюзивность и научное сотрудничество",
+           "file": null
+          },
+          {
+           "id": "psy-m48-11",
+           "title": "Карьерные пути и академический рынок труда",
+           "file": null
+          },
+          {
+           "id": "psy-m48-12",
+           "title": "Благополучие и управление временем в аспирантуре",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m49",
+         "number": 49,
+         "title": "Статистика для аспирантов I: линейные модели",
+         "kind": "обязательная",
+         "basedOn": "Stanford (PSYCH 252), Harvard (PSY 1950), Berkeley (Psych 205), Yale (PSYC 5180)",
+         "description": "Строгое изложение линейной модели в подходе сравнения моделей: от вероятности и симуляции до обобщённых линейных моделей.",
+         "lessons": [
+          {
+           "id": "psy-m49-1",
+           "title": "Принципы эффективной визуализации данных",
+           "file": null
+          },
+          {
+           "id": "psy-m49-2",
+           "title": "Воспроизводимая подготовка и преобразование данных",
+           "file": null
+          },
+          {
+           "id": "psy-m49-3",
+           "title": "Вероятность: условная вероятность и формула Байеса",
+           "file": null
+          },
+          {
+           "id": "psy-m49-4",
+           "title": "Симуляция как инструмент статистического мышления",
+           "file": null
+          },
+          {
+           "id": "psy-m49-5",
+           "title": "Моделирование данных: подход сравнения моделей",
+           "file": null
+          },
+          {
+           "id": "psy-m49-6",
+           "title": "Линейная модель с одним предиктором: оценка и вывод",
+           "file": null
+          },
+          {
+           "id": "psy-m49-7",
+           "title": "Несколько предикторов: частные эффекты и мультиколлинеарность",
+           "file": null
+          },
+          {
+           "id": "psy-m49-8",
+           "title": "Категориальные предикторы, схемы кодирования и взаимодействия",
+           "file": null
+          },
+          {
+           "id": "psy-m49-9",
+           "title": "Контрасты и дисперсионный анализ в линейной модели",
+           "file": null
+          },
+          {
+           "id": "psy-m49-10",
+           "title": "Обобщённая линейная модель: функции связи и распределения",
+           "file": null
+          },
+          {
+           "id": "psy-m49-11",
+           "title": "Анализ мощности через симуляцию данных",
+           "file": null
+          },
+          {
+           "id": "psy-m49-12",
+           "title": "Нарушения допущений: последствия и способы исправления",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m50",
+         "number": 50,
+         "title": "Статистика для аспирантов II: смешанные модели, причинность и байесовский анализ",
+         "kind": "обязательная",
+         "basedOn": "Stanford (PSYCH 252), Harvard (PSY 1952), Berkeley (Psych 206)",
+         "description": "Продвинутые модели для зависимых данных, причинный вывод с помощью графов и полный байесовский анализ.",
+         "lessons": [
+          {
+           "id": "psy-m50-1",
+           "title": "Сравнение моделей: информационные критерии и кросс-валидация",
+           "file": null
+          },
+          {
+           "id": "psy-m50-2",
+           "title": "Смешанные модели со случайными интерсептами: углублённо",
+           "file": null
+          },
+          {
+           "id": "psy-m50-3",
+           "title": "Случайные наклоны: выбор структуры случайных эффектов",
+           "file": null
+          },
+          {
+           "id": "psy-m50-4",
+           "title": "Перекрёстные случайные эффекты: участники и стимулы",
+           "file": null
+          },
+          {
+           "id": "psy-m50-5",
+           "title": "Смешанные модели для лонгитюдных данных",
+           "file": null
+          },
+          {
+           "id": "psy-m50-6",
+           "title": "Причинный вывод: графы DAG и смешение",
+           "file": null
+          },
+          {
+           "id": "psy-m50-7",
+           "title": "Байесовский анализ: априорные и апостериорные распределения",
+           "file": null
+          },
+          {
+           "id": "psy-m50-8",
+           "title": "Байесовское оценивание методами MCMC",
+           "file": null
+          },
+          {
+           "id": "psy-m50-9",
+           "title": "Байесовское сравнение моделей",
+           "file": null
+          },
+          {
+           "id": "psy-m50-10",
+           "title": "Проверка допущений сложных моделей",
+           "file": null
+          },
+          {
+           "id": "psy-m50-11",
+           "title": "Отчётность о сложных моделях: что сообщать",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m51",
+         "number": 51,
+         "title": "Методы исследования, измерение и психометрика",
+         "kind": "обязательная",
+         "basedOn": "Stanford (PSYCH 251), APA (Discipline-Specific Knowledge, Category 4)",
+         "description": "Методология на уровне докторантуры: виды валидности исследований, теория измерения, разработка шкал, теория ответа на задание и метанаука.",
+         "lessons": [
+          {
+           "id": "psy-m51-1",
+           "title": "Исследовательские планы: экспериментальные, квазиэкспериментальные, корреляционные",
+           "file": null
+          },
+          {
+           "id": "psy-m51-2",
+           "title": "Валидность исследования: внутренняя, внешняя, конструктная, статистическая",
+           "file": null
+          },
+          {
+           "id": "psy-m51-3",
+           "title": "Теория измерения: что значит измерить психическое",
+           "file": null
+          },
+          {
+           "id": "psy-m51-4",
+           "title": "Надёжность и ошибка измерения в исследованиях",
+           "file": null
+          },
+          {
+           "id": "psy-m51-5",
+           "title": "Валидность методик: современное понимание",
+           "file": null
+          },
+          {
+           "id": "psy-m51-6",
+           "title": "Разработка шкал и анализ заданий",
+           "file": null
+          },
+          {
+           "id": "psy-m51-7",
+           "title": "Основы теории ответа на задание (IRT)",
+           "file": null
+          },
+          {
+           "id": "psy-m51-8",
+           "title": "Обобщаемость: стимулы, контексты и популяции",
+           "file": null
+          },
+          {
+           "id": "psy-m51-9",
+           "title": "Предрегистрация и зарегистрированные отчёты",
+           "file": null
+          },
+          {
+           "id": "psy-m51-10",
+           "title": "Репликационные проекты и их интерпретация",
+           "file": null
+          },
+          {
+           "id": "psy-m51-11",
+           "title": "Метаанализ: модели случайных эффектов и модераторы",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m52",
+         "number": 52,
+         "title": "Просеминар: познание и когнитивная нейронаука",
+         "kind": "обязательная",
+         "basedOn": "Stanford (PSYCH 202; PSYCH 205), Yale (PSYC 5000), Harvard (PSY 2020), Berkeley (Psych 210A/210B)",
+         "description": "Обзор ключевых теорий и дискуссий когнитивной науки на уровне докторантуры: от восприятия до управления поведением.",
+         "lessons": [
+          {
+           "id": "psy-m52-1",
+           "title": "История и подходы когнитивной науки",
+           "file": null
+          },
+          {
+           "id": "psy-m52-2",
+           "title": "Восприятие: ключевые теории и дискуссии",
+           "file": null
+          },
+          {
+           "id": "psy-m52-3",
+           "title": "Внимание: теории отбора и ресурсов",
+           "file": null
+          },
+          {
+           "id": "psy-m52-4",
+           "title": "Научение: от ассоциаций к моделям",
+           "file": null
+          },
+          {
+           "id": "psy-m52-5",
+           "title": "Системы памяти: классические и новые взгляды",
+           "file": null
+          },
+          {
+           "id": "psy-m52-6",
+           "title": "Язык и познание: центральные дискуссии",
+           "file": null
+          },
+          {
+           "id": "psy-m52-7",
+           "title": "Понятия и категоризация: теории репрезентации",
+           "file": null
+          },
+          {
+           "id": "psy-m52-8",
+           "title": "Рассуждение и принятие решений: современные модели",
+           "file": null
+          },
+          {
+           "id": "psy-m52-9",
+           "title": "Когнитивный контроль и исполнительные функции",
+           "file": null
+          },
+          {
+           "id": "psy-m52-10",
+           "title": "Нейронные основы познания: методы и открытия",
+           "file": null
+          },
+          {
+           "id": "psy-m52-11",
+           "title": "Вычислительные подходы к познанию",
+           "file": null
+          },
+          {
+           "id": "psy-m52-12",
+           "title": "Интеграция когнитивной психологии с другими областями",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m53",
+         "number": 53,
+         "title": "Просеминар: социальная психология, психология личности и аффективная наука",
+         "kind": "обязательная",
+         "basedOn": "Stanford (PSYCH 212; PSYCH 215; PSYCH 213), Yale (PSYC 5010), Harvard (PSY 2500), Berkeley (Psych 260A/260B)",
+         "description": "Обзор классических и современных исследований социального поведения, личности, эмоций и мотивации на уровне докторантуры.",
+         "lessons": [
+          {
+           "id": "psy-m53-1",
+           "title": "История и методы социальной психологии",
+           "file": null
+          },
+          {
+           "id": "psy-m53-2",
+           "title": "Атрибуция и социальное познание: ключевые работы",
+           "file": null
+          },
+          {
+           "id": "psy-m53-3",
+           "title": "Установки: структура, измерение и изменение",
+           "file": null
+          },
+          {
+           "id": "psy-m53-4",
+           "title": "Самость и идентичность: теории и данные",
+           "file": null
+          },
+          {
+           "id": "psy-m53-5",
+           "title": "Групповые процессы: классика и современность",
+           "file": null
+          },
+          {
+           "id": "psy-m53-6",
+           "title": "Предрассудки и дискриминация: современные теории",
+           "file": null
+          },
+          {
+           "id": "psy-m53-7",
+           "title": "Культура и психика: культурная психология",
+           "file": null
+          },
+          {
+           "id": "psy-m53-8",
+           "title": "Личность: черты и процессы",
+           "file": null
+          },
+          {
+           "id": "psy-m53-9",
+           "title": "Теории эмоций: современное состояние споров",
+           "file": null
+          },
+          {
+           "id": "psy-m53-10",
+           "title": "Регуляция эмоций: механизмы и индивидуальные различия",
+           "file": null
+          },
+          {
+           "id": "psy-m53-11",
+           "title": "Мотивация: теории и исследования",
+           "file": null
+          },
+          {
+           "id": "psy-m53-12",
+           "title": "Текущие споры и воспроизводимость в социальной психологии",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m54",
+         "number": 54,
+         "title": "Просеминар по психологии развития",
+         "kind": "обязательная",
+         "basedOn": "Stanford (PSYCH 211), Harvard (PSY 2170), Yale (PSYC 5010), Berkeley (Psych 240A/240B)",
+         "description": "Обзор ключевых теорий, методов и дискуссий психологии развития на протяжении всей жизни на уровне докторантуры.",
+         "lessons": [
+          {
+           "id": "psy-m54-1",
+           "title": "Теории развития: сравнительный анализ",
+           "file": null
+          },
+          {
+           "id": "psy-m54-2",
+           "title": "Природа, среда и их взаимодействие",
+           "file": null
+          },
+          {
+           "id": "psy-m54-3",
+           "title": "Познание у младенцев: ключевые дискуссии",
+           "file": null
+          },
+          {
+           "id": "psy-m54-4",
+           "title": "Развитие речи: конкурирующие теории",
+           "file": null
+          },
+          {
+           "id": "psy-m54-5",
+           "title": "Развитие понятий у детей",
+           "file": null
+          },
+          {
+           "id": "psy-m54-6",
+           "title": "Развитие социального познания",
+           "file": null
+          },
+          {
+           "id": "psy-m54-7",
+           "title": "Социальное и эмоциональное развитие ребёнка",
+           "file": null
+          },
+          {
+           "id": "psy-m54-8",
+           "title": "Подростковый возраст: теории и исследования",
+           "file": null
+          },
+          {
+           "id": "psy-m54-9",
+           "title": "Развитие на протяжении жизни и старение",
+           "file": null
+          },
+          {
+           "id": "psy-m54-10",
+           "title": "Методы психологии развития и лонгитюдные планы",
+           "file": null
+          },
+          {
+           "id": "psy-m54-11",
+           "title": "Развитие в разных культурах",
+           "file": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Курсы по выбору",
+       "modules": [
+        {
+         "id": "m55",
+         "number": 55,
+         "title": "Продвинутое статистическое моделирование: латентные переменные, структурные модели и машинное обучение",
+         "kind": "по выбору",
+         "basedOn": "Stanford (PSYCH 253; PSYCH 254A), Yale (PSYC 5180), Edinburgh (Applied Psychometrics)",
+         "description": "Анализ многомерных данных в поведенческих и нейронауках: регуляризация, модели скрытых переменных, кластеризация и прогнозирование.",
+         "lessons": [
+          {
+           "id": "psy-m55-1",
+           "title": "Регрессия и классификация как задачи прогнозирования",
+           "file": null
+          },
+          {
+           "id": "psy-m55-2",
+           "title": "Регуляризация: гребневая регрессия, лассо, эластичная сеть",
+           "file": null
+          },
+          {
+           "id": "psy-m55-3",
+           "title": "Иерархические модели в задачах прогнозирования",
+           "file": null
+          },
+          {
+           "id": "psy-m55-4",
+           "title": "Бутстреп и методы повторной выборки",
+           "file": null
+          },
+          {
+           "id": "psy-m55-5",
+           "title": "Теория обнаружения сигнала в анализе данных",
+           "file": null
+          },
+          {
+           "id": "psy-m55-6",
+           "title": "Модели измерения: от надёжности к латентным переменным",
+           "file": null
+          },
+          {
+           "id": "psy-m55-7",
+           "title": "Снижение размерности: метод главных компонент",
+           "file": null
+          },
+          {
+           "id": "psy-m55-8",
+           "title": "Эксплораторный факторный анализ и выбор моделей",
+           "file": null
+          },
+          {
+           "id": "psy-m55-9",
+           "title": "Структурные уравнения: спецификация, оценка и соответствие модели",
+           "file": null
+          },
+          {
+           "id": "psy-m55-10",
+           "title": "Кластерный анализ: поиск групп в данных",
+           "file": null
+          },
+          {
+           "id": "psy-m55-11",
+           "title": "Анализ репрезентационного сходства многомерных данных",
+           "file": null
+          },
+          {
+           "id": "psy-m55-12",
+           "title": "Кросс-валидация и оценка прогностической точности",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m56",
+         "number": 56,
+         "title": "Клиническая наука: психопатология, оценка и вмешательства",
+         "kind": "по выбору",
+         "basedOn": "Berkeley (Psych 230; Psych 233A/233B; Psych 237H; Psych 237E), Harvard (clinical track), APA (Profession-Wide Competencies), UCL (DClinPsy)",
+         "description": "Теоретическая часть клинической докторантуры: модели психопатологии, оценка взрослых и детей, научно обоснованная терапия и профессиональные компетенции.",
+         "lessons": [
+          {
+           "id": "psy-m56-1",
+           "title": "Клиническая наука и стандарты аккредитации APA",
+           "file": null
+          },
+          {
+           "id": "psy-m56-2",
+           "title": "Психопатология: классификация и объяснительные модели",
+           "file": null
+          },
+          {
+           "id": "psy-m56-3",
+           "title": "Психологическая оценка взрослых",
+           "file": null
+          },
+          {
+           "id": "psy-m56-4",
+           "title": "Психологическая оценка детей",
+           "file": null
+          },
+          {
+           "id": "psy-m56-5",
+           "title": "Введение в клинические методы и вмешательства",
+           "file": null
+          },
+          {
+           "id": "psy-m56-6",
+           "title": "Научно обоснованные методы терапии: критерии",
+           "file": null
+          },
+          {
+           "id": "psy-m56-7",
+           "title": "Планирование лечения на основе концептуализации",
+           "file": null
+          },
+          {
+           "id": "psy-m56-8",
+           "title": "Этические и правовые стандарты практики",
+           "file": null
+          },
+          {
+           "id": "psy-m56-9",
+           "title": "Индивидуальное и культурное разнообразие в практике",
+           "file": null
+          },
+          {
+           "id": "psy-m56-10",
+           "title": "Модели клинической супервизии",
+           "file": null
+          },
+          {
+           "id": "psy-m56-11",
+           "title": "Консультирование и межпрофессиональное взаимодействие",
+           "file": null
+          },
+          {
+           "id": "psy-m56-12",
+           "title": "Практикум, клиника и интернатура: как они устроены",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Исследование и диссертация",
+     "semesters": [
+      {
+       "title": "Путь к защите",
+       "modules": [
+        {
+         "id": "m57",
+         "number": 57,
+         "title": "Путь PhD: от первого проекта до защиты диссертации",
+         "kind": "обязательная",
+         "basedOn": "Stanford, Harvard, Yale, Berkeley (PhD requirements; clinical tracks), UCL (DClinPsy)",
+         "description": "Путеводитель по исследовательской части докторантуры: проекты первых лет, преподавание, квалификационные экзамены, диссертация и защита.",
+         "lessons": [
+          {
+           "id": "psy-m57-1",
+           "title": "Структура PhD по психологии: этапы за 5–6 лет",
+           "file": null
+          },
+          {
+           "id": "psy-m57-2",
+           "title": "Первый год: исследовательский проект от заявки до доклада",
+           "file": null
+          },
+          {
+           "id": "psy-m57-3",
+           "title": "Второй год: проект, постер и магистерская степень",
+           "file": null
+          },
+          {
+           "id": "psy-m57-4",
+           "title": "Преподавание: работа ассистентом и курсы по преподаванию",
+           "file": null
+          },
+          {
+           "id": "psy-m57-5",
+           "title": "Квалификационные экзамены и допуск к диссертации",
+           "file": null
+          },
+          {
+           "id": "psy-m57-6",
+           "title": "Диссертационный комитет и ежегодные отчёты",
+           "file": null
+          },
+          {
+           "id": "psy-m57-7",
+           "title": "Проспект диссертации: исследовательский план",
+           "file": null
+          },
+          {
+           "id": "psy-m57-8",
+           "title": "Написание диссертации: классический формат или три статьи",
+           "file": null
+          },
+          {
+           "id": "psy-m57-9",
+           "title": "Устная защита и сдача диссертации",
+           "file": null
+          },
+          {
+           "id": "psy-m57-10",
+           "title": "Клинический трек: практикум, оценки, интернатура",
+           "file": null
+          },
+          {
+           "id": "psy-m57-11",
+           "title": "Британская модель: клиническая докторантура DClinPsy",
+           "file": null
+          }
+         ]
         }
        ]
       }
