@@ -69,6 +69,10 @@ h2{font-size:15px;margin:18px 4px 8px;color:var(--muted);font-weight:600}
 .item.sub{padding:9px 0 9px 10px;border-top:1px dashed var(--line)}
 .todaytot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
 .todaytot .big2{font-size:28px;font-weight:800;color:var(--accent);letter-spacing:-.02em}
+.demo .inrow input{font-size:22px}
+.demobtn{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);color:#e5484d;font-size:16px;font-weight:700;padding:13px;margin-top:12px}
+.demobtn:disabled{opacity:.45}
+.item .m.neg{color:#e5484d}
 .todaytot .meta{font-size:12px;color:var(--muted);text-align:right}
 </style>
 </head>
@@ -94,6 +98,15 @@ h2{font-size:15px;margin:18px 4px 8px;color:var(--muted);font-weight:600}
     <button class="save" id="save" disabled>Add table</button>
   </div>
 
+  <div class="card demo">
+    <label for="demo">Demotivation (deducted from pay)</label>
+    <div class="inrow"><input id="demo" inputmode="numeric" placeholder="0" autocomplete="off"><span>₸</span></div>
+    <div style="height:10px"></div>
+    <label for="demoWhy">Reason (optional)</label>
+    <div class="inrow"><input id="demoWhy" placeholder="e.g. late" autocomplete="off" maxlength="40"></div>
+    <button class="demobtn" id="demoSave" disabled>− Add demotivation</button>
+  </div>
+
   <h2 id="dayTitle">Today</h2>
   <div class="card">
     <div class="todaytot"><div class="big2" id="dTotal">0 ₸</div><div class="meta" id="dMeta">0 tables</div></div>
@@ -112,7 +125,7 @@ h2{font-size:15px;margin:18px 4px 8px;color:var(--muted);font-weight:600}
   <h2>History by day</h2>
   <div class="card" id="list"></div>
 
-  <div class="formula">Formula for each table: (bill − 10%) × 6.5% = bill × 0.0585</div>
+  <div class="formula">Formula for each table: (bill − 10%) × 6.5% = bill × 0.0585<br>Demotivations are subtracted from the day and month totals</div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -126,6 +139,9 @@ h2{font-size:15px;margin:18px 4px 8px;color:var(--muted);font-weight:600}
   var items = load();
 
   function earn(n){ return n * 0.9 * 0.065; }
+  function val(x){ return x.demo ? -x.demo : earn(x.sales); }
+  function isTable(x){ return !x.demo && x.table !== undefined; }
+  function fmtS(n){ return (n < 0 ? '− ' : '') + fmt(Math.abs(n)); }
   function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸'; }
   function pad(n){ return n < 10 ? '0' + n : '' + n; }
   function today(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
@@ -149,6 +165,8 @@ h2{font-size:15px;margin:18px 4px 8px;color:var(--muted);font-weight:600}
   }
 
   function row(x, cls){
+    if (x.demo) return '<div class="item' + (cls||'') + '"><div class="d"><div class="d1">Demotivation</div><div class="d2">' + (x.why ? esc(x.why) + ' · ' : '') + hm(x.t) + '</div></div>'
+      + '<div class="m neg">− ' + fmt(x.demo) + '</div><button class="del" data-t="' + x.t + '">✕</button></div>';
     return '<div class="item' + (cls||'') + '"><div class="d"><div class="d1">' + label(x) + '</div><div class="d2">Bill ' + fmt(x.sales) + ' · ' + hm(x.t) + '</div></div>'
       + '<div class="m">' + fmt(earn(x.sales)) + '</div><button class="del" data-t="' + x.t + '">✕</button></div>';
   }
@@ -156,32 +174,32 @@ h2{font-size:15px;margin:18px 4px 8px;color:var(--muted);font-weight:600}
   function render(){
     items.sort(function(a,b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : b.t - a.t; });
     var day = $('date').value || today(), ym = today().slice(0,7);
-    var mT = 0, mTT = 0, mC = 0, aT = 0, best = null, dT = 0, dS = 0, dHtml = '', dC = 0, days = {}, order = [];
+    var mT = 0, mTT = 0, mC = 0, mD = 0, aT = 0, best = null, dT = 0, dS = 0, dD = 0, dHtml = '', dC = 0, days = {}, order = [];
     items.forEach(function(x){
-      var e = earn(x.sales);
+      var e = val(x);
       aT += e;
-      if (x.date.slice(0,7) === ym){ mT += e; if (x.table !== undefined){ mTT += e; mC++; } }
-      if (x.table !== undefined && (!best || e > best.e)) best = { e: e, x: x };
-      if (x.date === day){ dT += e; dS += x.sales; dC++; dHtml += row(x); }
+      if (x.date.slice(0,7) === ym){ mT += e; if (x.demo) mD += x.demo; if (isTable(x)){ mTT += e; mC++; } }
+      if (isTable(x) && (!best || e > best.e)) best = { e: e, x: x };
+      if (x.date === day){ dT += e; if (x.demo) dD += x.demo; else { dS += x.sales; dC++; } dHtml += row(x); }
       if (!days[x.date]){ days[x.date] = []; order.push(x.date); }
       days[x.date].push(x);
     });
     $('dayTitle').textContent = day === today() ? 'Today' : nice(day);
-    $('dTotal').textContent = fmt(dT);
-    $('dMeta').innerHTML = plural(dC) + '<br>bills ' + fmt(dS);
+    $('dTotal').textContent = fmtS(dT);
+    $('dMeta').innerHTML = plural(dC) + '<br>bills ' + fmt(dS) + (dD ? '<br><span style="color:#e5484d">demotivation − ' + fmt(dD) + '</span>' : '');
     $('dayList').innerHTML = dHtml || '<div class="empty">No tables yet. Enter a bill and tap “Add table”.</div>';
-    $('mTotal').textContent = fmt(mT); $('mCount').textContent = plural(mC);
+    $('mTotal').textContent = fmtS(mT); $('mCount').textContent = plural(mC) + (mD ? ' · − ' + fmt(mD) : '');
     $('avg').textContent = fmt(mC ? mTT / mC : 0);
-    $('aTotal').textContent = fmt(aT); $('aCount').textContent = plural(items.filter(function(x){ return x.table !== undefined; }).length);
+    $('aTotal').textContent = fmtS(aT); $('aCount').textContent = plural(items.filter(isTable).length);
     $('best').textContent = best ? fmt(best.e) : '0 ₸';
     $('bestD').textContent = best ? (best.x.table ? 'Table ' + best.x.table + ' · ' : '') + nice(best.x.date) : '—';
 
     if (!items.length){ $('list').innerHTML = '<div class="empty">Nothing saved yet.</div>'; return; }
     var html = '';
     order.forEach(function(d){
-      var arr = days[d], tot = 0, bills = 0;
-      arr.forEach(function(x){ tot += earn(x.sales); bills += x.sales; });
-      html += '<div class="dayhead"><div><div class="dh1">' + nice(d) + '</div><div class="dh2">' + plural(arr.length) + ' · bills ' + fmt(bills) + '</div></div><div class="dh3">' + fmt(tot) + '</div></div>';
+      var arr = days[d], tot = 0, bills = 0, nt = 0;
+      arr.forEach(function(x){ tot += val(x); if (!x.demo){ bills += x.sales; nt++; } });
+      html += '<div class="dayhead"><div><div class="dh1">' + nice(d) + '</div><div class="dh2">' + plural(nt) + ' · bills ' + fmt(bills) + '</div></div><div class="dh3">' + fmtS(tot) + '</div></div>';
       arr.forEach(function(x){ html += row(x, ' sub'); });
     });
     $('list').innerHTML = html;
@@ -199,6 +217,14 @@ h2{font-size:15px;margin:18px 4px 8px;color:var(--muted);font-weight:600}
     toast((($('table').value.trim()) ? 'Table ' + $('table').value.trim() + ': +' : '+') + fmt(earn(n)));
     $('sales').value = ''; $('table').value = ''; update(); render();
     $('table').focus();
+  });
+  function demoN(){ return parseInt($('demo').value.replace(/\D/g,'') || '0', 10); }
+  $('demo').addEventListener('input', function(){ var n = demoN(); this.value = n ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : ''; $('demoSave').disabled = !n; });
+  $('demoSave').addEventListener('click', function(){
+    var n = demoN(); if (!n) return;
+    items.push({ t: Date.now(), date: $('date').value || today(), demo: n, why: $('demoWhy').value.trim() });
+    store(items); toast('Demotivation: − ' + fmt(n));
+    $('demo').value = ''; $('demoWhy').value = ''; $('demoSave').disabled = true; render();
   });
   function onDel(ev){
     var b = ev.target;
