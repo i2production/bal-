@@ -29,57 +29,57 @@
           {
            "id": "ai-m1-1",
            "title": "Логика высказываний и логика предикатов",
-           "file": null
+           "file": "lessons/ai-m1-1.json"
           },
           {
            "id": "ai-m1-2",
            "title": "Методы доказательства: прямое, от противного, контрапозиция",
-           "file": null
+           "file": "lessons/ai-m1-2.json"
           },
           {
            "id": "ai-m1-3",
            "title": "Математическая индукция и сильная индукция",
-           "file": null
+           "file": "lessons/ai-m1-3.json"
           },
           {
            "id": "ai-m1-4",
            "title": "Множества, функции и отношения",
-           "file": null
+           "file": "lessons/ai-m1-4.json"
           },
           {
            "id": "ai-m1-5",
            "title": "Отношения эквивалентности и частичные порядки",
-           "file": null
+           "file": "lessons/ai-m1-5.json"
           },
           {
            "id": "ai-m1-6",
            "title": "Комбинаторика: перестановки, сочетания, принцип Дирихле",
-           "file": null
+           "file": "lessons/ai-m1-6.json"
           },
           {
            "id": "ai-m1-7",
            "title": "Основы теории чисел: делимость и модульная арифметика",
-           "file": null
+           "file": "lessons/ai-m1-7.json"
           },
           {
            "id": "ai-m1-8",
            "title": "Графы и деревья: определения и доказательства",
-           "file": null
+           "file": "lessons/ai-m1-8.json"
           },
           {
            "id": "ai-m1-9",
            "title": "Рекуррентные соотношения и асимптотические обозначения",
-           "file": null
+           "file": "lessons/ai-m1-9.json"
           },
           {
            "id": "ai-m1-10",
            "title": "Конечные автоматы и регулярные языки: введение",
-           "file": null
+           "file": "lessons/ai-m1-10.json"
           },
           {
            "id": "ai-m1-11",
            "title": "Счётность и диагональный метод Кантора",
-           "file": null
+           "file": "lessons/ai-m1-11.json"
           }
          ]
         },
