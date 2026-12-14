@@ -1,15 +1,16 @@
 {
  "courses": [
-  "criminology",
   "psychology",
-  "anthropology"
+  "criminology",
+  "anthropology",
+  "chemistry",
+  "business"
  ],
  "comingSoon": [
   "Математика",
   "Физика",
   "Экономика",
   "Философия",
-  "Социология",
-  "Информатика"
+  "Социология"
  ]
 }

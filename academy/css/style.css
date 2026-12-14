@@ -332,3 +332,5 @@ mark { background: rgba(255, 200, 0, .35); color: inherit; border-radius: 3px; p
 .year.open > .year-head:after { content: "\2212"; }
 .year-body { display: none; padding: 4px 0 0; }
 .year.open > .year-body { display: block; }
+
+.chip-link { color: var(--text); border-left: 4px solid var(--accent); background: var(--surface); border-top:1px solid var(--border); border-right:1px solid var(--border); border-bottom:1px solid var(--border); padding: 8px 12px; font-size: .9rem; }

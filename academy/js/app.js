@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2';               // увеличьте, чтобы телефоны скачали свежие JSON
+  var VERSION = '3';               // увеличьте, чтобы телефоны скачали свежие JSON
   var STORE_KEY = 'academy.v1';
   var DAY = 86400000;
   var REVIEW_STEPS = [1, 3, 7];    // через сколько дней возвращается вопрос с ошибкой
@@ -77,7 +77,7 @@
 
   /* ---------------- сохранённый прогресс ---------------- */
   function defaultState() {
-    return { completed: {}, bookmarks: {}, reflections: {}, quiz: {}, scores: [], review: {}, last: null,
+    return { completed: {}, bookmarks: {}, reflections: {}, quiz: {}, scores: [], review: {}, last: null, placement: {},
              settings: { theme: 'auto', size: 'm' } };
   }
   function fixState() {
@@ -186,7 +186,7 @@
 
   /* ---------------- маршрутизация ---------------- */
   function setTab(page) {
-    var map = { '': 'home', c: 'home', l: 'home', t: 'home', g: 'home', scores: 'home', search: 'search', review: 'review', saved: 'saved', settings: 'settings' };
+    var map = { '': 'home', p: 'home', c: 'home', l: 'home', t: 'home', g: 'home', scores: 'home', search: 'search', review: 'review', saved: 'saved', settings: 'settings' };
     var tab = map[page] || 'home';
     var links = document.querySelectorAll('#tabbar a');
     for (var i = 0; i < links.length; i++) links[i].className = links[i].getAttribute('data-tab') === tab ? 'active' : '';
@@ -202,6 +202,7 @@
     try {
       if (page === '') renderHome();
       else if (page === 'c' && COURSES[p[1]]) renderCourse(p[1]);
+      else if (page === 'p' && COURSES[p[1]]) renderPlacement(p[1]);
       else if (page === 'l' && LESSONS[p[1]]) renderLesson(p[1], p[2] === 'resume');
       else if (page === 't' && MODULES[p[1] + '/' + p[2]]) renderTest(p[1], p[2]);
       else if (page === 'g' && COURSES[p[1]]) renderGlossary(p[1]);
@@ -261,7 +262,9 @@
       h += '<div class="card soon-card"><h3>Скоро новые предметы</h3><div class="chips">' +
         COMING.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div></div>';
     }
-    h += '</div><p class="btn-row"><a class="btn" href="#/scores">История оценок</a><a class="btn" href="#/saved">Закладки</a></p>';
+    h += '</div><h2 class="section-title">Входные тесты</h2><p class="muted small">30 вопросов по всей программе: покажут сильные и слабые стороны и подскажут, с чего начать.</p><div class="chips">' +
+      COURSE_IDS.map(function (id) { var c = COURSES[id], r = S.placement[id]; return '<a class="chip chip-link" style="--accent:' + c.color + '" href="#/p/' + id + '">' + esc(c.title) + (r ? ' · ' + pct(r.score, r.total) + '%' : '') + '</a>'; }).join('') + '</div>';
+    h += '<p class="btn-row"><a class="btn" href="#/scores">История оценок</a><a class="btn" href="#/saved">Закладки</a></p>';
     render(h);
   }
 
@@ -277,7 +280,8 @@
       ' &middot; уже написано: ' + st.avail + '</p>' +
       '<div class="btn-row">' +
       (next ? '<a class="btn btn-primary" href="#/l/' + next + '">' + (st.done ? 'Следующий урок' : 'Начать обучение') + '</a>' : '') +
-      '<a class="btn" href="#/g/' + id + '">Глоссарий</a><a class="btn" href="#/scores/' + id + '">Оценки</a></div></header>';
+      '<a class="btn" href="#/p/' + id + '">Входной тест</a><a class="btn" href="#/g/' + id + '">Глоссарий</a><a class="btn" href="#/scores/' + id + '">Оценки</a></div>' +
+      (S.placement[id] ? '<p class="muted small" style="margin:4px 0 0">Входной тест: ' + pct(S.placement[id].score, S.placement[id].total) + '% (' + dateStr(S.placement[id].date) + ')</p>' : '') + '</header>';
 
     levelsOf(c).forEach(function (lv, li) {
       if (lv.title) {
@@ -466,6 +470,7 @@
         '<p class="muted small" style="margin:6px 0 0">' + (sc === total ? 'Отлично — все ответы верны.' : 'Вопросы с ошибками добавлены в «Повтор».') + '</p>' +
         '<div class="btn-row"><button class="btn" data-action="retry">Пройти ещё раз</button></div></div>';
     }
+    if (quiz.extra.placement && quiz.submitted) h = placementReport() + h;
     box.innerHTML = h;
   }
   function countAnswered() { var n = 0; for (var i = 0; i < quiz.questions.length; i++) if (quiz.answers[i] != null) n++; return n; }
@@ -493,10 +498,11 @@
     } else {
       quiz.questions.forEach(function (q, i) { if (quiz.answers[i] !== q.answer) addReview(qid(i), q, quiz.courseId, q._lesson || null); });
       S.scores.push({ type: 'test', course: quiz.courseId, id: quiz.extra.moduleId, title: quiz.extra.title, score: sc, total: total, date: Date.now() });
+      if (quiz.extra.placement) S.placement[quiz.courseId] = { score: sc, total: total, date: Date.now(), areas: placementAreas() };
     }
     save();
   }
-  function copyQ(q) { return { q: q.q, options: q.options, answer: q.answer }; }
+  function copyQ(q) { return { q: q.q, options: q.options, answer: q.answer, area: q.area, level: q.level }; }
 
   function renderTest(courseId, moduleId) {
     var c = COURSES[courseId], m = MODULES[courseId + '/' + moduleId];
@@ -529,6 +535,51 @@
       render(h + '<div id="quiz-box"></div>', c.color);
       startQuiz(courseId + '/' + moduleId, courseId, qs, 'test', { moduleId: moduleId, title: title });
     }, showError);
+  }
+
+
+  /* ---------------- входной тест ---------------- */
+  function placementAreas() {
+    var areas = {};
+    quiz.questions.forEach(function (q, i) {
+      var k = q.area || 'Общее';
+      if (!areas[k]) areas[k] = { ok: 0, n: 0 };
+      areas[k].n++; if (quiz.answers[i] === q.answer) areas[k].ok++;
+    });
+    return areas;
+  }
+  function placementReport() {
+    var areas = placementAreas(), lv = { 1: [0, 0], 2: [0, 0], 3: [0, 0] };
+    quiz.questions.forEach(function (q, i) { var l = lv[q.level || 1]; l[1]++; if (quiz.answers[i] === q.answer) l[0]++; });
+    var p1 = pct(lv[1][0], lv[1][1]), p2 = pct(lv[2][0], lv[2][1]), p3 = pct(lv[3][0], lv[3][1]), rec;
+    if (p1 < 60) rec = 'Начните с 1 курса бакалавриата: база пока не закреплена.';
+    else if (p2 < 60) rec = 'Базу вы знаете. Повторите 1–2 курс быстро и уделите основное время 2–3 курсу.';
+    else if (p3 < 60) rec = 'Сильный уровень бакалавриата. Можно переходить к старшим курсам и магистратуре.';
+    else rec = 'Очень высокий уровень. Переходите к магистратуре и курсам PhD.';
+    var keys = Object.keys(areas).sort(function (a, b) { return areas[a].ok / areas[a].n - areas[b].ok / areas[b].n; });
+    return '<div class="result"><p class="eyebrow">Результат входного теста</p>' +
+      '<p style="margin:4px 0">Базовый уровень: <b>' + p1 + '%</b> &middot; продвинутый: <b>' + p2 + '%</b> &middot; магистратура/PhD: <b>' + p3 + '%</b></p>' +
+      '<p style="margin:8px 0 0"><b>Рекомендация:</b> ' + rec + '</p></div>' +
+      '<div class="box"><h2>По областям</h2><p class="muted small">Сначала самые слабые — с них стоит начать.</p>' +
+      keys.map(function (k) { var a = areas[k], v = pct(a.ok, a.n);
+        return '<div style="margin:10px 0"><div class="score-row"><span class="pct" style="font-size:1rem">' + a.ok + '/' + a.n + '</span>' + esc(k) + '</div>' +
+          '<div class="progress" style="margin-top:4px"><span style="width:' + v + '%;' + (v < 50 ? 'background:var(--bad)' : '') + '"></span></div></div>'; }).join('') + '</div>';
+  }
+  function renderPlacement(courseId) {
+    var c = COURSES[courseId];
+    render('<div class="loading">Готовим тест…</div>', c.color);
+    getJSON('data/' + courseId + '/tests/placement.json').then(function (t) {
+      var qs = (t.questions || []).map(function (q, i) { var x = copyQ(q); x._qid = courseId + '/placement#' + i; return x; });
+      var last = S.placement[courseId];
+      var h = crumbs([['Главная', '#/'], [c.title, '#/c/' + courseId], ['Входной тест']]) +
+        '<header class="page-head"><p class="eyebrow">' + esc(c.code) + ' &middot; ' + nWord(qs.length, 'вопрос', 'вопроса', 'вопросов') + '</p><h1>' + esc(t.title || 'Входной тест') + '</h1>' +
+        '<p class="lead">' + esc(t.intro || '') + '</p><p class="muted small">Ответьте на все вопросы, затем нажмите «Завершить тест». Если не знаете ответа — выберите наиболее вероятный, так результат будет честнее.' +
+        (last ? ' Прошлый результат: ' + pct(last.score, last.total) + '% (' + dateStr(last.date) + ').' : '') + '</p></header>';
+      render(h + '<div id="quiz-box"></div>', c.color);
+      startQuiz(courseId + '/placement', courseId, qs, 'test', { moduleId: 'placement', title: t.title || 'Входной тест', placement: true });
+    }, function () {
+      render(crumbs([['Главная', '#/'], [c.title, '#/c/' + courseId], ['Входной тест']]) + '<p class="empty">Входной тест для этого предмета скоро появится.</p>', c.color);
+    });
   }
 
   /* ---------------- повтор ---------------- */
