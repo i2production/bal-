@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '3';               // увеличьте, чтобы телефоны скачали свежие JSON
+  var VERSION = '4';               // увеличьте, чтобы телефоны скачали свежие JSON
   var STORE_KEY = 'academy.v1';
   var DAY = 86400000;
   var REVIEW_STEPS = [1, 3, 7];    // через сколько дней возвращается вопрос с ошибкой
@@ -63,7 +63,8 @@
     if (cache[url]) return Promise.resolve(cache[url]);
     return new Promise(function (resolve, reject) {
       var x = new XMLHttpRequest();
-      x.open('GET', url + (url.indexOf('?') < 0 ? '?' : '&') + 'v=' + VERSION, true);
+      var fresh = /courses\.json$|course\.json$/.test(url) ? '&t=' + Date.now() : '';
+      x.open('GET', url + (url.indexOf('?') < 0 ? '?' : '&') + 'v=' + VERSION + fresh, true);
       x.onreadystatechange = function () {
         if (x.readyState !== 4) return;
         if ((x.status >= 200 && x.status < 300) || (x.status === 0 && x.responseText)) {
