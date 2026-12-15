@@ -15,3 +15,7 @@
 ## Academy
 
 Университетские курсы: криминология, психология, антропология (уроки на английском): https://i2production.github.io/bal-/academy/
+
+## Daily Quest
+
+Ежедневные задачи, привычки, деньги и время: https://i2production.github.io/bal-/daily-quest/
