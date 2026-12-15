@@ -281,7 +281,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .task.tr .tm{font-size:13px;color:var(--mute);opacity:1}
 .task.tr.done{background:#0c0c0e}.task.tr.done .tn{color:var(--mute);text-decoration:line-through}
 .tpPct{font-size:34px;font-weight:800;color:var(--gold);line-height:1}
-#quick.show{grid-template-columns:minmax(0,1fr) auto}#erows .erow{grid-template-columns:minmax(0,1fr) auto}
+#quick.show{grid-template-columns:minmax(0,1fr) auto}#erows .erow{grid-template-columns:minmax(0,1fr) auto auto}#erows .x.on{color:var(--accent,#c6f432);border-color:currentColor}
 .tmclk{font-size:clamp(44px,13vw,60px);font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:#55555f;margin:10px 0 2px;line-height:1.1}.tmclk.on{color:var(--gold)}
 #tmNowTxt{text-align:center;overflow-wrap:anywhere}
 .tmgo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px}.tmgo button{min-width:84px}
@@ -373,11 +373,11 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   <div class="sect">
     <div class="hh"><div><div class="hk">To do</div><h2 class="big">Today's list</h2></div><div class="row"><button class="pill" id="editBtn">Edit</button><button class="plus" id="addBtn" aria-label="Add a task" aria-expanded="false">+</button></div></div>
     <div class="list" id="list"></div>
-    <form class="quick" id="quick"><input id="qName" placeholder="Add a task for today" maxlength="80" aria-label="New task"><button class="go" type="submit">Add</button></form>
+    <form class="quick" id="quick"><input id="qName" placeholder="Add a task for today" maxlength="80" aria-label="New task"><button class="go" type="submit">Add</button><label class="small" style="grid-column:1/-1;display:flex;gap:8px;align-items:center"><input type="checkbox" id="qDaily"> Repeat every day</label></form>
     <div class="edit" id="edit">
       <div id="erows"></div>
       <div class="row"><button id="addRow">+ Add task</button><button class="go" id="saveTpl">Save</button><button id="cancelEdit">Cancel</button></div>
-      <p class="small" style="margin:10px 0 0">Changes apply to today only. Every new day starts with an empty route. Study time from the timer and hours in My 24 hours counts toward your hours goal.</p>
+      <p class="small" style="margin:10px 0 0">Tap ↻ to make a task repeat every day. Tasks marked Daily appear on every new day; deleting one here removes it from future days too. Other tasks apply to today only. Study time from the timer and hours in My 24 hours counts toward your hours goal.</p>
     </div>
   </div>
 
@@ -546,7 +546,9 @@ const pctOf=d=>{if(!d||!d.tasks.length)return 0;return Math.round(d.tasks.filter
 const taskMin=d=>d&&d.tasks?d.tasks.reduce((s,x)=>s+(x.done?+x.m||0:0),0)+(+d.xmin||0):0;
 const doneMin=k=>{if(k&&typeof k==="object")k=k.date;if(!k)return 0;return Math.max(taskMin(days[k]),studyMin(k))};
 const allK=()=>[...new Set([...Object.keys(days),...Object.keys(tdays)])];
-const newDay=()=>({updated:0,date:today,tasks:[],fired:[]});
+const dailyTasks=()=>((typeof tpl!=="undefined"&&tpl.daily)||[]).map((x,i)=>({id:"d"+Date.now().toString(36)+i,t:x.t,m:+x.m||0,r:true,done:false}));
+const newDay=()=>({updated:0,date:today,tasks:dailyTasks(),fired:[]});
+function applyDaily(d){if(d&&!d.updated&&!(d.tasks||[]).length){d.tasks=dailyTasks()}}
 
 /* ---------- scene ---------- */
 const trail=$("#trail"),trailDone=$("#trailDone"),LEN=(()=>{try{return trail.getTotalLength()||600}catch(_){return 600}})();
@@ -658,20 +660,21 @@ $("#winClose").addEventListener("click",()=>$("#win").classList.remove("show"));
 $("#win").addEventListener("click",e=>{if(e.target.id==="win")$("#win").classList.remove("show")});
 addEventListener("keydown",e=>{if(e.key==="Escape")$("#win").classList.remove("show")});
 $("#soundBtn").addEventListener("click",()=>{sound=!sound;try{localStorage.setItem("dq-sound",sound?"on":"off")}catch(_){}render();if(sound)tone(880,0,.15)});
-function renderEdit(){$("#erows").innerHTML=edits.map((x,i)=>`<div class="erow"><input data-i="${i}" data-k="t" value="${esc(x.t)}" placeholder="Task" maxlength="80" aria-label="Task name"><button class="x" data-del="${i}" aria-label="Delete task">Delete</button></div>`).join("")||`<p class="small">No tasks. Add one below.</p>`}
-$("#editBtn").addEventListener("click",()=>{editing=!editing;edits=(day?day.tasks:[]).map(x=>({id:x.id,t:x.t,m:x.m}));renderEdit();$("#edit").classList.toggle("show",editing)});
+function renderEdit(){$("#erows").innerHTML=edits.map((x,i)=>`<div class="erow"><input data-i="${i}" data-k="t" value="${esc(x.t)}" placeholder="Task" maxlength="80" aria-label="Task name"><button class="x${x.r?" on":""}" data-rep="${i}" aria-pressed="${!!x.r}" aria-label="Repeat every day">${x.r?"↻ Daily":"↻ Once"}</button><button class="x" data-del="${i}" aria-label="Delete task">Delete</button></div>`).join("")||`<p class="small">No tasks. Add one below.</p>`}
+$("#editBtn").addEventListener("click",()=>{editing=!editing;edits=(day?day.tasks:[]).map(x=>({id:x.id,t:x.t,m:x.m,r:!!x.r}));renderEdit();$("#edit").classList.toggle("show",editing)});
 $("#cancelEdit").addEventListener("click",()=>{editing=false;$("#edit").classList.remove("show")});
 $("#erows").addEventListener("input",e=>{const i=e.target.dataset.i;if(i==null)return;edits[i][e.target.dataset.k]=e.target.dataset.k==="m"?Math.max(0,Math.min(600,+e.target.value||0)):e.target.value});
-$("#erows").addEventListener("click",e=>{const d=e.target.dataset.del;if(d!=null){edits.splice(+d,1);renderEdit()}});
-$("#addRow").addEventListener("click",()=>{edits.push({id:"t"+Date.now().toString(36),t:"",m:0});renderEdit();const ins=$("#erows").querySelectorAll('input[data-k="t"]');ins[ins.length-1]?.focus()});
+$("#erows").addEventListener("click",e=>{const rp=e.target.dataset.rep;if(rp!=null){edits[+rp].r=!edits[+rp].r;renderEdit();return}const d=e.target.dataset.del;if(d!=null){edits.splice(+d,1);renderEdit()}});
+$("#addRow").addEventListener("click",()=>{edits.push({id:"t"+Date.now().toString(36),t:"",m:0,r:false});renderEdit();const ins=$("#erows").querySelectorAll('input[data-k="t"]');ins[ins.length-1]?.focus()});
 $("#saveTpl").addEventListener("click",()=>{
- const clean=edits.filter(x=>String(x.t).trim()).map(x=>({id:x.id,t:String(x.t).trim().slice(0,80),m:+x.m||0}));
+ const clean=edits.filter(x=>String(x.t).trim()).map(x=>({id:x.id,t:String(x.t).trim().slice(0,80),m:+x.m||0,r:!!x.r}));
  const old=day?Object.fromEntries(day.tasks.map(x=>[x.id,x.done])):{};
  day={...(day||newDay()),tasks:clean.map(x=>({...x,done:!!old[x.id]}))};
  const p=pctOf(day);day.fired=[30,50,100].filter(g=>p>=g||(day.fired||[]).includes(g));
+ tpl.daily=clean.filter(x=>x.r).map(x=>({t:x.t,m:x.m}));saveTpl();
  days[today]=day;editing=false;$("#edit").classList.remove("show");render();saveDay()});
 $("#quick").addEventListener("submit",e=>{e.preventDefault();const t=$("#qName").value.trim();if(!t){$("#qName").focus();return}
- if(!day)day=newDay();const before=pctOf(day);day.tasks.push({id:"t"+Date.now().toString(36),t:t.slice(0,80),m:0,done:false});
+ if(!day)day=newDay();const before=pctOf(day);const rd=$("#qDaily").checked;day.tasks.push({id:"t"+Date.now().toString(36),t:t.slice(0,80),m:0,r:rd,done:false});if(rd){tpl.daily=(tpl.daily||[]).filter(x=>x.t!==t.slice(0,80)).concat([{t:t.slice(0,80),m:0}]);saveTpl()}
  const p=pctOf(day);day.fired=(day.fired||[]).filter(g=>p>=g);days[today]=day;$("#qName").value="";render();saveDay();$("#qName").focus()});
 $("#addBtn").addEventListener("click",()=>{const f=$("#quick"),on=!f.classList.contains("show");f.classList.toggle("show",on);$("#addBtn").setAttribute("aria-expanded",on);$("#addBtn").textContent=on?"×":"+";if(on)$("#qName").focus()});
 $("#list").addEventListener("click",e=>{if(!e.target.closest("#repBtn"))return;const pk=prevKey();if(!pk)return;day={...(day||newDay()),tasks:days[pk].tasks.map((x,i)=>({id:"t"+Date.now().toString(36)+i,t:x.t,m:0,done:false})),fired:[]};days[today]=day;render();saveDay();toast(`List copied: ${day.tasks.length} tasks`);tone(880,0,.12,.07,"sine")});
@@ -1137,7 +1140,7 @@ function gSubscribe(){for(const id in SEC){db.collection(SEC[id].coll).onSnapsho
   gData[id]=nx;updCounts();if(curView===id&&!$("#sheet").classList.contains("show")&&document.activeElement?.id!=="gQ")genRender(id)},()=>{})}}
 
 {const h=location.hash.slice(1);showView(h||"today")}
-setInterval(()=>{const k=key(new Date());if(k!==today){today=k;day=days[today]||newDay();days[today]=day}render()},30000);
+setInterval(()=>{const k=key(new Date());if(k!==today){today=k;day=days[today]||newDay();applyDaily(day);days[today]=day}render()},30000);
 
 day=newDay();days[today]=day;render();
 (async()=>{
@@ -1145,7 +1148,7 @@ day=newDay();days[today]=day;render();
  try{db=await claude.use("db")}catch(_){db=null}
  if(!db){clearTimeout(conT);status("Storage isn't available here, so progress isn't saved.");return}
  let gotTpl=false,gotDays=false;
- const ready=()=>{if(!(gotTpl&&gotDays))return;clearTimeout(conT);if(!days[today]||!days[today].tasks){day=newDay();days[today]=day}else day=days[today];render();status("Ready")};
+ const ready=()=>{if(!(gotTpl&&gotDays))return;clearTimeout(conT);if(!days[today]||!days[today].tasks){day=newDay();days[today]=day}else day=days[today];applyDaily(day);render();status("Ready")};
  db.collection("money").onSnapshot(sn=>{const next={};for(const d of sn.docs||[]){try{const v=JSON.parse(JSON.stringify(d.data()));if(v&&Array.isArray(v.entries))next[d.id]=v}catch(_){}}
   for(const mk in months){if(mPending[mk]||(next[mk]&&(+next[mk].updated||0)<(+months[mk].updated||0))||(!next[mk]&&months[mk].entries.length))next[mk]=months[mk]}months=next;if(!$("#vMoney").hidden)renderMoney()},()=>{});
  db.doc("plan/progress").onSnapshot(sn=>{if(sn.exists&&!pPending){try{const v=JSON.parse(JSON.stringify(sn.data()));if((+v.updated||0)>=(+plan.updated||0))plan={done:v.done||{},updated:+v.updated||0}}catch(_){}}if(!$("#vPlan").hidden)renderPlan()},()=>{});
