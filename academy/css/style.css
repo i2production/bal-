@@ -352,3 +352,56 @@ mark { background: rgba(255, 200, 0, .35); color: inherit; border-radius: 3px; p
 .splash .brand-mark { width: 64px; height: 64px; line-height: 64px; font-size: 2rem; border-radius: 18px; margin: 0 0 14px; }
 .splash .brand-name { font-size: 1.6rem; }
 .splash .loading { padding: 24px 0 0; }
+
+/* ---------- Интерактивные схемы в уроках ---------- */
+.vz { --vz-a: var(--brand); --vz-b: #e08a2e; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 14px 12px; margin: 20px 0; }
+.vz-title { font-weight: 700; margin-bottom: 8px; font-size: .98rem; }
+.vz-stage { overflow: hidden; }
+.vz-svg { display: block; width: 100%; height: auto; max-height: 420px; }
+.vz-grid { stroke: var(--border); stroke-width: 1; }
+.vz-axis { stroke: var(--muted); stroke-width: 1.5; }
+.vz-tick { fill: var(--muted); font: 22px/1 var(--sans); }
+.vz-lab { fill: var(--text); font: 600 22px/1 var(--sans); }
+.vz-lab.vz-good { fill: var(--good); } .vz-lab.vz-bad { fill: var(--bad); }
+.vz-lab.vz-c, .vz-on { fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.35); stroke-width: 2px; }
+.vz-curve { fill: none; stroke: var(--vz-a); stroke-width: 3; stroke-linecap: round; }
+.vz-curve.vz-thick { stroke: var(--bad); stroke-width: 5; }
+.vz-dash { stroke: var(--good); stroke-width: 1.8; stroke-dasharray: 6 5; fill: none; }
+.vz-drop { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 3 4; }
+.vz-pt { fill: var(--bad); stroke: var(--surface); stroke-width: 2; }
+.vz-hole { fill: var(--surface); stroke: var(--vz-a); stroke-width: 3; }
+.vz-band { fill: var(--good); opacity: .14; } .vz-band2 { fill: var(--vz-b); opacity: .18; }
+.vz-ok { fill: var(--vz-a); opacity: .10; }
+.vz-ring { stroke: var(--muted); stroke-width: 1.2; } .vz-ring.r3 { fill: var(--surface-2); } .vz-ring.r2 { fill: var(--bg); } .vz-ring.r1 { fill: var(--surface-2); }
+.vz-bull { fill: var(--muted); }
+.vz-dot { fill: var(--bad); stroke: var(--surface); stroke-width: 1.5; animation: vzpop .35s ease-out both; }
+@keyframes vzpop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+.vz-dot { transform-box: fill-box; transform-origin: center; }
+.vz-p.pa { fill: var(--vz-a); } .vz-p.pb { fill: var(--vz-b); }
+.vz-p { opacity: .55; transition: opacity .2s; } .vz-p.sel { opacity: 1; stroke: var(--text); stroke-width: 2; }
+.vz-circ { cursor: pointer; fill-opacity: .55; stroke: var(--surface); stroke-width: 2; transition: fill-opacity .2s; }
+.vz-circ.va { fill: #3b82c4; } .vz-circ.vb { fill: #d9822b; } .vz-circ.vc { fill: #3f9d6a; }
+.vz-circ.sel { fill-opacity: .9; stroke: var(--text); }
+.vz-cen circle { fill: var(--surface); stroke: var(--text); stroke-width: 2; cursor: pointer; } .vz-cen text { fill: var(--text); stroke: none; }
+.vz-cen.sel circle { fill: var(--surface-2); }
+.vz-layer { stroke: rgba(0,0,0,.25); cursor: pointer; } .vz-layer.sel { stroke: #fff; stroke-width: 3; }
+.vz-sky { fill: var(--surface-2); } .vz-pit { fill: var(--bg); stroke: var(--bad); stroke-width: 2; stroke-dasharray: 5 4; opacity: .95; }
+.vz-controls { margin-top: 8px; }
+.vz-range { display: block; font-size: .92rem; margin: 6px 0 8px; }
+.vz-range input { display: block; width: 100%; margin-top: 8px; accent-color: var(--accent); min-height: 28px; }
+.vz-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.vz-btn { font: inherit; font-size: .9rem; padding: 9px 14px; min-height: 44px; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--surface); color: var(--accent); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vz-btn.on, .vz-btn:active { background: var(--accent); color: var(--surface); }
+.vz-btn.ghost { border-color: var(--border); color: var(--muted); }
+.vz-read { margin-top: 8px; padding: 10px 12px; background: var(--surface-2); border-radius: 12px; font-size: .93rem; line-height: 1.5; min-height: 2.6em; }
+.vz-cap { margin-top: 8px; font-size: .82rem; color: var(--muted); }
+.vz-tl { display: flex; gap: 0; overflow-x: auto; padding: 4px 2px 10px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.vz-tln { flex: 0 0 auto; width: 120px; display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0 4px; text-align: center; cursor: pointer; font: inherit; color: var(--muted); scroll-snap-align: center; position: relative; }
+.vz-tln .y { display: block; font-weight: 700; font-size: .82rem; min-height: 2.4em; line-height: 1.2; color: var(--text); }
+.vz-tln .vd { display: block; width: 100%; height: 12px; margin: 6px 0; position: relative; }
+.vz-tln .vd:before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--border); }
+.vz-tln .vd:after { content: ""; position: absolute; left: 50%; top: 0; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--surface); border: 2.5px solid var(--accent); }
+.vz-tln.sel .dot:after { background: var(--accent); transform: scale(1.35); }
+.vz-tln .t { display: block; font-size: .78rem; line-height: 1.25; }
+.vz-tln.sel .t { color: var(--text); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .vz-dot { animation: none; } .vz-circ, .vz-p { transition: none; } }

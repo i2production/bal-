@@ -1,0 +1,32 @@
+name: Academy check
+
+on:
+  push:
+    paths: ['academy/**', '.github/workflows/academy-check.yml']
+  pull_request:
+    paths: ['academy/**']
+  schedule:
+    - cron: '17 5 * * 1'   # раз в неделю, понедельник: проверка ссылок во всех уроках
+  workflow_dispatch:
+
+jobs:
+  structure:
+    name: Структура уроков
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Проверить курсы и уроки
+        run: python3 academy/tools/validate.py
+
+  links:
+    name: Ссылки в источниках
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Проверить, что все ссылки открываются
+        run: python3 academy/tools/validate.py --links

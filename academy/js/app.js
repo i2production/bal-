@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '4';               // увеличьте, чтобы телефоны скачали свежие JSON
+  var VERSION = '5';               // увеличьте, чтобы телефоны скачали свежие JSON
   var STORE_KEY = 'academy.v1';
   var DAY = 86400000;
   var REVIEW_STEPS = [1, 3, 7];    // через сколько дней возвращается вопрос с ошибкой
@@ -70,7 +70,7 @@
         if ((x.status >= 200 && x.status < 300) || (x.status === 0 && x.responseText)) {
           try { var d = JSON.parse(x.responseText); cache[url] = d; resolve(d); }
           catch (e) { reject(new Error('Ошибка в файле ' + url + '.')); }
-        } else { reject(new Error('Не удалось загрузить ' + url + ' (код ' + x.status + ').')); }
+        } else { reject(new Error(navigator.onLine === false ? 'Нет интернета, а этот урок ещё не сохранён на устройстве. Откройте «Настройки» и нажмите «Скачать для офлайн», пока есть сеть.' : 'Не удалось загрузить ' + url + ' (код ' + x.status + ').')); }
       };
       x.send();
     });
@@ -349,9 +349,11 @@
       h += '<div class="box objectives"><h2>Цели урока</h2><p class="muted small">После этого урока вы сможете:</p><ul>' +
         (d.objectives || []).map(function (o) { return '<li>' + fmt(o) + '</li>'; }).join('') + '</ul></div>';
 
-      (d.sections || []).forEach(function (s) {
+      (d.sections || []).forEach(function (s, si) {
+        var at = s.visual && typeof s.visual.at === 'number' ? Math.min(s.visual.at, s.paragraphs.length) : s.paragraphs.length;
         h += '<section class="text-sec"><h2>' + esc(s.heading) + '</h2>' +
-          s.paragraphs.map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join('') + '</section>';
+          s.paragraphs.map(function (p, pi) { return (s.visual && pi === at ? '<figure class="vz-slot" data-vz-slot="' + si + '"></figure>' : '') + '<p>' + fmt(p) + '</p>'; }).join('') +
+          (s.visual && at >= s.paragraphs.length ? '<figure class="vz-slot" data-vz-slot="' + si + '"></figure>' : '') + '</section>';
       });
 
       if (d.keyTerms && d.keyTerms.length) {
@@ -399,6 +401,7 @@
 
       h += '<div class="complete-bar" id="complete-bar"></div>' + pager(id) + '</article>';
       render(h, c.color);
+      drawVisuals(d);
       startQuiz(id, L.courseId, d.quiz || [], 'lesson');
       drawComplete(id);
       if (savedScroll) setTimeout(function () { window.scrollTo(0, savedScroll); }, 60);
@@ -409,6 +412,14 @@
         }, 700);
       };
     }, showError);
+  }
+  function drawVisuals(d) {
+    if (!window.AcademyVisuals) return;
+    var slots = document.querySelectorAll('[data-vz-slot]'), i, sec;
+    for (i = 0; i < slots.length; i++) {
+      sec = (d.sections || [])[+slots[i].getAttribute('data-vz-slot')];
+      if (sec && sec.visual) window.AcademyVisuals.render(slots[i], sec.visual);
+    }
   }
   function drawComplete(id) {
     var bar = document.getElementById('complete-bar'); if (!bar) return;
@@ -774,6 +785,8 @@
     var h = '<header class="page-head"><p class="eyebrow">Параметры</p><h1>Настройки</h1></header>' +
       '<div class="card"><h3>Оформление</h3>' + seg('theme', S.settings.theme, [['auto', 'Авто'], ['light', 'Светлая'], ['dark', 'Тёмная']]) +
       '<h3 style="margin-top:18px">Размер текста</h3>' + seg('size', S.settings.size, [['s', 'Мелкий'], ['m', 'Средний'], ['l', 'Крупный'], ['xl', 'XL']]) + '</div>' +
+      '<div class="card"><h3>Без интернета</h3><p class="muted" id="off-status">Уроки, которые вы открывали, сохраняются сами. Чтобы читать всё без сети, скачайте все готовые уроки сейчас.</p>' +
+      '<button class="btn btn-primary" data-action="offline">Скачать для офлайн</button></div>' +
       '<div class="card"><h3>Ваш прогресс</h3><p class="muted">Пройдено уроков: ' + done + ', оценок: ' + S.scores.length + ', вопросов в повторе: ' + reviewCount() +
       '. Прогресс хранится только на этом устройстве, поэтому иногда сохраняйте резервную копию.</p>' +
       '<button class="btn btn-primary" data-action="export">Скачать копию</button><button class="btn" data-action="show-export">Скопировать текстом</button>' +
@@ -786,6 +799,31 @@
       '<button class="btn danger" data-action="reset">Сбросить весь прогресс</button></div>' +
       '<p class="muted small">Academy &middot; версия данных ' + VERSION + '</p>';
     render(h);
+  }
+  function downloadOffline(btn) {
+    var st = document.getElementById('off-status');
+    if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) {
+      toast('Офлайн-режим включится после перезапуска приложения. Откройте его ещё раз и повторите.'); return;
+    }
+    if (navigator.onLine === false) { toast('Сейчас нет сети. Повторите, когда будет интернет.'); return; }
+    var urls = [], i, k;
+    for (i = 0; i < COURSE_IDS.length; i++) {
+      var cid = COURSE_IDS[i]; urls.push('data/' + cid + '/course.json');
+      for (k = 0; k < ORDER[cid].length; k++) { var L = LESSONS[ORDER[cid][k]]; if (L.meta.file) urls.push('data/' + cid + '/' + L.meta.file); }
+    }
+    var done = 0, failed = 0; btn.disabled = true;
+    function step() {
+      if (done + failed >= urls.length) {
+        btn.disabled = false;
+        if (st) st.textContent = failed ? 'Сохранено файлов: ' + done + ', не удалось: ' + failed + '. Повторите позже.' : 'Готово: ' + done + ' файлов доступны без интернета.';
+        toast(failed ? 'Скачано не всё' : 'Всё сохранено для офлайн'); return;
+      }
+      var u = urls[done + failed];
+      fetch(u, { cache: 'no-cache' }).then(function (r) { if (r.ok) done++; else failed++; }, function () { failed++; }).then(function () {
+        if (st) st.textContent = 'Скачиваем… ' + (done + failed) + ' из ' + urls.length; step();
+      });
+    }
+    step();
   }
   function exportText() { return JSON.stringify({ app: 'academy', version: 1, exported: new Date().toISOString(), progress: S }, null, 1); }
   function importText(txt) {
@@ -850,6 +888,8 @@
         var rd = new FileReader(); rd.onload = function () { importText(rd.result); }; rd.readAsText(f.files[0]);
       } else if (t && t.value) importText(t.value);
       else toast('Сначала выберите файл или вставьте текст копии.');
+    } else if (a === 'offline') {
+      downloadOffline(el);
     } else if (a === 'reset') {
       if (el.getAttribute('data-sure') !== '1') { el.setAttribute('data-sure', '1'); el.textContent = 'Нажмите ещё раз, чтобы удалить всё'; return; }
       S = defaultState(); save(); applySettings(); toast('Прогресс сброшен.'); renderSettings();
@@ -894,4 +934,7 @@
     });
   }
   init();
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
 })();

@@ -82,3 +82,26 @@ Save `data/<course>/tests/m1.json` as `{ "questions": [ ...10 questions in the q
 - Say when a theory is outdated or disputed.
 - Criminology is for understanding only.
 - Simple English first (B2), then the academic term. Key terms also in Russian.
+
+## Схемы и анимации в уроках
+
+В любом разделе урока (`sections`) можно добавить поле `visual`. Оно рисует интерактивную схему после абзаца с номером `at` (по умолчанию в конце раздела).
+
+```json
+{ "heading": "...", "paragraphs": ["..."], "visual": { "type": "ppf", "at": 2, "title": "Заголовок", "caption": "Подпись" } }
+```
+
+Типы: `limit` (предел при x → 1), `epsdelta` (ε и δ), `ppf` (кривая производственных возможностей), `accuracy` (точность и прецизионность), `sampling` (случайная и удобная выборка), `decay` (распад углерода-14), `venn3` (три круга: `items` по 3 штуки с `label` и `text`, плюс `center`), `timeline` (лента времени: `items` с `year`, `title`, `text`), `strata` (слои раскопа: `layers` с `label`, `age`, `text`). Новые типы добавляются в `js/visuals.js` (ES5, без библиотек); цвета берутся из CSS-переменных, поэтому тёмная тема работает сама.
+
+## Офлайн-режим
+
+`sw.js` сохраняет уроки на устройстве: всё, что вы открывали, остаётся доступным без интернета, а в «Настройках» есть кнопка «Скачать для офлайн» для всех готовых уроков. Когда сеть есть, всегда загружается свежая версия. При изменении файлов оболочки (`index.html`, `css`, `js`) поднимайте номер в `CACHE` в `sw.js` и `?v=` в `index.html`.
+
+## Проверка уроков
+
+```
+python3 academy/tools/validate.py          # структура: поля, 4 варианта, answer, why, id и файлы
+python3 academy/tools/validate.py --links  # плюс проверка, что все ссылки открываются
+```
+
+Проверка запускается и на GitHub (`.github/workflows/academy-check.yml`): структура на каждый push, ссылки раз в неделю. Шаблон для автора урока (человека или агента): `tools/skill-academy-lesson/SKILL.md`.
