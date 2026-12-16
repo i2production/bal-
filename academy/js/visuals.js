@@ -1,6 +1,6 @@
 /* Academy: интерактивные схемы и анимации внутри уроков (ES5, без библиотек).
    В уроке: "visual": { "type": "...", "title": "...", "caption": "...", ... } внутри раздела (section).
-   Типы: limit, epsdelta, ppf, accuracy, sampling, decay, venn3, timeline, strata. */
+   Типы: limit, epsdelta, ppf, accuracy, sampling, decay, venn3, timeline, strata, secant. */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
@@ -327,7 +327,42 @@
     draw();
   }
 
-  var TYPES = { limit: limit, epsdelta: epsdelta, ppf: ppf, accuracy: accuracy, sampling: sampling, decay: decay, venn3: venn3, timeline: timeline, strata: strata };
+  /* ---------- 10. Секущая и касательная: f(x)=x^2 в точке a = 3 ---------- */
+  function secant(root, v) {
+    var W = 640, H = 340, P = new Plot(W, H, { l: 58, r: 16, t: 30, b: 46 }, 0, 5, 0, 25), a = 3, fa = 9;
+    var f = function (x) { return x * x; };
+    function line(m, cls, style) {
+      var x0 = Math.max(0, a - fa / m), x1 = Math.min(5, a + (25 - fa) / m);
+      return '<line class="' + cls + '"' + (style ? ' style="' + style + '"' : '') + ' x1="' + P.X(x0) + '" y1="' + P.Y(fa + m * (x0 - a)) + '" x2="' + P.X(x1) + '" y2="' + P.Y(fa + m * (x1 - a)) + '"/>';
+    }
+    frame(root, v, '<div id="vz-sc"></div>',
+      '<label class="vz-range">h = <b id="vz-sc-h"></b><input type="range" min="-2" max="2" step="0.01" value="1.5" aria-label="Шаг h"></label>' +
+      '<div class="vz-row">' + btn('half', 'h вдвое меньше') + btn('reset', 'сброс', 'ghost') + '</div>');
+    var inp = q(root, 'input'), host = q(root, '#vz-sc'), rd = q(root, '.vz-read'), hl = q(root, '#vz-sc-h');
+    function draw() {
+      var h = +inp.value, zero = Math.abs(h) < 0.005, x = a + h;
+      var s = svgOpen(W, H, 'Парабола y = x², секущая через две точки и касательная в точке x = 3') +
+        P.axes([0, 1, 2, 3, 4, 5], [5, 10, 15, 20, 25], 'x', 'f(x)') +
+        '<path class="vz-curve" d="' + path(P, f, 0, 5, 60) + '"/>' +
+        line(6, 'vz-dash');
+      if (!zero) s += line(6 + h, 'vz-curve', 'stroke-width:2') +
+        '<circle class="vz-hole" cx="' + P.X(x) + '" cy="' + P.Y(f(x)) + '" r="6"/>';
+      s += '<circle class="vz-pt" cx="' + P.X(a) + '" cy="' + P.Y(fa) + '" r="7"/></svg>';
+      host.innerHTML = s; hl.textContent = num(h, 2);
+      rd.innerHTML = zero ? 'При h = 0 двух разных точек нет, и формула даёт 0/0. Пунктир — <b>касательная</b> с наклоном <b>6</b>: это предел наклонов секущих.' :
+        'h = <b>' + num(h, 2) + '</b>: наклон секущей (f(3 + h) − f(3)) / h = 6 + h = <b>' + num(6 + h, 2) + '</b>. Пунктир — касательная с наклоном 6.';
+    }
+    onRange(inp, draw);
+    root.addEventListener('click', function (e) {
+      var b = e.target && e.target.getAttribute && e.target.getAttribute('data-vz'); if (!b) return;
+      if (b === 'half') { var h = +inp.value / 2; inp.value = Math.abs(h) < 0.01 ? (h < 0 ? -0.01 : 0.01) : h; }
+      if (b === 'reset') inp.value = 1.5;
+      draw();
+    }, false);
+    draw();
+  }
+
+  var TYPES = { limit: limit, epsdelta: epsdelta, ppf: ppf, accuracy: accuracy, sampling: sampling, decay: decay, venn3: venn3, timeline: timeline, strata: strata, secant: secant };
   window.AcademyVisuals = {
     render: function (el, v) {
       try { var f = v && TYPES[v.type]; if (f) f(el, v); else el.style.display = 'none'; }

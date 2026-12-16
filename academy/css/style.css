@@ -72,6 +72,7 @@ h1 { font-size: 2rem; letter-spacing: -0.01em; }
 h2 { font-size: 1.35rem; }
 h3 { font-size: 1.1rem; }
 p { margin: 0 0 1em; }
+.lesson p { overflow-wrap: break-word; word-wrap: break-word; }
 [hidden] { display: none !important; }
 
 /* ---------- Top bar & tab bar ---------- */
