@@ -1,6 +1,6 @@
 /* Academy: интерактивные схемы и анимации внутри уроков (ES5, без библиотек).
    В уроке: "visual": { "type": "...", "title": "...", "caption": "...", ... } внутри раздела (section).
-   Типы: limit, epsdelta, ppf, accuracy, sampling, decay, venn3, timeline, strata, secant. */
+   Типы: limit, epsdelta, ppf, accuracy, sampling, decay, venn3, timeline, strata, secant, histogram, market. */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
@@ -362,7 +362,71 @@
     draw();
   }
 
-  var TYPES = { limit: limit, epsdelta: epsdelta, ppf: ppf, accuracy: accuracy, sampling: sampling, decay: decay, venn3: venn3, timeline: timeline, strata: strata, secant: secant };
+  /* ---------- 11. Гистограмма: ширина интервала (учебные данные, два пика) ---------- */
+  function histogram(root, v) {
+    var W = 640, H = 340, N = 200, r = seeded(2024), data = [], i;
+    function gauss() { var u = 1 - r(), w = r(); return Math.sqrt(-2 * Math.log(u + 1e-9)) * Math.cos(2 * Math.PI * w); }
+    for (i = 0; i < N; i++) data.push(Math.max(1, Math.min(89, i < 120 ? 22 + 6 * gauss() : 55 + 8 * gauss())));
+    var widths = [1, 2, 3, 5, 6, 10, 15, 30, 45];
+    frame(root, v, '<div id="vz-hi"></div>',
+      '<label class="vz-range">Ширина интервала: <b id="vz-hi-w"></b> мин<input type="range" min="0" max="' + (widths.length - 1) + '" step="1" value="3" aria-label="Ширина интервала в минутах"></label>');
+    var inp = q(root, 'input'), host = q(root, '#vz-hi'), rd = q(root, '.vz-read'), wl = q(root, '#vz-hi-w');
+    function draw() {
+      var w = widths[+inp.value], n = Math.ceil(90 / w), c = [], k, max = 0;
+      for (k = 0; k < n; k++) c.push(0);
+      for (k = 0; k < N; k++) c[Math.min(n - 1, Math.floor(data[k] / w))]++;
+      for (k = 0; k < n; k++) max = Math.max(max, c[k]);
+      var step = max > 80 ? 40 : (max > 40 ? 20 : (max > 20 ? 10 : (max > 8 ? 5 : 2))), top = Math.ceil(max / step) * step, yt = [];
+      for (k = step; k <= top; k += step) yt.push(k);
+      var P = new Plot(W, H, { l: 58, r: 16, t: 34, b: 50 }, 0, 90, 0, top);
+      var s = svgOpen(W, H, 'Гистограмма времени дороги 200 человек') + P.axes([0, 15, 30, 45, 60, 75, 90], yt, 'минуты', 'люди');
+      for (k = 0; k < n; k++) if (c[k]) s += '<rect class="vz-bar" x="' + P.X(k * w).toFixed(1) + '" y="' + P.Y(c[k]).toFixed(1) + '" width="' + (P.X(Math.min(90, (k + 1) * w)) - P.X(k * w)).toFixed(1) + '" height="' + (P.Y(0) - P.Y(c[k])).toFixed(1) + '"/>';
+      host.innerHTML = s + '</svg>'; wl.textContent = w;
+      rd.innerHTML = 'Интервалов: <b>' + n + '</b>. ' + (w <= 2 ? 'Интервалы очень узкие: появляются случайные зубцы, общую форму видно хуже.' :
+        (w >= 30 ? 'Интервалы очень широкие: два пика слились, и мы не видим, что в данных две группы.' : 'Хорошо видны два пика: возможно, в данных смешаны две разные группы людей.'));
+    }
+    onRange(inp, draw); draw();
+  }
+
+  /* ---------- 12. Рынок: спрос, предложение, равновесие (учебные числа) ---------- */
+  function market(root, v) {
+    var W = 640, H = 340, P = new Plot(W, H, { l: 58, r: 16, t: 34, b: 50 }, 0, 160, 0, 6), D = 0, S = 0;
+    frame(root, v, '<div id="vz-mk"></div>',
+      '<label class="vz-range">Цена на рынке: <b id="vz-mk-p"></b><input type="range" min="0" max="6" step="0.25" value="3" aria-label="Цена"></label>' +
+      '<div class="vz-row">' + btn('d', 'Спрос +40') + btn('s', 'Предложение +40') + btn('reset', 'сброс', 'ghost') + '</div>');
+    var inp = q(root, 'input'), host = q(root, '#vz-mk'), rd = q(root, '.vz-read'), pl = q(root, '#vz-mk-p');
+    function qd(p) { return 120 - 20 * p + D; }
+    function qs(p) { return 20 * p + S; }
+    function ln(cls, style, x0, x1) { return '<line class="' + cls + '"' + (style ? ' style="' + style + '"' : '') + ' x1="' + P.X(x0) + '" y1="' + P.Y(0) + '" x2="' + P.X(x1) + '" y2="' + P.Y(6) + '"/>'; }
+    function draw() {
+      var p = +inp.value, pe = (120 + D - S) / 40, qe = qs(pe), a = qd(p), b = qs(p);
+      var s = svgOpen(W, H, 'Графики спроса и предложения на рынке кофе') + P.axes([0, 40, 80, 120, 160], [1, 2, 3, 4, 5, 6], 'стаканчики', 'цена');
+      if (D) s += ln('vz-drop', '', 120, 0);
+      if (S) s += ln('vz-drop', '', 0, 120);
+      s += ln('vz-curve', '', qd(0), qd(6)) + ln('vz-curve', 'stroke:var(--vz-b)', qs(0), qs(6)) +
+        '<text class="vz-lab" x="' + (P.X(qd(6)) + 8) + '" y="' + (P.Y(6) + 18) + '">D</text>' +
+        '<text class="vz-lab" x="' + (P.X(qs(6)) - 8) + '" y="' + (P.Y(6) + 18) + '" text-anchor="end">S</text>' +
+        '<line class="vz-dash" x1="' + P.X(0) + '" x2="' + P.X(160) + '" y1="' + P.Y(p) + '" y2="' + P.Y(p) + '"/>' +
+        '<circle class="vz-pt" cx="' + P.X(qe) + '" cy="' + P.Y(pe) + '" r="7"/>' +
+        '<circle class="vz-hole" cx="' + P.X(a) + '" cy="' + P.Y(p) + '" r="5"/>' +
+        '<circle class="vz-hole" style="stroke:var(--vz-b)" cx="' + P.X(b) + '" cy="' + P.Y(p) + '" r="5"/></svg>';
+      host.innerHTML = s; pl.textContent = num(p, 2);
+      rd.innerHTML = 'Величина спроса: <b>' + a + '</b>, величина предложения: <b>' + b + '</b>. ' +
+        (a === b ? '<b>Равновесие</b>: рынок расчищается.' : (a > b ? '<b>Дефицит</b> ' + (a - b) + ': цена ниже равновесной.' : '<b>Избыток</b> ' + (b - a) + ': цена выше равновесной.')) +
+        ' Равновесие сейчас: P = <b>' + num(pe, 2) + '</b>, Q = <b>' + qe + '</b>.';
+    }
+    onRange(inp, draw);
+    root.addEventListener('click', function (e) {
+      var t = e.target, a = t && t.getAttribute && t.getAttribute('data-vz'); if (!a) return;
+      if (a === 'd') { D = D ? 0 : 40; t.className = 'vz-btn' + (D ? ' on' : ''); }
+      if (a === 's') { S = S ? 0 : 40; t.className = 'vz-btn' + (S ? ' on' : ''); }
+      if (a === 'reset') { D = 0; S = 0; inp.value = 3; var bs = root.querySelectorAll('[data-vz="d"], [data-vz="s"]'); for (var k = 0; k < bs.length; k++) bs[k].className = 'vz-btn'; }
+      draw();
+    }, false);
+    draw();
+  }
+
+  var TYPES = { limit: limit, epsdelta: epsdelta, ppf: ppf, accuracy: accuracy, sampling: sampling, decay: decay, venn3: venn3, timeline: timeline, strata: strata, secant: secant, histogram: histogram, market: market };
   window.AcademyVisuals = {
     render: function (el, v) {
       try { var f = v && TYPES[v.type]; if (f) f(el, v); else el.style.display = 'none'; }
