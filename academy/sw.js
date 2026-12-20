@@ -1,7 +1,7 @@
 /* Academy: офлайн-режим.
    Стратегия: сначала сеть (чтобы всегда были свежие уроки), а если сети нет или она очень медленная,
    берём сохранённую копию. Всё, что вы открывали, сохраняется автоматически. */
-var CACHE = 'academy-v3';
+var CACHE = 'academy-v4';
 var SHELL = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/visuals.js', 'manifest.json',
   'icons/icon-180.png', 'icons/icon-512.png', 'data/courses.json'];
 

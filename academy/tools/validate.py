@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DATA = os.path.join(ROOT, 'data')
-VISUALS = {'limit', 'epsdelta', 'ppf', 'accuracy', 'sampling', 'decay', 'venn3', 'timeline', 'strata', 'secant', 'histogram', 'market'}
+VISUALS = {'limit', 'epsdelta', 'ppf', 'accuracy', 'sampling', 'decay', 'venn3', 'timeline', 'strata', 'secant', 'histogram', 'market', 'riemann'}
 # Надёжные домены для источников. Всё остальное — предупреждение, чтобы человек посмотрел глазами.
 TRUSTED = ('openstax.org', 'plato.stanford.edu', 'britannica.com', 'nasa.gov', 'esa.int', 'bipm.org', 'doi.org', 'apa.org',
            'americananthro.org', 'inferentialthinking.com', 'ocw.mit.edu', 'mit.edu', 'stanford.edu', 'harvard.edu', 'ox.ac.uk',

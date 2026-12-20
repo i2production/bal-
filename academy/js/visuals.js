@@ -1,6 +1,6 @@
 /* Academy: интерактивные схемы и анимации внутри уроков (ES5, без библиотек).
    В уроке: "visual": { "type": "...", "title": "...", "caption": "...", ... } внутри раздела (section).
-   Типы: limit, epsdelta, ppf, accuracy, sampling, decay, venn3, timeline, strata, secant, histogram, market. */
+   Типы: limit, epsdelta, ppf, accuracy, sampling, decay, venn3, timeline, strata, secant, histogram, market, riemann. */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
@@ -426,7 +426,37 @@
     draw();
   }
 
-  var TYPES = { limit: limit, epsdelta: epsdelta, ppf: ppf, accuracy: accuracy, sampling: sampling, decay: decay, venn3: venn3, timeline: timeline, strata: strata, secant: secant, histogram: histogram, market: market };
+  /* ---------- 13. Суммы Римана: f(x) = x^2 на [0; 3], точная площадь 9 ---------- */
+  function riemann(root, v) {
+    var W = 640, H = 340, P = new Plot(W, H, { l: 58, r: 16, t: 30, b: 46 }, 0, 3.2, 0, 10), mode = 'm';
+    var f = function (x) { return x * x; };
+    frame(root, v, '<div id="vz-rm"></div>',
+      '<label class="vz-range">Прямоугольников n = <b id="vz-rm-n"></b><input type="range" min="1" max="30" step="1" value="3" aria-label="Число прямоугольников"></label>' +
+      '<div class="vz-row">' + btn('l', 'левый конец') + btn('m', 'середина', 'on') + btn('r', 'правый конец') + '</div>');
+    var inp = q(root, 'input'), host = q(root, '#vz-rm'), rd = q(root, '.vz-read'), nl = q(root, '#vz-rm-n');
+    function draw() {
+      var n = +inp.value, w = 3 / n, i, x, h, sum = 0, s = svgOpen(W, H, 'Прямоугольники под параболой y = x² на отрезке от 0 до 3') + P.axes([0, 1, 2, 3], [2, 4, 6, 8, 10], 'x', 'f(x)');
+      for (i = 0; i < n; i++) {
+        x = mode === 'l' ? i * w : (mode === 'r' ? (i + 1) * w : (i + 0.5) * w); h = f(x); sum += h * w;
+        s += '<rect class="vz-bar" x="' + P.X(i * w).toFixed(1) + '" y="' + P.Y(h).toFixed(1) + '" width="' + (P.X((i + 1) * w) - P.X(i * w)).toFixed(1) + '" height="' + (P.Y(0) - P.Y(h)).toFixed(1) + '"/>';
+      }
+      s += '<path class="vz-curve" d="' + path(P, f, 0, 3, 60) + '"/></svg>';
+      host.innerHTML = s; nl.textContent = n;
+      rd.innerHTML = 'Сумма площадей: <b>' + num(sum, 3) + '</b>. Точная площадь: <b>9</b>. Ошибка: <b>' + num(sum - 9, 3) + '</b>. ' +
+        (mode === 'm' ? 'Середины дают небольшую ошибку: излишек и недостаток частично гасят друг друга.' : (mode === 'l' ? 'Функция растёт, поэтому левые концы дают недооценку.' : 'Функция растёт, поэтому правые концы дают переоценку.'));
+    }
+    onRange(inp, draw);
+    root.addEventListener('click', function (e) {
+      var t = e.target, a = t && t.getAttribute && t.getAttribute('data-vz'); if (!a) return;
+      mode = a;
+      var bs = root.querySelectorAll('[data-vz]'), k;
+      for (k = 0; k < bs.length; k++) bs[k].className = 'vz-btn' + (bs[k].getAttribute('data-vz') === mode ? ' on' : '');
+      draw();
+    }, false);
+    draw();
+  }
+
+  var TYPES = { limit: limit, epsdelta: epsdelta, ppf: ppf, accuracy: accuracy, sampling: sampling, decay: decay, venn3: venn3, timeline: timeline, strata: strata, secant: secant, histogram: histogram, market: market, riemann: riemann };
   window.AcademyVisuals = {
     render: function (el, v) {
       try { var f = v && TYPES[v.type]; if (f) f(el, v); else el.style.display = 'none'; }
