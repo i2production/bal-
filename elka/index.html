@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ёлка для Акботы</title>
+<meta name="claude:search" content="Новогодняя открытка-ёлка для Акботы. Нужно повесить на ёлку десять игрушек, в каждой спрятана записка, а затем зажечь огни и прочитать главное поздравление. Зимний вечер, заснеженные горы, белый верблюжонок и падающий снег. Interactive New Year greeting card, decorate the tree.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:light;--ink:#12333d;--red:#c92a3c;--snow:#fbf6f3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#0e4250;color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+button{font:700 17px Nunito,system-ui,sans-serif;border:0;cursor:pointer;color:inherit;touch-action:manipulation}
+button:focus-visible,.hung:focus-visible{outline:3px solid #f4b740;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{position:relative;height:100%;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(#0b3a49,#23737c 38%,#e9a68f 66%,#f8d3bd 78%)}
+#hills{position:absolute;left:0;bottom:0;width:100%;height:74%}
+#sky{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#scene{position:relative;flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+header{position:relative;z-index:2;color:#fff;text-align:center;padding:22px 16px 0}
+h1{font-size:clamp(32px,8.6vw,48px)}
+header p{margin:6px 0 0}
+#stage{position:relative;z-index:1;flex:1 1 0;min-height:0;width:100%;display:block;overflow:visible}
+</style>
+<div id="app">
+<div id="scene">
+<svg id="hills" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#5f9ba0" d="M0 330 90 210 150 270 250 110 330 220 400 160 500 290 590 130 680 240 740 190 800 260V600H0z"/>
+<path fill="#fdeee6" d="M250 110 330 220 296 204 276 230 250 178 222 216 196 196zM590 130 680 240 640 216 616 240 592 190 560 226 542 210zM90 210 150 270 118 258 96 276 74 252 52 262z"/>
+<path fill="#d9c3c4" d="M0 400Q140 310 300 380T600 360T800 390V600H0z"/>
+<path fill="#fbf6f3" d="M0 530Q200 480 400 515T800 505V600H0z"/>
+</svg>
+<header>
+<h1>С Новым годом, Акбота!</h1>
+<p id="hint">Нажимай на игрушки, наряди ёлку</p>
+</header>
+<svg id="stage" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax meet"></svg>
+</div>
+<style>
+#panel{position:relative;z-index:4;background:var(--snow);padding:10px 16px 20px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#panel>div{max-width:520px;margin:0 auto;min-height:154px}
+#tray{display:grid;grid-template-columns:repeat(5,1fr);grid-gap:6px}
+#tray button{height:74px;background:#f0e1dc;border-radius:16px;padding:4px}
+#tray button:active{background:#e6cdc6}
+#tray button:disabled{background:none;box-shadow:inset 0 0 0 2px #f0e1dc;cursor:default}
+#tray button:disabled svg{visibility:hidden}
+#tray svg{width:100%;height:100%;display:block;pointer-events:none}
+#note,#light,#end{display:none;text-align:center}
+#note h2{font-size:27px;color:var(--red)}
+#note p,#end p{margin:8px auto 14px;max-width:34em}
+#note p{font-size:18px}
+.go{background:var(--red);color:#fff;border-radius:26px;min-height:50px;padding:0 28px}
+.quiet{background:none;min-height:44px;text-decoration:underline}
+#light{padding-top:22px}
+#light p{margin:0 0 16px}
+#end h2{font-size:30px;color:var(--red);padding-top:6px}
+#panel[data-v=note] #tray,#panel[data-v=light] #tray,#panel[data-v=end] #tray{display:none}
+#panel[data-v=note] #note,#panel[data-v=light] #light,#panel[data-v=end] #end{display:block}
+.hung{cursor:pointer}
+.swing{animation:swing 1.1s ease-out;transform-origin:0 -20px}
+@keyframes swing{0%{transform:rotate(22deg)}30%{transform:rotate(-14deg)}60%{transform:rotate(7deg)}100%{transform:none}}
+.glow,.bulb .on{opacity:0;transition:opacity 1.2s}
+.lit .glow,.lit .bulb .on{opacity:1}
+.lit .bulb:nth-child(2n) .on{animation:tw 1.8s infinite alternate}
+.lit .bulb:nth-child(2n+1) .on{animation:tw 1.8s .9s infinite alternate}
+@keyframes tw{from{opacity:1}to{opacity:.25}}
+#star{fill:#b9a27a;transition:fill 1s}
+.lit #star{fill:#ffd45e}
+.fly{position:fixed;z-index:9;left:0;top:0;width:60px;height:66px;pointer-events:none;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+</style>
+<section id="panel" data-v="tray" aria-live="polite">
+<div id="tray"></div>
+<div id="note"><h2 id="nt"></h2><p id="nx"></p><button class="go" id="back">Дальше</button></div>
+<div id="light"><p>Все игрушки на месте. Осталось самое главное.</p><button class="go" id="on">Зажечь ёлку</button></div>
+<div id="end">
+<h2>Акбота, спасибо тебе</h2>
+<p>Каждая игрушка на этой ёлке — это моё спасибо. За твою заботу, за наше время вместе и за то, какая ты. Я очень ценю тебя и люблю.<br>Пусть 2027 год будет к тебе таким же добрым, как ты ко мне.</p>
+<button class="quiet" id="again">Нарядить ещё раз</button>
+</div>
+</section>
+<canvas id="sky" aria-hidden="true"></canvas>
+</div>
+<script>
+{
+// Записки: t — заголовок, x — текст, k — вид игрушки, c — цвет, p — место на ёлке
+const toys=[
+{t:'За заботу',x:'Спасибо тебе за то, что ты так заботливо ко мне относишься.',k:'heart',c:'#d9304a',p:[200,160]},
+{t:'За время',x:'Спасибо тебе за то, что ты проводишь со мной время.',k:'ball',c:'#f0a92e',p:[163,212]},
+{t:'За моменты',x:'Спасибо тебе за те моменты, которые мы с тобой прошли.',k:'drop',c:'#3aa6b5',p:[238,214]},
+{t:'Твоя доброта',x:'Я ценю твою доброту. Рядом с тобой тепло даже зимой.',k:'ball',c:'#e8705a',p:[128,304]},
+{t:'Твоя искренность',x:'Ты настоящая. Я очень это в тебе ценю.',k:'drop',c:'#f6e3d5',p:[200,284]},
+{t:'Твой юмор',x:'Ценю твоё чувство юмора. С тобой всегда веселее.',k:'candy',c:'#d9304a',p:[270,304]},
+{t:'Твоя улыбка',x:'Твоя улыбка светит ярче, чем вся эта гирлянда.',k:'heart',c:'#f28ba0',p:[96,396]},
+{t:'Твой характер',x:'Ты стойкая и не сдаёшься, даже когда трудно. Это восхищает.',k:'star',c:'#f0c14b',p:[164,374]},
+{t:'Твои старания',x:'Я вижу, как ты стараешься. И очень это ценю.',k:'ball',c:'#3aa6b5',p:[236,376]},
+{t:'Красная рыба',x:'Да, на ёлке висит красная рыба. Потому что ты её любишь, а на твоей ёлке можно всё.',k:'fish',c:'#f07a4e',p:[298,394]}
+];
+const $=i=>document.getElementById(i);
+const starPath=(r,q)=>{let d='';for(let i=0;i<10;i++){const a=Math.PI*(i/5-.5),z=i%2?r*q:r;d+=(i?'L':'M')+(Math.cos(a)*z).toFixed(1)+' '+(Math.sin(a)*z).toFixed(1)}return d+'z'};
+const shapes={
+ball:c=>`<circle r="17" fill="${c}"/><path d="M-16 5A17 17 0 0 0 16 5Q0 13-16 5z" fill="#0002"/><path d="M-16.500-3Q0 5 16.500-3L16 4Q0 12-16 4z" fill="#fff9"/>`,
+drop:c=>`<path d="M0-17C5-8 14-3 14 6A14 14 0 0 1-14 6C-14-3-5-8 0-17z" fill="${c}"/><path d="M0-17C5-8 14-3 14 6A14 14 0 0 1 0 20C9 10 7-4 0-17z" fill="#0002"/>`,
+heart:c=>`<path d="M0 18C-26 0-18-17-8-16Q-2-16 0-9Q2-16 8-16C18-17 26 0 0 18z" fill="${c}"/><path d="M0 18C26 0 18-17 8-16C14-8 12 6 0 18z" fill="#0002"/>`,
+star:c=>`<path d="${starPath(20,.52)}" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`,
+candy:c=>`<path d="M-3 18V-5A8 8 0 0 1 13-5V-2" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M-3 18V-5A8 8 0 0 1 13-5V-2" fill="none" stroke="${c}" stroke-width="8" stroke-dasharray="6 6"/>`,
+fish:c=>`<path d="M-22 1Q-6-17 11-1L23-11Q19 1 23 13L11 4Q-6 18-22 1z" fill="${c}"/><path d="M-22 1Q-6 18 11 4L4 1Q-8 8-22 1z" fill="#ffd9c4"/><path d="M-9-7Q-5 0-9 8" fill="none" stroke="#fff" stroke-width="2"/><circle cx="-14" cy="-1" r="2" fill="#12333d"/>`
+};
+const toy=o=>`<path d="M0-27V-14" stroke="#e8c98a" stroke-width="2"/>${shapes[o.k](o.c)}${o.k=='ball'?'<circle cx="-6" cy="-9" r="3.500" fill="#fffb"/>':''}`;
+const tier=(T,B,w,a,b)=>{
+ let d=`M200 ${T}Q${200-w*.35} ${T+(B-T)*.6} ${200-w} ${B}`;const n=6,s=2*w/n;
+ for(let i=0;i<n;i++)d+=`q${s/2} 16 ${s} 0`;
+ d+=`Q${200+w*.35} ${T+(B-T)*.6} 200 ${T}z`;
+ return `<path d="${d}" fill="${a}"/><path d="M200 ${T}Q${200+w*.35} ${T+(B-T)*.6} ${200+w} ${B}q${-s/2} 16 ${-s} 0Q${200+w*.3} ${T+(B-T)*.7} 200 ${T}z" fill="${b}"/>
+ <path d="M200 ${T}Q${200-w*.35} ${T+(B-T)*.6} ${200-w} ${B}q${s/2} 16 ${s} 0Q${200-w*.4} ${T+(B-T)*.72} 200 ${T}z" fill="#eef7f4"/>`};
+const bulbs=[];
+[[176,170,232,184,14],[150,232,258,246,16],[118,322,288,340,20],[92,412,312,428,16]].forEach(([x1,y1,x2,y2,sag],r)=>{const n=5+r;for(let i=0;i<n;i++){const u=i/(n-1);bulbs.push([x1+(x2-x1)*u,y1+(y2-y1)*u+sag*4*u*(1-u)*.5])}});
+const bc=['#ffd45e','#ff8f7a','#9fe6e8'];
+$('stage').innerHTML=`<defs><radialGradient id="g"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>
+<circle class="glow" cx="200" cy="270" r="250" fill="url(#g)"/>
+<ellipse cx="205" cy="474" rx="150" ry="13" fill="#d5bfc3"/>
+<path d="M184 420h32l5 54h-42z" fill="#7a4a3a"/><path d="M204 420h12l5 54h-14z" fill="#5c352b"/>
+${tier(250,430,152,'#1d6b55','#124c3f')}${tier(166,334,120,'#237a60','#165645')}${tier(88,236,86,'#2a8a6c','#1a644f')}
+<g>${bulbs.map(([x,y],i)=>`<g class="bulb"><circle cx="${x}" cy="${y}" r="3" fill="#8fb3a4"/><g class="on"><circle cx="${x}" cy="${y}" r="13" fill="url(#g)"/><circle cx="${x}" cy="${y}" r="4.500" fill="${bc[i%3]}"/></g></g>`).join('')}</g>
+<circle class="glow" cx="200" cy="82" r="62" fill="url(#g)"/>
+<path id="star" transform="translate(200 82)" d="${starPath(24,.48)}" stroke="#fff6" stroke-width="2" stroke-linejoin="round"/>
+<g id="calf" transform="translate(300 408)">
+<ellipse cx="42" cy="82" rx="44" ry="6" fill="#d5bfc3"/>
+<path d="M28 52V80M58 52V80" stroke="#dccac4" stroke-width="7" stroke-linecap="round"/>
+<path d="M19 50V81M50 52V81" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+<path d="M12 48Q8 32 20 30Q25 14 33 28Q38 32 42 28Q49 15 54 31Q62 36 66 28L70 12Q72 2 82 3Q95 5 95 12Q94 18 84 17L80 38Q76 58 56 58H24Q13 58 12 48z" fill="#fff"/>
+<path d="M12 48Q13 58 24 58H56Q76 58 80 38Q66 52 44 51Q22 52 12 48z" fill="#e6d6d0"/>
+<path d="M13 42Q5 46 7 56" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<path d="M73 4L70-5L78 2z" fill="#fff"/><circle cx="83" cy="8.500" r="1.900" fill="#12333d"/><path d="M89 14.500q3 0 4-2" stroke="#12333d" stroke-width="1.200" fill="none"/>
+<path d="M67 22L84 26L82 33L65 29z" fill="#c92a3c"/><path d="M68 29L63 46L71 48L75 31z" fill="#a81f30"/>
+</g><g id="hung"></g>`;
+
+const app=$('app'),panel=$('panel'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let done=0,busy=false,lit=false;
+const show=v=>panel.setAttribute('data-v',v);
+const read=o=>{$('nt').textContent=o.t;$('nx').textContent=o.x;show('note')};
+const next=()=>show(lit?'end':done==toys.length?'light':'tray');
+const icon=o=>`<svg viewBox="-30 -32 60 66" aria-hidden="true">${toy(o)}</svg>`;
+function hang(o){
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+ g.setAttribute('transform',`translate(${o.p[0]} ${o.p[1]})`);g.setAttribute('class','hung');
+ g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label',o.t);
+ g.innerHTML=`<circle r="26" fill="transparent"/><g class="swing">${toy(o)}</g>`;
+ g.onclick=()=>{if(!busy)read(o)};g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();g.onclick()}};
+ $('hung').appendChild(g);
+}
+function start(){
+ done=0;lit=false;busy=false;app.classList.remove('lit');$('hung').innerHTML='';
+ $('hint').textContent='Нажимай на игрушки, наряди ёлку';
+ $('tray').innerHTML=toys.map((o,i)=>`<button id="toy${i}" aria-label="Повесить игрушку ${i+1}">${icon(o)}</button>`).join('');
+ toys.forEach((o,i)=>{const b=$('toy'+i);b.onclick=()=>{
+  if(busy)return;busy=true;
+  const r=b.getBoundingClientRect(),m=$('stage').getScreenCTM(),f=document.createElement('div');
+  const x=o.p[0]*m.a+m.e,y=o.p[1]*m.d+m.f;
+  f.className='fly';f.innerHTML=icon(o);
+  f.style.transform=`translate(${r.left+r.width/2-30}px,${r.top+r.height/2-33}px)`;
+  document.body.appendChild(f);b.disabled=true;f.getBoundingClientRect();
+  f.style.transform=`translate(${x-30}px,${y-32}px) scale(${m.a})`;
+  setTimeout(()=>{f.remove();hang(o);done++;busy=false;
+   $('hint').textContent=done<toys.length?`Висит ${done} из ${toys.length}`:'Ёлка готова';
+   setTimeout(()=>read(o),still?0:350)},still?0:600);
+ }});
+ show('tray');
+}
+$('back').onclick=next;$('again').onclick=start;
+$('on').onclick=()=>{lit=true;app.classList.add('lit');$('hint').textContent='Записки можно перечитать на ёлке';show('end');rockets=still?0:14};
+
+// Снег и салют
+const cv=$('sky'),cx=cv.getContext('2d');let W=0,H=0,rockets=0,wait=0,last=0;const sparks=[],flakes=[];
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=app.clientWidth;H=app.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+size();addEventListener('resize',size);
+for(let i=0;i<70;i++)flakes.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,s:.03+Math.random()*.06,a:Math.random()*6});
+function frame(t){
+ const dt=Math.min((t-last)/1000,.05);last=t;cx.clearRect(0,0,W,H);
+ const floor=panel.offsetTop;cx.fillStyle='#fff';
+ for(const f of flakes){f.y+=f.s*dt*(1+f.r/3);if(f.y>1)f.y=0;const x=(f.x+Math.sin(t/2200+f.a)*.02)*W;cx.globalAlpha=.8;cx.beginPath();cx.arc(x,f.y*floor,f.r,0,7);cx.fill()}
+ if(rockets>0&&(wait-=dt)<0){wait=.55;rockets--;const x=W*(.12+Math.random()*.76),y=H*(.1+Math.random()*.22),c=['#ffd45e','#ff7d6b','#a8f0f0','#fff'][rockets%4];
+  for(let i=0;i<44;i++){const a=i/44*6.283,v=50+Math.random()*95;sparks.push({x,y,u:Math.cos(a)*v,v:Math.sin(a)*v,l:1.5,c})}}
+ for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.l-=dt;if(p.l<=0){sparks.splice(i,1);continue}p.v+=45*dt;p.x+=p.u*dt;p.y+=p.v*dt;cx.globalAlpha=Math.min(1,p.l);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2.2,0,7);cx.fill()}
+ cx.globalAlpha=1;requestAnimationFrame(frame);
+}
+if(!still)requestAnimationFrame(frame);
+start();
+}
+</script>
+</body>
+</html>
