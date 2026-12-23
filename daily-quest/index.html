@@ -244,7 +244,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 #summitFlag{transform-origin:0 0;transition:transform .6s cubic-bezier(.2,1.6,.4,1)}
 .camp{transition:opacity .4s}
 @media(max-width:420px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .tile:last-child{grid-column:1/-1}}
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:22;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:rgba(12,12,15,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px max(6px,calc((100vw - 640px)/2)) calc(10px + env(safe-area-inset-bottom))}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:22;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:rgba(12,12,15,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px max(6px,calc((100vw - 640px)/2)) calc(10px + env(safe-area-inset-bottom))}
 .bnav button{min-height:56px;padding:0;border:0;background:none;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;color:var(--mute)}
 .bnav span{line-height:1;display:grid;place-items:center}.bnav button[aria-current=true]{color:var(--ink);background:#1c1c21}
 .nowchip{margin-left:auto;min-height:38px;border-radius:999px;font-size:13px;padding:0 12px;background:#1f1f25;border:1px solid var(--gold);color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw;font-variant-numeric:tabular-nums}
@@ -296,7 +296,6 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     <div class="nb">Daily Quest</div>
     <div class="grp">Main</div>
     <button data-view="today"><span class="ni" data-ic="todo"></span>Today</button>
-    <button data-view="time"><span class="ni" data-ic="clock"></span>My 24 hours</button>
     <button data-view="money"><span class="ni" data-ic="wallet"></span>Money</button>
     <button data-view="stats"><span class="ni" data-ic="chart"></span>Stats</button>
         <div class="grp">More</div>
@@ -383,7 +382,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     <div class="edit" id="edit">
       <div id="erows"></div>
       <div class="row"><button id="addRow">+ Add task</button><button class="go" id="saveTpl">Save</button><button id="cancelEdit">Cancel</button></div>
-      <p class="small" style="margin:10px 0 0">Tap ↻ to make a task repeat every day. Tasks marked Daily appear on every new day; deleting one here removes it from future days too. Other tasks apply to today only. Study time from the timer and hours in My 24 hours counts toward your hours goal.</p>
+      <p class="small" style="margin:10px 0 0">Tap ↻ to make a task repeat every day. Tasks marked Daily appear on every new day; deleting one here removes it from future days too. Other tasks apply to today only. Study time from the timer in Stats counts toward your hours goal.</p>
     </div>
   </div>
 
@@ -402,28 +401,6 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <div class="list" id="hbList"></div>
       <p class="small" style="margin:14px 2px 0">Habits repeat every day and are separate from your quests in Today. Tap ✓ for today, or tap a day letter to fix an earlier day this week.</p>
     </div>
-  </div>
-  <div id="vTime" hidden>
-    <div class="sect" style="margin-top:6px"><div class="hh"><div><div class="hk" id="tmDate"></div><h2 class="big">My 24 hours</h2></div><div class="yr"><button id="tmPrev" aria-label="Previous day">‹</button><button id="tmNext" aria-label="Next day">›</button></div></div></div>
-    <div class="p" id="tmNowP">
-      <span class="sub">Timer</span><div class="tmclk" id="tmClock">0:00:00</div>
-      <div class="small" id="tmNowTxt"></div>
-      <form id="tmGo" class="tmgo" autocomplete="off"><input id="tmTxt" maxlength="120" enterkeyhint="go" placeholder="What are you doing? e.g. IELTS listening" aria-label="What are you doing?"><button class="go" id="tmStartBtn">Start</button></form><div class="chips" id="tmRecent"></div>
-      <button id="tmStop" class="x" hidden style="width:100%;margin-top:10px">Stop and save</button>
-    </div>
-    <div class="p">
-      <div class="tmring"><svg id="tmRing" viewBox="0 0 260 260" role="img" aria-label="How the day was spent, as a 24-hour clock"></svg><div class="tmc"><b id="tmTracked">0 h</b><span id="tmTrackedSub">of 24 h tracked</span></div></div>
-      <div id="tmBreak" style="margin-top:12px"></div>
-      <ul class="insight" id="tmIns"></ul>
-    </div>
-    <div class="p" hidden>
-      <span class="sub">Add time by hand</span>
-      <form id="tmForm" class="tmform" autocomplete="off"><select id="tmCat" aria-label="Activity"></select><input id="tmS" type="time" aria-label="From"><input id="tmE" type="time" aria-label="To"><button class="go">Add</button></form>
-      <div class="small" id="tmErr" role="alert" style="margin-top:8px">For sleep like 23:00 → 07:00, the part after midnight goes to the next day.</div>
-    </div>
-    <div class="p"><div class="row between"><span class="sub">Hour by hour</span><span class="small" id="tmFilled"></span></div><div class="small">Write what you did, then press Enter to add another thing in the same hour. Enter on an empty line jumps to the next hour. It saves by itself. In the chart, one hour is split equally between its activities. The timer fills empty hours by itself.</div><div id="tmHours" class="hrs"></div></div>
-    <div class="p" id="tmListP" hidden><span class="sub">Timer log</span><div id="tmList" style="margin-top:6px"></div></div>
-    <div class="p"><div class="row between"><span class="sub">Last 7 days</span><span class="small" id="tmWkN"></span></div><div class="tmweek" id="tmWeek"></div><div id="tmAvg" style="margin-top:12px"></div><ul class="insight" id="tmWkIns"></ul></div>
   </div>
   <div id="vPlan" class="plan" hidden>
     <div class="p">
@@ -472,6 +449,13 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <div class="kp" style="--fg:#9fdcd0;--b1:#12211f;--b2:#2c544e"><span class="hc-ic">📅</span><b id="kAvg">0 h</b><span>a day on average</span><small id="kAvgSub"></small></div>
       <div class="kp" style="--fg:#b6aaf4;--b1:#18182a;--b2:#3a3666"><span class="hc-ic">✅</span><b id="kRate">–</b><span>of tasks done</span><small id="kRateSub"></small></div>
     </div>
+    <div class="p" id="tmNowP">
+      <span class="sub">Timer</span><div class="tmclk" id="tmClock">0:00:00</div>
+      <div class="small" id="tmNowTxt"></div>
+      <form id="tmGo" class="tmgo" autocomplete="off"><input id="tmTxt" maxlength="120" enterkeyhint="go" placeholder="What are you doing? e.g. IELTS listening" aria-label="What are you doing?"><button class="go" id="tmStartBtn">Start</button></form><div class="chips" id="tmRecent"></div>
+      <button id="tmStop" class="x" hidden style="width:100%;margin-top:10px">Stop and save</button>
+    </div>
+    <div class="p" id="tmListP" hidden><span class="sub">Timer log today</span><div id="tmList" style="margin-top:6px"></div></div>
     <div class="p">
       <div class="row between"><div><span class="sub">This week</span><div class="small" id="wkCmp"></div></div><b class="bigN" id="wkTot">0 h</b></div>
       <div class="wkb" id="wkBars"></div>
@@ -502,7 +486,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   <div class="status" id="status">Loading…</div>
 </div>
 
-<nav class="bnav" id="bnav" aria-label="Main"><button data-go="today"><span data-ic="todo"></span>Today</button><button data-go="stats"><span data-ic="chart"></span>Stats</button><button data-go="time"><span data-ic="clock"></span>24 h</button><button data-go="money"><span data-ic="wallet"></span>Money</button><button data-go="menu"><span data-ic="menu"></span>More</button></nav>
+<nav class="bnav" id="bnav" aria-label="Main"><button data-go="today"><span data-ic="todo"></span>Today</button><button data-go="stats"><span data-ic="chart"></span>Stats</button><button data-go="money"><span data-ic="wallet"></span>Money</button><button data-go="menu"><span data-ic="menu"></span>More</button></nav>
 <script>
 /* Local storage shim: replaces the artifact database so the page works as a normal website. Data stays on this device. */
 window.claude=window.claude||{use:async function(){
@@ -773,10 +757,10 @@ $("#metric").addEventListener("click",e=>{const b=e.target.closest("[data-m]");i
 $("#range").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;statR=+b.dataset.r;$("#range").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));drawChart()});
 const statRO=new ResizeObserver(()=>renderStats());statRO.observe($("#chart"));
 
-function showView(v){const GV=Object.keys(SEC||{});if(!["today","habits","time","plan","money","stats",...GV].includes(v))v="today";curView=v;$("#vGen").hidden=!GV.includes(v);$("#vToday").hidden=v!=="today";$("#vHabits").hidden=v!=="habits";$("#vTime").hidden=v!=="time";document.querySelectorAll("#bnav [data-go]").forEach(b=>b.setAttribute("aria-current",b.dataset.go===v||(b.dataset.go==="menu"&&!["today","stats","time","money"].includes(v))));$("#vPlan").hidden=v!=="plan";$("#vMoney").hidden=v!=="money";$("#vStats").hidden=v!=="stats";
+function showView(v){const GV=Object.keys(SEC||{});if(!["today","habits","plan","money","stats",...GV].includes(v))v="today";curView=v;$("#vGen").hidden=!GV.includes(v);$("#vToday").hidden=v!=="today";$("#vHabits").hidden=v!=="habits";document.querySelectorAll("#bnav [data-go]").forEach(b=>b.setAttribute("aria-current",b.dataset.go===v||(b.dataset.go==="menu"&&!["today","stats","money"].includes(v))));$("#vPlan").hidden=v!=="plan";$("#vMoney").hidden=v!=="money";$("#vStats").hidden=v!=="stats";
  document.querySelectorAll("#drawer [data-view]").forEach(b=>b.setAttribute("aria-current",b.dataset.view===v));$("#viewTitle").textContent=(VT&&VT[v])||"Daily Quest";closeMenu();if(GV.includes(v))genRender(v);
  try{history.replaceState(null,"",v==="today"?location.pathname+location.search:"#"+v)}catch(_){}
- window.scrollTo({top:0});if(v==="stats")renderStats();if(v==="plan")renderPlan();if(v==="money")renderMoney();if(v==="habits")renderHabits();if(v==="time"){tOff=0;tDefaults();renderTime()}updTimerUI()}
+ window.scrollTo({top:0});if(v==="stats")renderStats();if(v==="plan")renderPlan();if(v==="money")renderMoney();if(v==="habits")renderHabits();if(v==="stats")renderTime();updTimerUI()}
 $("#drawer").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b)showView(b.dataset.view);else if(e.target.classList.contains("scrim"))closeMenu()});
 addEventListener("hashchange",()=>showView(location.hash.slice(1)||"today"));
 
@@ -916,14 +900,12 @@ function drawHabits(){const n=new Date(),tk=key(n),ks=Array.from({length:30},(_,
 const ICONS={mountain:"M3 20l6.5-11 4 6 2.5-4L21 20z",repeat:"M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3",clock:"M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 2",wallet:"M4 6h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 6a2 2 0 0 1 2-2h10M16 13h1",menu:"M4 6h16M4 12h16M4 18h16",flag:"M5 21V4M5 4h12l-2.5 4L17 12H5",chart:"M3 20h18M7 16v-5M12 16V6M17 16v-8",diary:"M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6",vocab:"M4 19l5-14 5 14M6 14h6M16 9h5M18.5 6.5v5",essay:"M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4",mistake:"M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9 9l6 6M15 9l-6 6",todo:"M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11",puzzle:"M4 4h6v3a2 2 0 1 0 4 0V4h6v6h-3a2 2 0 1 0 0 4h3v6H4z",bulb:"M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z",books:"M4 4h4v16H4zM10 4h4v16h-4zM15.5 5.5l3-.8 3.5 14.5-3 .8z",sleep:"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z",work:"M4 9h12v4a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3",study:"M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z",sport:"M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12",road:"M6 4h12a1 1 0 0 1 1 1v11H5V5a1 1 0 0 1 1-1zM5 11h14M8 19v-3M16 19v-3M8.5 13.5h.01M15.5 13.5h.01",food:"M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 1.5-3 4-3 7h3",phone:"M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2",rest:"M7 8h10a5 5 0 0 1 0 10c-1.5 0-2.5-1-3-2h-4c-.5 1-1.5 2-3 2A5 5 0 0 1 7 8zM8 11v4M6 13h4M16 12h.01M18 14h.01",people:"M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3",home:"M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6",other:"M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0",dot:"M11 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0",down:"M12 4v12M7 11l5 5 5-5"};
 const IC=(n,s=20,c)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${c?` style="color:${c}"`:""}><path d="${ICONS[n]||ICONS.other}"/></svg>`;
 
-/* ---------- My 24 hours ---------- */
+/* ---------- Timer (the 24-hour page was removed; its saved data stays) ---------- */
 const TC=[["sleep","Sleep","😴","#9fc6ee"],["work","Work at Bal","☕","#ecc9a0"],["study","Study","📚","#ffd166"],["sport","Gym & sport","🏋️","#9fdcd0"],["road","Commute","🚌","#93a6c4"],["food","Food & self-care","🍽️","#f2a9ad"],["phone","Social media","📱","#ff8a80"],["rest","Rest & fun","🎮","#b6aaf4"],["people","Friends & family","👥","#eaa6e4"],["home","Chores","🧹","#7ddc9a"],["other","Other","⭐","#c8d6ee"]];
 const TCM=Object.fromEntries(TC.map(c=>[c[0],c]));TC.forEach(c=>c[2]=IC(c[0],16,c[3]));
-let tdays={},tPend={},tWr={},tAg={},timer={on:false,txt:"",ts:0,updated:0},timerPend=false,tOff=0,tLastMin=-1,tVer=0;
-const TM_HINT="For sleep like 23:00 → 07:00, the part after midnight goes to the next day.";
+let tdays={},tPend={},tWr={},tAg={},timer={on:false,txt:"",ts:0,updated:0},timerPend=false,tLastMin=-1,tVer=0;
 const hm=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60),r=m%60;return h?(r?`${h} h ${r} min`:`${h} h`):`${r} min`};
 const hhmm=m=>`${String(Math.floor(m/60)%24).padStart(2,"0")}:${String(Math.floor(m%60)).padStart(2,"0")}`;
-const tDate=off=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate()+off)};
 const minOf=d=>d.getHours()*60+d.getMinutes();
 const clk=ms=>{const s=Math.max(0,Math.floor(ms/1000));return `${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`};
 function saveT(k){tVer++;tPend[k]=true;if(tdays[k])tdays[k].updated=Date.now();setTimeout(async()=>{if(!db){status("Storage isn't available here, so time isn't saved.");return}
@@ -941,12 +923,7 @@ function tArr(k,noLive){const A=new Array(1440).fill(null),D=tdays[k];
  return A}
 const smC={};let smV=-1;
 function studyMin(k){if(smV!==tVer){for(const x in smC)delete smC[x];smV=tVer}if(k in smC)return smC[k];const D=tdays[k];let v=0;if(D&&((D.blocks&&D.blocks.length)||(D.hours&&Object.keys(D.hours).length)))v=tArr(k,1).filter(c=>c==="study").length;return smC[k]=v}
-function tTot(A,nowM){const t={};let n=0,un=0,fu=0;A.forEach((c,m)=>{if(c){t[c]=(t[c]||0)+1;n++}else if(m<nowM)un++;else fu++});return {t,n,un,fu}}
 function saveTimer(){timerPend=true;if(!db)return;db.doc("settings/timer").set(timer).then(()=>{timerPend=false;status("Saved")}).catch(()=>{timerPend=false;status("Couldn't save the timer.")})}
-function tStartOld(cat){const now=Date.now(),was=timer.cat;if(was)tCommit(timer.ts,now,was);
- if(was===cat){timer={cat:null,ts:0,updated:now};toast("Timer stopped")}
- else{timer={cat,ts:now,updated:now};toast(`${TCM[cat][2]} ${TCM[cat][1]}: timer started`);tone(880,0,.12,.07,"sine");buzz(15)}
- saveTimer();updTimerUI();renderTime()}
 const sh=t=>t.length>26?t.slice(0,25)+"…":t;
 function tStart(txt){txt=String(txt||"").trim().slice(0,120);if(!txt){$("#tmTxt").focus();return}const now=Date.now();
  if(timer.on&&now-timer.ts>=6e4)tCommit(timer.ts,now,tCat(timer.txt)||"other",timer.txt);
@@ -954,105 +931,32 @@ function tStart(txt){txt=String(txt||"").trim().slice(0,120);if(!txt){$("#tmTxt"
 function tStop(){if(!timer.on)return;const now=Date.now(),el=now-timer.ts,ok=el>=6e4;if(ok)tCommit(timer.ts,now,tCat(timer.txt)||"other",timer.txt);
  toast(ok?`Saved: ${sh(timer.txt)} · ${hm(el/6e4)}`:"Under a minute, so it wasn't saved");timer={on:false,txt:"",ts:0,updated:now};if(ok){tone(660,0,.15,.08,"sine");buzz(20)}saveTimer();updTimerUI();renderTime();render()}
 function updTimerUI(){const on=!!timer.on,el=Date.now()-timer.ts,ch=$("#nowChip");
- ch.hidden=!on||curView==="time";if(on)ch.textContent=`${sh(timer.txt)} · ${clk(el)}`;
+ ch.hidden=!on||curView==="stats";if(on)ch.textContent=`${sh(timer.txt)} · ${clk(el)}`;
  const c=$("#tmClock");c.textContent=on?clk(el):"0:00:00";c.classList.toggle("on",on);
- $("#tmNowTxt").textContent=on?`${timer.txt} · since ${hhmm(minOf(new Date(timer.ts)))}`:"Write what you're starting and tap Start. When you stop, the time is saved to your day.";
+ $("#tmNowTxt").textContent=on?`${timer.txt} · since ${hhmm(minOf(new Date(timer.ts)))}`:"Write what you're starting and tap Start. Study time is added to your stats when you stop.";
  $("#tmStop").hidden=!on;$("#tmStartBtn").textContent=on?"Next":"Start";$("#tmTxt").placeholder=on?"What's next? (saves the current one)":"What are you doing? e.g. IELTS listening"}
-function updTimerUIOld(){const c=timer.cat&&TCM[timer.cat],el=Date.now()-timer.ts,ch=$("#nowChip");
- ch.hidden=!c||curView==="time";if(c)ch.textContent=`${c[2]} ${c[1]} · ${clk(el)}`;
- $("#tmClock").textContent=c?clk(el):"";
- $("#tmNowTxt").textContent=c?`${c[2]} ${c[1]} since ${hhmm(minOf(new Date(timer.ts)))}. Tap another activity to switch, or the same one to stop.`:"Tap what you're doing right now. The timer keeps running until you tap something else.";
- $("#tmStop").hidden=!c;
- document.querySelectorAll("#tmCats [data-tc]").forEach(b=>{const on=b.dataset.tc===timer.cat;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
-function tDefaults(){const k=key(tDate(tOff)),D=tdays[k],isT=tOff===0,nowM=isT?minOf(new Date()):1440,ends=D&&D.blocks?D.blocks.map(b=>b.e).filter(e=>e<1440&&e<=nowM):[];
- let s=ends.length?Math.max(...ends):Math.max(0,(isT?nowM:540)-60),e=isT?nowM:s+60;if(e<=s)e=s+30;$("#tmS").value=hhmm(s);$("#tmE").value=hhmm(e%1440)}
-function drawRing(A,nowM){const cx=130,cy=130,r=98,P=m=>{const a=m/1440*2*Math.PI-Math.PI/2;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]};
- const col=c=>c==="_fut"?"#18181c":c==="_none"?"#2c2c33":TCM[c][3];let o="",st=0,cur=null;
- const seg=(a,b,c)=>{if(b-a>=1440){o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col(c)}" stroke-width="24"/>`;return}const [x0,y0]=P(a),[x1,y1]=P(b);o+=`<path d="M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${b-a>720?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}" fill="none" stroke="${col(c)}" stroke-width="24"/>`};
- for(let m=0;m<=1440;m++){const c=m<1440?(A[m]||(m>=nowM?"_fut":"_none")):null;if(c!==cur){if(cur!==null)seg(st,m,cur);cur=c;st=m}}
- for(let h=0;h<24;h++){const a=h/24*2*Math.PI-Math.PI/2,r1=113,r2=h%6?117:122;o+=`<line x1="${(cx+r1*Math.cos(a)).toFixed(1)}" y1="${(cy+r1*Math.sin(a)).toFixed(1)}" x2="${(cx+r2*Math.cos(a)).toFixed(1)}" y2="${(cy+r2*Math.sin(a)).toFixed(1)}" stroke="#55555f" stroke-width="${h%6?1:1.8}"/>`}
- [[0,"00:00"],[6,"06:00"],[12,"12:00"],[18,"18:00"]].forEach(([h,l])=>{const a=h/24*2*Math.PI-Math.PI/2;o+=`<text x="${(cx+70*Math.cos(a)).toFixed(1)}" y="${(cy+70*Math.sin(a)+3.5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#6f6f7a">${l}</text>`});
- if(nowM<1440){const a=nowM/1440*2*Math.PI-Math.PI/2;o+=`<line x1="${(cx+84*Math.cos(a)).toFixed(1)}" y1="${(cy+84*Math.sin(a)).toFixed(1)}" x2="${(cx+112*Math.cos(a)).toFixed(1)}" y2="${(cy+112*Math.sin(a)).toFixed(1)}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`}
- $("#tmRing").innerHTML=o}
-const tRow=(l,v,c,tail)=>`<div class="cat tm"><span>${l}</span><div class="b"><i style="width:${(v/1440*100).toFixed(1)}%;background:${c}"></i></div><em>${tail}</em></div>`;
-function renderTime(){if($("#vTime").hidden)return;const d=tDate(tOff),k=key(d),isT=tOff===0,nowM=isT?minOf(new Date()):1440,A=tArr(k),{t,n,un,fu}=tTot(A,nowM);
- $("#tmDate").textContent=(isT?"Today · ":tOff===-1?"Yesterday · ":"")+d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"});
- $("#tmNext").disabled=tOff>=0;renderHours(k);$("#tmNowP").hidden=!isT;
- {const rec=[];Object.values(tdays).flatMap(D=>(D.blocks||[]).filter(b=>b.txt)).sort((a,b)=>(b.ts||0)-(a.ts||0)).forEach(b=>{const t=String(b.txt).trim();if(t&&rec.length<6&&!rec.some(r=>r.toLowerCase()===t.toLowerCase())&&!(timer.on&&t===timer.txt))rec.push(t)});
- $("#tmRecent").innerHTML=rec.map(t=>`<button type="button" data-rt="${esc(t)}">${esc(sh(t))}</button>`).join("")}
- drawRing(A,nowM);$("#tmTracked").textContent=Math.round(n/6)/10+" h";
- const rows=TC.filter(c=>t[c[0]]).sort((a,b)=>t[b[0]]-t[a[0]]).map(c=>[`${c[2]} ${c[1]}`,t[c[0]],c[3]]);
- if(un)rows.push([isT?"Not tracked yet":"Not tracked",un,"#3a3a42"]);if(fu)rows.push(["Still ahead today",fu,"#26262c"]);
- $("#tmBreak").innerHTML=rows.map(([l,v,c])=>tRow(l,v,c,`${hm(v)} · ${Math.round(v/1440*100)}%`)).join("");
- const L=[];if(!n)L.push("Nothing written for this day yet. Fill in the hours below.");
- else{if(isT)L.push(`You've tracked ${hm(n)} of today so far.`);
-  const dd=days[k],qt=dd&&dd.tasks?dd.tasks.length:0,qn=qt?dd.tasks.filter(x=>x.done).length:0,st=t.study||0;if(qt||st)L.push(`Study: ${hm(st)} · tasks done in Today: ${qn} of ${qt}.`);
-  const ph=t.phone||0;if(ph)L.push(ph>60?`Social media: ${hm(ph)}, ${hm(ph-60)} over your 1-hour limit.`:`Social media: ${hm(ph)}, within your 1-hour limit.`);
-  const sl=t.sleep||0;if(sl&&sl<420&&!isT)L.push(`Sleep: ${hm(sl)}, less than 7 hours.`);
-  if(!isT&&un>60)L.push(`${hm(un)} of this day isn't tracked. Fill in the empty hours below so the picture is complete.`)}
- $("#tmIns").innerHTML=L.map(x=>`<li>${esc(x)}</li>`).join("");
+/* the timer card and today's log live in Stats */
+function renderTime(){if($("#vStats").hidden)return;const k=key(new Date()),nowM=minOf(new Date());
+ const rec=[];Object.values(tdays).flatMap(D=>(D.blocks||[]).filter(b=>b.txt)).sort((a,b)=>(b.ts||0)-(a.ts||0)).forEach(b=>{const t=String(b.txt).trim();if(t&&rec.length<6&&!rec.some(r=>r.toLowerCase()===t.toLowerCase())&&!(timer.on&&t===timer.txt))rec.push(t)});
+ $("#tmRecent").innerHTML=rec.map(t=>`<button type="button" data-rt="${esc(t)}">${esc(sh(t))}</button>`).join("");
  const D=tdays[k],bl=D&&D.blocks?[...D.blocks].filter(b=>TCM[b.cat]).sort((a,b)=>a.s-b.s):[];
- let tl=bl.map(b=>{const c=TCM[b.cat];return `<div class="entry"><i class="dot" style="background:${c[3]}"></i><div class="e1">${c[2]} ${esc(b.txt||c[1])}<small>${hhmm(b.s)}–${hhmm(b.e)} · ${hm(b.e-b.s)}</small></div><button data-tdel="${esc(b.id)}" aria-label="Delete this block">Delete</button></div>`}).join("");
- $("#tmListP").hidden=!bl.length&&!(timer.on&&isT);
- if(timer.on&&isT){const c=TCM[tCat(timer.txt)||"other"],ds=new Date(k+"T00:00:00").getTime(),s=Math.max(0,(timer.ts-ds)/6e4);tl+=`<div class="entry"><i class="dot" style="background:${c[3]}"></i><div class="e1">${c[2]} ${esc(timer.txt)} <span class="chip2" style="--fg:var(--gold)">now</span><small>${hhmm(s)}–now · ${hm(nowM-s)}</small></div></div>`}
- $("#tmList").innerHTML=tl||`<div class="small">No time blocks yet.</div>`;
- drawTWeek(k)}
-function drawTWeek(sel){const W=[];for(let i=6;i>=0;i--){const d=tDate(-i),k=key(d),nm=i===0?minOf(new Date()):1440;W.push({off:-i,d,k,...tTot(tArr(k),nm)})}
- $("#tmWeek").innerHTML=W.map(w=>`<button data-toff="${w.off}" class="${w.k===sel?"sel":""}" aria-label="${w.d.toLocaleDateString("en-GB",{weekday:"long"})}: ${hm(w.n)} tracked"><em>${w.n?Math.round(w.n/60)+" h":""}</em><span>${TC.filter(c=>w.t[c[0]]).map(c=>`<i style="height:${(w.t[c[0]]/1440*100).toFixed(2)}%;background:${c[3]}"></i>`).join("")}</span><b>${"MTWTFSS"[(w.d.getDay()+6)%7]}</b></button>`).join("");
- const td=W.filter(w=>w.n>=60),N=td.length,avg=c=>N?td.reduce((s,w)=>s+(w.t[c]||0),0)/N:0;
- $("#tmWkN").textContent=`${N} of 7 days tracked`;
- $("#tmAvg").innerHTML=N?TC.map(c=>[c,avg(c[0])]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(([c,v])=>tRow(`${c[2]} ${c[1]}`,v,c[3],`${hm(v)} a day`)).join(""):"";
- const L=[];if(!N)L.push("Track a few days and your weekly pattern will show up here.");
- else{const sl=avg("sleep"),st=avg("study"),ph=avg("phone"),wk=avg("work");
-  if(sl)L.push(`Average sleep: ${hm(sl)} a night${sl<420?", less than 7 hours":""}.`);
-  L.push(`Average study: ${hm(st)} a day. Your Expedition plan needs 3–4 h.`);
-  if(ph)L.push(`Social media: ${hm(ph)} a day, ${ph>60?"over":"within"} your 1-hour limit.`);
-  if(wk)L.push(`Work at Bal: ${hm(wk)} a day on average.`);
-  L.push("Averages count only days with at least 1 hour tracked.")}
- $("#tmWkIns").innerHTML=L.map(x=>`<li>${esc(x)}</li>`).join("")}
-
-$("#tmCat").innerHTML=TC.map(c=>`<option value="${c[0]}">${c[2]} ${esc(c[1])}</option>`).join("");
+ let tl=bl.map(b=>{const c=TCM[b.cat];return `<div class="entry"><i class="dot" style="background:${c[3]}"></i><div class="e1">${c[2]} ${esc(b.txt||c[1])}<small>${hhmm(b.s)}–${hhmm(b.e)} · ${hm(b.e-b.s)}</small></div><button data-tdel="${esc(b.id)}" aria-label="Delete this entry">Delete</button></div>`}).join("");
+ $("#tmListP").hidden=!bl.length&&!timer.on;
+ if(timer.on){const c=TCM[tCat(timer.txt)||"other"],ds=new Date(k+"T00:00:00").getTime(),a=Math.max(0,(timer.ts-ds)/6e4);tl+=`<div class="entry"><i class="dot" style="background:${c[3]}"></i><div class="e1">${c[2]} ${esc(timer.txt)} <span class="chip2" style="--fg:var(--gold)">now</span><small>${hhmm(a)}–now · ${hm(nowM-a)}</small></div></div>`}
+ $("#tmList").innerHTML=tl}
 $("#tmGo").addEventListener("submit",e=>{e.preventDefault();tStart($("#tmTxt").value)});
 $("#tmRecent").addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(b)tStart(b.dataset.rt)});
 $("#tmStop").addEventListener("click",tStop);
-$("#tmPrev").addEventListener("click",()=>{tOff--;tDefaults();renderTime()});
-$("#tmNext").addEventListener("click",()=>{if(tOff<0){tOff++;tDefaults();renderTime()}});
-$("#tmWeek").addEventListener("click",e=>{const b=e.target.closest("[data-toff]");if(!b)return;tOff=+b.dataset.toff;tDefaults();renderTime();window.scrollTo({top:0,behavior:"smooth"})});
-$("#tmList").addEventListener("click",e=>{const b=e.target.closest("[data-tdel]");if(!b)return;const k=key(tDate(tOff)),D=tdays[k];if(!D||!D.blocks)return;const i=D.blocks.findIndex(x=>x.id===b.dataset.tdel);if(i<0)return;D.blocks.splice(i,1);saveT(k);renderTime();toast("Block deleted")});
-$("#tmForm").addEventListener("submit",e=>{e.preventDefault();const p=v=>{const m=/^(\d{1,2}):(\d{2})/.exec(v||"");return m?+m[1]*60+ +m[2]:null},s=p($("#tmS").value),en=p($("#tmE").value),cat=$("#tmCat").value,k=key(tDate(tOff));
- if(s==null||en==null){$("#tmErr").textContent="Enter both times first.";return}if(s===en){$("#tmErr").textContent="“From” and “to” are the same time.";return}
- if(en>s)tAdd(k,cat,s,en);else{tAdd(k,cat,s,1440);tAdd(key(tDate(tOff+1)),cat,0,en)}
- $("#tmErr").textContent=TM_HINT;tDefaults();renderTime();toast(`${TCM[cat][2]} ${hm((en-s+1440)%1440)} added`);tone(880,0,.12,.07,"sine")});
-$("#nowChip").addEventListener("click",()=>showView("time"));
+$("#tmList").addEventListener("click",e=>{const b=e.target.closest("[data-tdel]");if(!b)return;const k=key(new Date()),D=tdays[k];if(!D||!D.blocks)return;const i=D.blocks.findIndex(x=>x.id===b.dataset.tdel);if(i<0)return;const b0=D.blocks.splice(i,1)[0];if(D.hours&&b0.txt)for(let h=Math.floor(b0.s/60);h*60<b0.e;h++)if(D.hours[h]===b0.txt)delete D.hours[h];saveT(k);renderTime();render();renderStats();toast("Entry deleted")});
+$("#nowChip").addEventListener("click",()=>showView("stats"));
 $("#bnav").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;if(b.dataset.go==="menu")openMenu();else showView(b.dataset.go)});
 updTimerUI();
 setInterval(()=>{updTimerUI();const m=new Date().getMinutes();if(m!==tLastMin){tLastMin=m;renderTime()}},1000);
 
-/* ---------- hour-by-hour journal ---------- */
+/* ---------- activity names ---------- */
 const TKW=[["sleep",/спал|сплю|спать|сон|дрем|sleep|nap/i],["work",/работ|смен|кафе|офиц|бал(?!л)|work|shift/i],["study",/claude|нейросет|приложени|application|coding|build|учил|учу|учеб|учёб|урок|курс|англ|франц|турец|грамм|слов|эссе|матем|програм|код|книг|читал|психол|study|ielts|english|french|turk|grammar|vocab|essay|writing|reading|listening|math|python|cs50|lesson|course|book/i],["sport",/push.?ups?|pull.?ups?|squats?|присед|подтяг|спортзал|в зал|зале|спорт|трен|пробеж|бегал|футбол|отжим|плав|gym|workout|running|football/i],["road",/дорог|ехал|еду|автобус|такси|метро|в пути|bus|taxi|commute/i],["food",/проснул|wak(?:e|ing) up|завтрак|обед|ужин|поел|кушал|еда|готовил|душ|breakfast|lunch|dinner|cook|shower|eating/i],["phone",/телефон|тикток|инст|ютуб|рилс|шортс|соцсет|скрол|телеграм|tiktok|insta|youtube|reels|shorts|scroll|phone|telegram/i],["people",/друз|семь|мам|пап|брат|сестр|родител|гулял|прогул|встреч|friend|family|walk/i],["rest",/отдых|игр|майнкрафт|аниме|ван пис|фильм|сериал|кино|ничего|minecraft|anime|one piece|film|movie|game|rest|chill/i],["home",/убор|убирал|стир|посуд|магазин|clean|chores|laundry|shop/i]];
 function tCat(v){v=String(v||"").trim();if(!v)return null;const f=TKW.find(([,r])=>r.test(v));return f?f[0]:"other"}
-let hrT=0;
-const p2=h=>String(h%24).padStart(2,"0")+":00";
 function hrItems(v){return String(v||"").split("\n").filter(x=>x.trim())}
-function hrLine(h,t,add){const c=t?TCM[tCat(t)]:null;return `<div class="hrx${add?" add":""}"><span class="hri" style="color:${c?c[3]:"#3a3a42"}">${IC(c?c[0]:"dot",18)}</span><input data-h="${h}" value="${esc(t)}" maxlength="120" enterkeyhint="enter" aria-label="${p2(h)} to ${p2(+h+1)}">${add?"<span></span>":`<button class="hrd" aria-label="Delete this activity">×</button>`}</div>`}
-function hrRow(k,h){const H=(tdays[k]&&tdays[k].hours)||{},L=hrItems(H[h]),isT=k===key(new Date()),nh=new Date().getHours(),fut=isT&&h>nh,rep=!L.length&&h>0&&hrItems(H[h-1]).length;
- const add=hrLine(h,"",true).replace("<input ",`<input placeholder="${L.length?"+ add another":fut?"":"What did you do?"}" `);
- return `<div class="hr${isT&&h===nh?" now":""}${fut?" fut":""}" data-row="${h}"><span class="hrt">${p2(h)}</span><div>${L.map(t=>hrLine(h,t)).join("")}${add}</div>${rep?`<button class="hrr" data-rep="${h}" aria-label="Same as the hour before">${IC("down",16)}</button>`:"<span></span>"}</div>`}
-function hrStore(row){const k=key(tDate(tOff)),h=row.dataset.row,D=tdays[k]=tdays[k]||{date:k,blocks:[],updated:0};D.hours=D.hours||{};
- const v=[...row.querySelectorAll("input")].map(i=>i.value.slice(0,120).trim()).filter(Boolean).join("\n");if(v)D.hours[h]=v;else delete D.hours[h];
- tPend[k]=true;clearTimeout(hrT);hrT=setTimeout(()=>{saveT(k);renderTime()},600)}
-function hrRedraw(row){const h=+row.dataset.row;row.outerHTML=hrRow(key(tDate(tOff)),h);return $(`#tmHours [data-row="${h}"] .add input`)}
-function renderHours(k){const a=document.activeElement;if(a&&a.tagName==="INPUT"&&a.closest("#tmHours"))return;
- const H=(tdays[k]&&tdays[k].hours)||{},f=Object.values(H).filter(v=>hrItems(v).length).length;
- $("#tmHours").innerHTML=Array.from({length:24},(_,h)=>hrRow(k,h)).join("");
- $("#tmFilled").textContent=`${f} of 24 written`}
-$("#tmHours").addEventListener("input",e=>{const i=e.target.closest("input[data-h]");if(!i)return;const v=i.value.trim(),c=v?TCM[tCat(v)]:null,ic=i.parentElement.querySelector(".hri");ic.style.color=c?c[3]:"#3a3a42";ic.innerHTML=IC(c?c[0]:"dot",18);hrStore(i.closest(".hr"))});
-$("#tmHours").addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault()});
-$("#tmHours").addEventListener("click",e=>{const b=e.target.closest(".hrd");if(!b)return;const row=b.closest(".hr");b.parentElement.remove();hrStore(row);hrRedraw(row)});
-$("#tmHours").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const i=e.target.closest("input[data-h]");if(!i)return;e.preventDefault();const row=i.closest(".hr");if(i.value.trim()){hrStore(row);hrRedraw(row).focus()}else{const n=$(`#tmHours [data-row="${+row.dataset.row+1}"] .add input`);if(n)n.focus();else i.blur()}});
-$("#tmHours").addEventListener("focusout",()=>setTimeout(()=>{const a=document.activeElement;if(!(a&&a.tagName==="INPUT"&&a.closest("#tmHours")))renderHours(key(tDate(tOff)))},80));
-$("#tmHours").addEventListener("click",e=>{const b=e.target.closest("[data-rep]");if(!b)return;const h=+b.dataset.rep,k=key(tDate(tOff)),D=tdays[k];if(!D||!D.hours||!D.hours[h-1])return;
- D.hours[h]=D.hours[h-1];saveT(k);renderTime();const n=$(`#tmHours [data-rep="${h+1}"]`);if(n)n.focus();buzz(10)});
 document.querySelectorAll("[data-ic]").forEach(e=>e.innerHTML=IC(e.dataset.ic,e.closest("#bnav")?22:18));
 
 /* ---------- Life sections (side menu) ---------- */
@@ -1095,7 +999,7 @@ var SEC={
   card:x=>`<div class="gh"><b>${KIC[x.kind]||"📚"} ${esc(x.title)}</b>${x.rate?`<span class="rate">${esc(x.rate)}</span>`:""}</div><div class="gm">${esc(x.kind||"")} · ${esc(x.st||"Want")}</div>${x.note?`<p class="clip">${esc(x.note)}</p>`:""}`}
 };
 for(const k in SEC)SEC[k].ic="";
-var VT={today:"Today",habits:"Habits & health",time:"My 24 hours",plan:"Expedition 2028",money:"Money",stats:"Stats"};for(const k in SEC)VT[k]=SEC[k].t;
+var VT={today:"Today",habits:"Habits & health",plan:"Expedition 2028",money:"Money",stats:"Stats"};for(const k in SEC)VT[k]=SEC[k].t;
 var gData={},gPend={},gFilt={},gQ={},gEdit=null,gDelArm=false,curView="today";
 const chip=t=>`<span class="chip2">${esc(t)}</span>`;
 const wc=t=>(String(t||"").trim().match(/\S+/g)||[]).length;
