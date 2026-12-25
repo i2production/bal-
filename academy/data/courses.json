@@ -6,13 +6,12 @@
   "chemistry",
   "ai",
   "datascience",
-  "business"
+  "business",
+  "math",
+  "physics",
+  "economics",
+  "philosophy",
+  "sociology"
  ],
- "comingSoon": [
-  "Математика",
-  "Физика",
-  "Экономика",
-  "Философия",
-  "Социология"
- ]
+ "comingSoon": []
 }
