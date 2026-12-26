@@ -283,9 +283,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .tpPct{font-size:34px;font-weight:800;color:var(--gold);line-height:1}
 #quick.show{grid-template-columns:minmax(0,1fr) auto}#erows .erow{grid-template-columns:minmax(0,1fr) auto auto}#erows .x.on{color:var(--accent,#c6f432);border-color:currentColor}
 .tmclk{font-size:clamp(44px,13vw,60px);font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:#55555f;margin:10px 0 2px;line-height:1.1}.tmclk.on{color:var(--gold)}
-#tmNowTxt{text-align:center;overflow-wrap:anywhere}
 .tmgo[hidden]{display:none}.tmgo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px}.tmgo button{min-width:84px}
-#tmRecent{margin:10px 0 0}#tmRecent:empty{display:none}
 .dayr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
 .dayr b{white-space:nowrap;text-align:right;min-width:5.6em}.dayr b.zero{color:var(--mute);font-weight:600}
 .day2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.day2 div{background:var(--panel2);border-radius:16px;padding:12px 14px}.day2 b{display:block;font-size:22px;font-weight:800;white-space:nowrap}.day2 span{font-size:13px;color:var(--mute)}
@@ -396,7 +394,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     <div class="edit" id="edit">
       <div id="erows"></div>
       <div class="row"><button id="addRow">+ Add task</button><button class="go" id="saveTpl">Save</button><button id="cancelEdit">Cancel</button></div>
-      <p class="small" style="margin:10px 0 0">Tap ↻ to make a task repeat every day. Tasks marked Daily appear on every new day; deleting one here removes it from future days too. Other tasks apply to today only. Study time from Pomodoro and the timer in Stats counts toward your hours goal.</p>
+      <p class="small" style="margin:10px 0 0">Tap ↻ to make a task repeat every day. Tasks marked Daily appear on every new day; deleting one here removes it from future days too. Other tasks apply to today only. Study time from Pomodoro counts toward your hours goal.</p>
     </div>
   </div>
 
@@ -464,14 +462,8 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <div class="kp" style="--fg:#9fdcd0;--b1:#12211f;--b2:#2c544e"><span class="hc-ic">📅</span><b id="kAvg">0 h</b><span>a day on average</span><small id="kAvgSub"></small></div>
       <div class="kp" style="--fg:#b6aaf4;--b1:#18182a;--b2:#3a3666"><span class="hc-ic">✅</span><b id="kRate">–</b><span>of tasks done</span><small id="kRateSub"></small></div>
     </div>
-    <div class="p" id="tmNowP">
-      <span class="sub">Timer</span><div class="tmclk" id="tmClock">0:00:00</div>
-      <div class="small" id="tmNowTxt"></div>
-      <form id="tmGo" class="tmgo" autocomplete="off"><input id="tmTxt" maxlength="120" enterkeyhint="go" placeholder="What are you doing? e.g. IELTS listening" aria-label="What are you doing?"><button class="go" id="tmStartBtn">Start</button></form><div class="chips" id="tmRecent"></div>
-      <button id="tmStop" class="x" hidden style="width:100%;margin-top:10px">Stop and save</button>
-    </div>
     <div class="p"><span class="sub">Pomodoro</span><div class="small" id="pmStats" style="margin-top:4px"></div></div>
-    <div class="p" id="tmListP" hidden><span class="sub">Timer log today</span><div id="tmList" style="margin-top:6px"></div></div>
+    <div class="p" id="tmListP" hidden><span class="sub">Study log today</span><div id="tmList" style="margin-top:6px"></div></div>
     <div class="p">
       <div class="row between"><div><span class="sub">This week</span><div class="small" id="wkCmp"></div></div><b class="bigN" id="wkTot">0 h</b></div>
       <div class="wkb" id="wkBars"></div>
@@ -924,7 +916,7 @@ const IC=(n,s=20,c)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="
 /* ---------- Timer (the 24-hour page was removed; its saved data stays) ---------- */
 const TC=[["sleep","Sleep","😴","#9fc6ee"],["work","Work at Bal","☕","#ecc9a0"],["study","Study","📚","#ffd166"],["sport","Gym & sport","🏋️","#9fdcd0"],["road","Commute","🚌","#93a6c4"],["food","Food & self-care","🍽️","#f2a9ad"],["phone","Social media","📱","#ff8a80"],["rest","Rest & fun","🎮","#b6aaf4"],["people","Friends & family","👥","#eaa6e4"],["home","Chores","🧹","#7ddc9a"],["other","Other","⭐","#c8d6ee"]];
 const TCM=Object.fromEntries(TC.map(c=>[c[0],c]));TC.forEach(c=>c[2]=IC(c[0],16,c[3]));
-let tdays={},tPend={},tWr={},tAg={},timer={on:false,txt:"",ts:0,updated:0},timerPend=false,tLastMin=-1,tVer=0;
+let tdays={},tPend={},tWr={},tAg={},tLastMin=-1,tVer=0;
 const hm=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60),r=m%60;return h?(r?`${h} h ${r} min`:`${h} h`):`${r} min`};
 const hhmm=m=>`${String(Math.floor(m/60)%24).padStart(2,"0")}:${String(Math.floor(m%60)).padStart(2,"0")}`;
 const minOf=d=>d.getHours()*60+d.getMinutes();
@@ -937,40 +929,23 @@ function tAdd(k,cat,s,e,txt,p){s=Math.max(0,Math.round(s));e=Math.min(1440,Math.
  if(txt&&!p){D.hours=D.hours||{};for(let h=Math.floor(s/60);h*60<e&&h<24;h++){const cov=Math.min(e,h*60+60)-Math.max(s,h*60);if(cov>=30&&!String(D.hours[h]||"").trim())D.hours[h]=txt}}
  saveT(k);return true}
 function tCommit(a,b,cat,txt,p){b=Math.min(b,a+18*36e5);while(a<b){const d=new Date(a),ds=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),nb=Math.min(b,ds+DAY);tAdd(key(d),cat,(a-ds)/6e4,(nb-ds)/6e4,txt,p&&(nb<b?2:p));a=nb}}
-function tArr(k,noLive){const A=new Array(1440).fill(null),D=tdays[k];
+function tArr(k){const A=new Array(1440).fill(null),D=tdays[k];
  if(D&&D.blocks)[...D.blocks].sort((x,y)=>(x.ts||0)-(y.ts||0)).forEach(b=>{if(!TCM[b.cat])return;for(let m=Math.max(0,b.s|0);m<Math.min(1440,b.e);m++)A[m]=b.cat});
  if(D&&D.hours)for(const h in D.hours){const L=hrItems(D.hours[h]);L.forEach((t,i)=>{const c=tCat(t),z=+h*60+Math.floor((i+1)*60/L.length);for(let m=+h*60+Math.floor(i*60/L.length);m<z&&m<1440;m++)A[m]=c})}
  if(D&&D.blocks)D.blocks.forEach(b=>{if(!b.p)return;for(let m=Math.max(0,b.s|0);m<Math.min(1440,b.e);m++)A[m]="study"});
- if(timer.on&&!noLive){const tc=tCat(timer.txt)||"other",ds=new Date(k+"T00:00:00").getTime(),a=Math.max(ds,timer.ts),b=Math.min(ds+DAY,Date.now());for(let m=Math.floor((a-ds)/6e4);m<Math.floor((b-ds)/6e4);m++)A[m]=tc}
  return A}
 const smC={};let smV=-1;
-function studyMin(k){if(smV!==tVer){for(const x in smC)delete smC[x];smV=tVer}if(k in smC)return smC[k];const D=tdays[k];let v=0;if(D&&((D.blocks&&D.blocks.length)||(D.hours&&Object.keys(D.hours).length)))v=tArr(k,1).filter(c=>c==="study").length;return smC[k]=v}
-function saveTimer(){timerPend=true;if(!db)return;db.doc("settings/timer").set(timer).then(()=>{timerPend=false;status("Saved")}).catch(()=>{timerPend=false;status("Couldn't save the timer.")})}
+function studyMin(k){if(smV!==tVer){for(const x in smC)delete smC[x];smV=tVer}if(k in smC)return smC[k];const D=tdays[k];let v=0;if(D&&((D.blocks&&D.blocks.length)||(D.hours&&Object.keys(D.hours).length)))v=tArr(k).filter(c=>c==="study").length;return smC[k]=v}
 const sh=t=>t.length>26?t.slice(0,25)+"…":t;
-function tStart(txt){txt=String(txt||"").trim().slice(0,120);if(!txt){$("#tmTxt").focus();return}if(pm.phase!=="idle")pStop();const now=Date.now();
- if(timer.on&&now-timer.ts>=6e4)tCommit(timer.ts,now,tCat(timer.txt)||"other",timer.txt);
- timer={on:true,txt,ts:now,updated:now};$("#tmTxt").value="";$("#tmTxt").blur();toast("Timer started: "+sh(txt));tone(880,0,.12,.07,"sine");buzz(15);saveTimer();updTimerUI();renderTime()}
-function tStop(){if(!timer.on)return;const now=Date.now(),el=now-timer.ts,ok=el>=6e4;if(ok)tCommit(timer.ts,now,tCat(timer.txt)||"other",timer.txt);
- toast(ok?`Saved: ${sh(timer.txt)} · ${hm(el/6e4)}`:"Under a minute, so it wasn't saved");timer={on:false,txt:"",ts:0,updated:now};if(ok){tone(660,0,.15,.08,"sine");buzz(20)}saveTimer();updTimerUI();renderTime();render()}
-function updTimerUI(){const on=!!timer.on,el=Date.now()-timer.ts,ch=$("#nowChip");
- const pon=pm.phase!=="idle";ch.hidden=on?curView==="stats":!pon||curView==="today";if(on)ch.textContent=`${sh(timer.txt)} · ${clk(el)}`;else if(pon)ch.textContent=`${pm.phase==="focus"?"Focus":"Break"} · ${mmss(pm.end-Date.now())}`;
- const c=$("#tmClock");c.textContent=on?clk(el):"0:00:00";c.classList.toggle("on",on);
- $("#tmNowTxt").textContent=on?`${timer.txt} · since ${hhmm(minOf(new Date(timer.ts)))}`:"Write what you're starting and tap Start. Study time is added to your stats when you stop.";
- $("#tmStop").hidden=!on;$("#tmStartBtn").textContent=on?"Next":"Start";$("#tmTxt").placeholder=on?"What's next? (saves the current one)":"What are you doing? e.g. IELTS listening"}
-/* the timer card and today's log live in Stats */
+function updTimerUI(){const ch=$("#nowChip"),pon=pm.phase!=="idle";ch.hidden=!pon||curView==="today";if(pon)ch.textContent=`${pm.phase==="focus"?"Focus":"Break"} · ${mmss(pm.end-Date.now())}`}
+/* today's study log lives in Stats */
 function renderTime(){if($("#vStats").hidden)return;const k=key(new Date()),nowM=minOf(new Date());
- const rec=[];Object.values(tdays).flatMap(D=>(D.blocks||[]).filter(b=>b.txt)).sort((a,b)=>(b.ts||0)-(a.ts||0)).forEach(b=>{const t=String(b.txt).trim();if(t&&rec.length<6&&!rec.some(r=>r.toLowerCase()===t.toLowerCase())&&!(timer.on&&t===timer.txt))rec.push(t)});
- $("#tmRecent").innerHTML=rec.map(t=>`<button type="button" data-rt="${esc(t)}">${esc(sh(t))}</button>`).join("");
  const D=tdays[k],bl=D&&D.blocks?[...D.blocks].filter(b=>TCM[b.cat]).sort((a,b)=>a.s-b.s):[];
  let tl=bl.map(b=>{const c=TCM[b.cat];return `<div class="entry"><i class="dot" style="background:${c[3]}"></i><div class="e1">${c[2]} ${esc(b.txt||c[1])}<small>${hhmm(b.s)}–${hhmm(b.e)} · ${hm(b.e-b.s)}</small></div><button data-tdel="${esc(b.id)}" aria-label="Delete this entry">Delete</button></div>`}).join("");
- $("#tmListP").hidden=!bl.length&&!timer.on;
- if(timer.on){const c=TCM[tCat(timer.txt)||"other"],ds=new Date(k+"T00:00:00").getTime(),a=Math.max(0,(timer.ts-ds)/6e4);tl+=`<div class="entry"><i class="dot" style="background:${c[3]}"></i><div class="e1">${c[2]} ${esc(timer.txt)} <span class="chip2" style="--fg:var(--gold)">now</span><small>${hhmm(a)}–now · ${hm(nowM-a)}</small></div></div>`}
+ $("#tmListP").hidden=!bl.length;
  $("#tmList").innerHTML=tl}
-$("#tmGo").addEventListener("submit",e=>{e.preventDefault();tStart($("#tmTxt").value)});
-$("#tmRecent").addEventListener("click",e=>{const b=e.target.closest("[data-rt]");if(b)tStart(b.dataset.rt)});
-$("#tmStop").addEventListener("click",tStop);
 $("#tmList").addEventListener("click",e=>{const b=e.target.closest("[data-tdel]");if(!b)return;const k=key(new Date()),D=tdays[k];if(!D||!D.blocks)return;const i=D.blocks.findIndex(x=>x.id===b.dataset.tdel);if(i<0)return;const b0=D.blocks.splice(i,1)[0];if(D.hours&&b0.txt&&!b0.p)for(let h=Math.floor(b0.s/60);h*60<b0.e;h++)if(D.hours[h]===b0.txt)delete D.hours[h];saveT(k);renderTime();render();renderStats();toast("Entry deleted")});
-$("#nowChip").addEventListener("click",()=>showView(timer.on?"stats":"today"));
+$("#nowChip").addEventListener("click",()=>showView("today"));
 $("#bnav").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;if(b.dataset.go==="menu")openMenu();else showView(b.dataset.go)});
 /* ---------- Pomodoro: finished focus time is saved as study time ---------- */
 const PM={"25":{f:25,b:5,l:15},"50":{f:50,b:10,l:20}};
@@ -981,7 +956,7 @@ function mmss(ms){const s=Math.max(0,Math.ceil(ms/1000));return `${String(Math.f
 function pChime(){[660,880,1100].forEach((f,i)=>tone(f,i*.18,.3,.14));buzz([200,100,200])}
 async function pAwake(){try{if(pm.phase!=="idle"){if(navigator.wakeLock&&(!pmLock||pmLock.released))pmLock=await navigator.wakeLock.request("screen")}else if(pmLock){await pmLock.release();pmLock=null}}catch(_){}}
 function pLog(end,full){if(end-pm.ts<6e4)return false;tCommit(pm.ts,end,"study",pm.txt||"Pomodoro",full?1:2);return true}
-function pStart(){if(!pmReady)return;if(timer.on)tStop();const now=Date.now(),td=key(new Date());if(pm.day!==td){pm.n=0;pm.day=td}
+function pStart(){if(!pmReady)return;const now=Date.now(),td=key(new Date());if(pm.day!==td){pm.n=0;pm.day=td}
  pm={...pm,phase:"focus",ts:now,end:now+PM[pm.mode].f*6e4,txt:$("#pmTxt").value.trim().slice(0,120)};$("#pmTxt").blur();tone(880,0,.12,.07,"sine");buzz(15);pSave();pAwake();pUI();updTimerUI();
  if(pm.ring)location.href=`shortcuts://run-shortcut?name=Pomodoro&input=text&text=${PM[pm.mode].f}`}
 function pStop(){if(!pmReady||pm.phase==="idle")return;
@@ -1142,7 +1117,6 @@ day=newDay();days[today]=day;render();
  try{gSubscribe()}catch(_){}
  db.collection("time").onSnapshot(sn=>{const nx={};for(const d of sn.docs||[]){try{const v=JSON.parse(JSON.stringify(d.data()));if(v&&Array.isArray(v.blocks))nx[d.id]=v}catch(_){}}
   for(const k in tdays){if(tPend[k]||(nx[k]&&(+nx[k].updated||0)<(+tdays[k].updated||0))||(!nx[k]&&(tdays[k].blocks||[]).length))nx[k]=tdays[k]}tdays=nx;tVer++;pmReady=true;pTick();pUI();renderTime();if(!$("#vToday").hidden||!$("#vStats").hidden)render()},()=>{});
- db.doc("settings/timer").onSnapshot(sn=>{if(sn.exists&&!timerPend){try{const v=JSON.parse(JSON.stringify(sn.data()));if((+v.updated||0)>=(+timer.updated||0))timer={on:!!v.on,txt:String(v.txt||""),ts:+v.ts||0,updated:+v.updated||0}}catch(_){}}updTimerUI();renderTime()},()=>{});
  db.doc("settings/template").onSnapshot(s=>{if(s.exists){try{const v=JSON.parse(JSON.stringify(s.data()));if(Array.isArray(v.tasks)&&(+v.updated||0)>=(+tpl.updated||0))tpl=v}catch(_){}}gotTpl=true;ready()},()=>{gotTpl=true;ready()});
  db.collection("days").onSnapshot(s=>{
   const next={};for(const d of s.docs||[]){try{const v=JSON.parse(JSON.stringify(d.data()));if(v&&Array.isArray(v.tasks)){v.fired=v.fired||[];next[d.id]=v}}catch(_){}}
