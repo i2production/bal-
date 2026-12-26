@@ -159,17 +159,17 @@
           {
            "id": "hosp-m43-1",
            "title": "Типы заведений общепита",
-           "file": null
+           "file": "lessons/hosp-m43-1.json"
           },
           {
            "id": "hosp-m43-2",
            "title": "Зал, кухня и бар: кто за что отвечает",
-           "file": null
+           "file": "lessons/hosp-m43-2.json"
           },
           {
            "id": "hosp-m43-3",
            "title": "Путь заказа и работа кухни",
-           "file": null
+           "file": "lessons/hosp-m43-3.json"
           }
          ]
         },
@@ -184,22 +184,22 @@
           {
            "id": "hosp-m44-1",
            "title": "Меню как оферта и инженерия меню",
-           "file": null
+           "file": "lessons/hosp-m44-1.json"
           },
           {
            "id": "hosp-m44-2",
            "title": "Склад, FIFO и списания",
-           "file": null
+           "file": "lessons/hosp-m44-2.json"
           },
           {
            "id": "hosp-m44-3",
            "title": "Открытие и закрытие смены",
-           "file": null
+           "file": "lessons/hosp-m44-3.json"
           },
           {
            "id": "hosp-m44-4",
            "title": "Доставка и навынос",
-           "file": null
+           "file": "lessons/hosp-m44-4.json"
           }
          ]
         },
@@ -214,22 +214,22 @@
           {
            "id": "hosp-m45-1",
            "title": "Касса и фискальный чек",
-           "file": null
+           "file": "lessons/hosp-m45-1.json"
           },
           {
            "id": "hosp-m45-2",
            "title": "Ошибки и мошенничество на кассе",
-           "file": null
+           "file": "lessons/hosp-m45-2.json"
           },
           {
            "id": "hosp-m45-3",
            "title": "Экономика ресторана: food cost и prime cost",
-           "file": null
+           "file": "lessons/hosp-m45-3.json"
           },
           {
            "id": "hosp-m45-4",
            "title": "От официанта до управляющего",
-           "file": null
+           "file": "lessons/hosp-m45-4.json"
           }
          ]
         },
@@ -244,27 +244,27 @@
           {
            "id": "hosp-m46-1",
            "title": "Сервировка, посуда и поднос",
-           "file": null
+           "file": "lessons/hosp-m46-1.json"
           },
           {
            "id": "hosp-m46-2",
            "title": "С какой стороны подавать",
-           "file": null
+           "file": "lessons/hosp-m46-2.json"
           },
           {
            "id": "hosp-m46-3",
            "title": "Дети, пожилые и гости с инвалидностью",
-           "file": null
+           "file": "lessons/hosp-m46-3.json"
           },
           {
            "id": "hosp-m46-4",
            "title": "Английский для иностранных гостей",
-           "file": null
+           "file": "lessons/hosp-m46-4.json"
           },
           {
            "id": "hosp-m46-5",
            "title": "Қонақасы: казахское гостеприимство",
-           "file": null
+           "file": "lessons/hosp-m46-5.json"
           }
          ]
         },
@@ -279,27 +279,27 @@
           {
            "id": "hosp-m47-1",
            "title": "Кофе",
-           "file": null
+           "file": "lessons/hosp-m47-1.json"
           },
           {
            "id": "hosp-m47-2",
            "title": "Чай",
-           "file": null
+           "file": "lessons/hosp-m47-2.json"
           },
           {
            "id": "hosp-m47-3",
            "title": "Вода, лимонады и энергетики",
-           "file": null
+           "file": "lessons/hosp-m47-3.json"
           },
           {
            "id": "hosp-m47-4",
            "title": "Алкоголь и закон",
-           "file": null
+           "file": "lessons/hosp-m47-4.json"
           },
           {
            "id": "hosp-m47-5",
            "title": "Подача вина и пива",
-           "file": null
+           "file": "lessons/hosp-m47-5.json"
           }
          ]
         },
@@ -314,17 +314,17 @@
           {
            "id": "hosp-m48-1",
            "title": "Методы готовки и прожарка",
-           "file": null
+           "file": "lessons/hosp-m48-1.json"
           },
           {
            "id": "hosp-m48-2",
            "title": "Казахские и центральноазиатские блюда",
-           "file": null
+           "file": "lessons/hosp-m48-2.json"
           },
           {
            "id": "hosp-m48-3",
            "title": "Халяль, вегетарианство и без глютена",
-           "file": null
+           "file": "lessons/hosp-m48-3.json"
           }
          ]
         },

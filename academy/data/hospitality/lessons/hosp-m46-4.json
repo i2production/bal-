@@ -1,0 +1,235 @@
+{
+ "id": "hosp-m46-4",
+ "course": "hospitality",
+ "module": 46,
+ "title": "Английский для иностранных гостей",
+ "minutes": 20,
+ "objectives": [
+  "Использовать простые вежливые фразы.",
+  "Уточнять аллергии по-английски.",
+  "Проверять понимание."
+ ],
+ "sections": [
+  {
+   "heading": "Встреча",
+   "paragraphs": [
+    "**Hello! Welcome.** — Здравствуйте, добро пожаловать. **A table for two?** — Столик на двоих?",
+    "**Please follow me.** — Пройдите за мной."
+   ]
+  },
+  {
+   "heading": "Заказ",
+   "paragraphs": [
+    "**Are you ready to order?** — Готовы сделать заказ? **Anything to drink?** — Что будете пить?",
+    "**Let me repeat your order.** — Я повторю заказ."
+   ]
+  },
+  {
+   "heading": "Аллергии",
+   "paragraphs": [
+    "**Do you have any allergies?** — Есть ли аллергия? **Let me check with the kitchen.** — Я уточню на кухне.",
+    "Не говорите **no nuts**, пока не проверили. При сомнении покажите состав или позовите коллегу."
+   ]
+  },
+  {
+   "heading": "Счёт",
+   "paragraphs": [
+    "**Would you like the bill?** — Принести счёт? **A service charge is included.** — Плата за обслуживание включена.",
+    "**Cash or card?** — Наличные или карта?"
+   ]
+  },
+  {
+   "heading": "Если не поняли",
+   "paragraphs": [
+    "**Could you repeat that, please?** — Повторите, пожалуйста. **Could you speak slowly?** — Говорите медленнее, пожалуйста.",
+    "Показать пункт меню или написать число надёжнее, чем кивать."
+   ]
+  }
+ ],
+ "keyTerms": [
+  {
+   "term": "Счёт",
+   "en": "bill / check",
+   "definition": "Сумма к оплате."
+  },
+  {
+   "term": "Заказ",
+   "en": "order",
+   "definition": "Что выбрал гость."
+  },
+  {
+   "term": "Аллергия",
+   "en": "allergy",
+   "definition": "Реакция на продукт."
+  },
+  {
+   "term": "Плата за обслуживание",
+   "en": "service charge",
+   "definition": "Добавка к счёту."
+  },
+  {
+   "term": "Чаевые",
+   "en": "tip",
+   "definition": "Добровольное вознаграждение."
+  },
+  {
+   "term": "Фирменное блюдо",
+   "en": "house special",
+   "definition": "Особое блюдо заведения."
+  }
+ ],
+ "caseStudy": {
+  "title": "Peanuts",
+  "paragraphs": [
+   "Учебная ситуация: турист говорит: \"I am allergic to peanuts\". Вы не уверены в соусе."
+  ],
+  "question": "Что ответите по-английски?"
+ },
+ "quiz": [
+  {
+   "q": "Как спросить об аллергии?",
+   "options": [
+    {
+     "text": "Are you allergy?",
+     "why": "Ошибка: allergy — существительное."
+    },
+    {
+     "text": "Do you have any tips?",
+     "why": "Это о чаевых или советах."
+    },
+    {
+     "text": "Have you eat?",
+     "why": "Неверная грамматика."
+    },
+    {
+     "text": "Do you have any allergies?",
+     "why": "Верная фраза."
+    }
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Как сказать «я уточню на кухне»?",
+   "options": [
+    {
+     "text": "I am kitchen",
+     "why": "Бессмыслица."
+    },
+    {
+     "text": "No problem, no nuts",
+     "why": "Непроверенное обещание."
+    },
+    {
+     "text": "Let me check with the kitchen",
+     "why": "Обещает проверку."
+    },
+    {
+     "text": "Check, please",
+     "why": "Это просьба о счёте."
+    }
+   ],
+   "answer": 2
+  },
+  {
+   "q": "«Could you repeat that, please?» означает:",
+   "options": [
+    {
+     "text": "Принесите счёт",
+     "why": "Другое."
+    },
+    {
+     "text": "Повторите, пожалуйста",
+     "why": "Вежливая просьба."
+    },
+    {
+     "text": "Вы готовы?",
+     "why": "Другое."
+    },
+    {
+     "text": "До свидания",
+     "why": "Другое."
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Выберите верную фразу:",
+   "options": [
+    {
+     "text": "Would you like the bill?",
+     "why": "После would like — существительное."
+    },
+    {
+     "text": "Do you like pay?",
+     "why": "Ошибка."
+    },
+    {
+     "text": "You want bill now or what?",
+     "why": "Грубо."
+    },
+    {
+     "text": "Give money",
+     "why": "Грубо."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Что делать, если не поняли?",
+   "options": [
+    {
+     "text": "Кивнуть и принести что-то",
+     "why": "Риск."
+    },
+    {
+     "text": "Уйти",
+     "why": "Грубо."
+    },
+    {
+     "text": "Громко говорить по-русски",
+     "why": "Не поможет."
+    },
+    {
+     "text": "Переспросить и показать в меню",
+     "why": "Снижает ошибки."
+    }
+   ],
+   "answer": 3
+  }
+ ],
+ "reflection": [
+  "Какую фразу вы потренируете сегодня?",
+  "Какие блюда трудно объяснить по-английски?"
+ ],
+ "summary": [
+  "Используйте короткие фразы.",
+  "Повторяйте заказ.",
+  "Аллергии проверяйте.",
+  "Не бойтесь переспросить.",
+  "Показывайте меню."
+ ],
+ "reading": [
+  {
+   "author": "William Angliss Institute",
+   "year": "2013",
+   "title": "Serve food and beverage, learner workbook",
+   "note": "Пошаговые правила обслуживания одной австралийской школы."
+  },
+  {
+   "author": "BCcampus",
+   "year": "2015",
+   "title": "Working in the Food Service Industry",
+   "note": "Бесплатный открытый учебник (канадский контекст)."
+  }
+ ],
+ "sources": [
+  {
+   "label": "William Angliss Institute: Serve food and beverage (workbook)",
+   "url": "https://www.angliss.edu.au/siteassets/pdf-files/industry-training/learner-workbooks/sithfab206_serve-food-and-beverage_lw.pdf"
+  },
+  {
+   "label": "Закон РК о языках № 151",
+   "url": "https://adilet.zan.kz/rus/docs/Z970000151_"
+  }
+ ]
+}
