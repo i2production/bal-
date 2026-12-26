@@ -34,7 +34,7 @@
           {
            "id": "hosp-m1-2",
            "title": "Приветствие и посадка гостя",
-           "file": null
+           "file": "lessons/hosp-m1-2.json"
           },
           {
            "id": "hosp-m1-3",
@@ -44,12 +44,12 @@
           {
            "id": "hosp-m1-4",
            "title": "Подача, поднос и уборка стола",
-           "file": null
+           "file": "lessons/hosp-m1-4.json"
           },
           {
            "id": "hosp-m1-5",
            "title": "Знание меню",
-           "file": null
+           "file": "lessons/hosp-m1-5.json"
           }
          ]
         },
@@ -69,7 +69,7 @@
           {
            "id": "hosp-m2-2",
            "title": "Что влияет на чаевые: что показали исследования",
-           "file": null
+           "file": "lessons/hosp-m2-2.json"
           },
           {
            "id": "hosp-m2-3",
@@ -79,7 +79,7 @@
           {
            "id": "hosp-m2-4",
            "title": "Трудные и агрессивные гости",
-           "file": null
+           "file": "lessons/hosp-m2-4.json"
           }
          ]
         },
@@ -99,7 +99,7 @@
           {
            "id": "hosp-m3-2",
            "title": "Температуры и перекрёстное загрязнение",
-           "file": null
+           "file": "lessons/hosp-m3-2.json"
           },
           {
            "id": "hosp-m3-3",
@@ -109,7 +109,7 @@
           {
            "id": "hosp-m3-4",
            "title": "Анафилаксия: что делать",
-           "file": null
+           "file": "lessons/hosp-m3-4.json"
           }
          ]
         },
@@ -124,27 +124,27 @@
           {
            "id": "hosp-m4-1",
            "title": "Счёт и плата за обслуживание",
-           "file": null
+           "file": "lessons/hosp-m4-1.json"
           },
           {
            "id": "hosp-m4-2",
            "title": "Чаевые и налоги",
-           "file": null
+           "file": "lessons/hosp-m4-2.json"
           },
           {
            "id": "hosp-m4-3",
            "title": "Ночные смены и сон",
-           "file": null
+           "file": "lessons/hosp-m4-3.json"
           },
           {
            "id": "hosp-m4-4",
            "title": "Ноги, спина и скользкий пол",
-           "file": null
+           "file": "lessons/hosp-m4-4.json"
           },
           {
            "id": "hosp-m4-5",
            "title": "Команда в час пик",
-           "file": null
+           "file": "lessons/hosp-m4-5.json"
           }
          ]
         },
