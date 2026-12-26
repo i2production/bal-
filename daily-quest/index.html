@@ -379,6 +379,8 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     <div class="small" id="pmInfo" style="text-align:center"></div>
     <form id="pmForm" class="tmgo" autocomplete="off"><input id="pmTxt" maxlength="120" enterkeyhint="go" placeholder="What are you studying? (optional)" aria-label="What are you studying?"><button class="go" id="pmStart">Start</button></form>
     <button type="button" id="pmStop" class="x" hidden style="width:100%;margin-top:10px"></button>
+    <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="pmRing"> Ring when the phone is locked (iPhone timer)</label>
+    <p class="small" id="pmHelp" hidden style="margin:8px 0 0">Set up once: open the <b>Shortcuts</b> app, tap +, add the action <b>Start Timer</b>, set its number to <b>Shortcut Input</b> (minutes), and name the shortcut <b>Pomodoro</b>. After Start, come back here. If you stop early, cancel the timer in Clock.</p>
   </div>
 
   <div class="sect">
@@ -980,7 +982,8 @@ function pChime(){[660,880,1100].forEach((f,i)=>tone(f,i*.18,.3,.14));buzz([200,
 async function pAwake(){try{if(pm.phase!=="idle"){if(navigator.wakeLock&&(!pmLock||pmLock.released))pmLock=await navigator.wakeLock.request("screen")}else if(pmLock){await pmLock.release();pmLock=null}}catch(_){}}
 function pLog(end,full){if(end-pm.ts<6e4)return false;tCommit(pm.ts,end,"study",pm.txt||"Pomodoro",full?1:2);return true}
 function pStart(){if(!pmReady)return;if(timer.on)tStop();const now=Date.now(),td=key(new Date());if(pm.day!==td){pm.n=0;pm.day=td}
- pm={...pm,phase:"focus",ts:now,end:now+PM[pm.mode].f*6e4,txt:$("#pmTxt").value.trim().slice(0,120)};$("#pmTxt").blur();tone(880,0,.12,.07,"sine");buzz(15);pSave();pAwake();pUI();updTimerUI()}
+ pm={...pm,phase:"focus",ts:now,end:now+PM[pm.mode].f*6e4,txt:$("#pmTxt").value.trim().slice(0,120)};$("#pmTxt").blur();tone(880,0,.12,.07,"sine");buzz(15);pSave();pAwake();pUI();updTimerUI();
+ if(pm.ring)location.href=`shortcuts://run-shortcut?name=Pomodoro&input=text&text=${PM[pm.mode].f}`}
 function pStop(){if(!pmReady||pm.phase==="idle")return;
  if(pm.phase==="focus"){const end=Math.min(Date.now(),pm.end),ok=pLog(end,end>=pm.end);toast(ok?`Saved to study time: ${hm((end-pm.ts)/6e4)}`:"Under a minute, so it wasn't saved")}
  pm.phase="idle";pSave();pAwake();pUI();updTimerUI();render();renderTime()}
@@ -998,6 +1001,8 @@ function pUI(){const c=PM[pm.mode],idle=pm.phase==="idle";
  const full=L=>L.filter(b=>b.p===1).length,mins=L=>L.reduce((a,b)=>a+b.e-b.s,0),t=bl.filter(b=>b.date===td),w=bl.filter(b=>wk.has(b.date));
  $("#pmCount").textContent=`Today: ${full(t)} done`;
  $("#pmStats").textContent=`Today: ${full(t)} done · ${hm(mins(t))}. This week: ${full(w)} done · ${hm(mins(w))}. All time: ${full(bl)} done · ${hm(mins(bl))}.`}
+$("#pmRing").checked=!!pm.ring;$("#pmHelp").hidden=!pm.ring;
+$("#pmRing").addEventListener("change",e=>{pm.ring=e.target.checked;$("#pmHelp").hidden=!pm.ring;pSave()});
 $("#pmForm").addEventListener("submit",e=>{e.preventDefault();pStart()});
 $("#pmStop").addEventListener("click",pStop);
 $("#pmMode").addEventListener("click",e=>{const b=e.target.closest("[data-pm]");if(!b||pm.phase!=="idle")return;pm.mode=b.dataset.pm;pSave();pUI()});
