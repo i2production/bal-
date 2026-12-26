@@ -1,0 +1,2171 @@
+{
+ "code": "HOS",
+ "mark": "Гс",
+ "title": "Гостеприимство",
+ "subtitle": "От подноса официанта до диссертации.",
+ "description": "Сначала практика официанта кафе, затем университетская программа: бакалавриат, магистратура и PhD по образцу EHL, Cornell, PolyU, Surrey и других школ. Это учебный план для самообучения, а не диплом.",
+ "color": "#a4486b",
+ "level": "Практика · Бакалавриат · Магистратура · PhD",
+ "language": "ru",
+ "levels": [
+  {
+   "title": "Практика: официант кафе",
+   "description": "18 уроков, которые пригодятся на следующей же смене.",
+   "years": [
+    {
+     "title": "Практика",
+     "semesters": [
+      {
+       "title": "Базовый блок",
+       "modules": [
+        {
+         "id": "m1",
+         "number": 1,
+         "title": "Обслуживание гостя",
+         "kind": "практика",
+         "basedOn": "William Angliss Institute, SITHFAB034",
+         "description": "Путь гостя от входа до прощания.",
+         "lessons": [
+          {
+           "id": "hosp-m1-1",
+           "title": "Этапы обслуживания: от приветствия до прощания",
+           "file": "lessons/hosp-m1-1.json"
+          },
+          {
+           "id": "hosp-m1-2",
+           "title": "Приветствие и посадка гостя",
+           "file": null
+          },
+          {
+           "id": "hosp-m1-3",
+           "title": "Приём и повтор заказа",
+           "file": "lessons/hosp-m1-3.json"
+          },
+          {
+           "id": "hosp-m1-4",
+           "title": "Подача, поднос и уборка стола",
+           "file": null
+          },
+          {
+           "id": "hosp-m1-5",
+           "title": "Знание меню",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m2",
+         "number": 2,
+         "title": "Продажи и сложные ситуации",
+         "kind": "практика",
+         "basedOn": "Исследования Cornell (M. Lynn), отраслевая практика",
+         "description": "Как советовать честно и решать проблемы.",
+         "lessons": [
+          {
+           "id": "hosp-m2-1",
+           "title": "Допродажа без давления",
+           "file": "lessons/hosp-m2-1.json"
+          },
+          {
+           "id": "hosp-m2-2",
+           "title": "Что влияет на чаевые: что показали исследования",
+           "file": null
+          },
+          {
+           "id": "hosp-m2-3",
+           "title": "Жалобы гостей: метод LAST",
+           "file": "lessons/hosp-m2-3.json"
+          },
+          {
+           "id": "hosp-m2-4",
+           "title": "Трудные и агрессивные гости",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m3",
+         "number": 3,
+         "title": "Безопасность пищи",
+         "kind": "практика",
+         "basedOn": "Санитарные правила РК, ВОЗ, NHS, FSA",
+         "description": "То, за что официант отвечает перед здоровьем гостя.",
+         "lessons": [
+          {
+           "id": "hosp-m3-1",
+           "title": "Личная гигиена и мытьё рук",
+           "file": "lessons/hosp-m3-1.json"
+          },
+          {
+           "id": "hosp-m3-2",
+           "title": "Температуры и перекрёстное загрязнение",
+           "file": null
+          },
+          {
+           "id": "hosp-m3-3",
+           "title": "Аллергены и разговор с гостем",
+           "file": "lessons/hosp-m3-3.json"
+          },
+          {
+           "id": "hosp-m3-4",
+           "title": "Анафилаксия: что делать",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m4",
+         "number": 4,
+         "title": "Работа в Казахстане и здоровье на смене",
+         "kind": "практика",
+         "basedOn": "HSE, EU-OSHA, официальные разъяснения РК",
+         "description": "Счёт, чаевые, ночные смены, ноги и спина.",
+         "lessons": [
+          {
+           "id": "hosp-m4-1",
+           "title": "Счёт и плата за обслуживание",
+           "file": null
+          },
+          {
+           "id": "hosp-m4-2",
+           "title": "Чаевые и налоги",
+           "file": null
+          },
+          {
+           "id": "hosp-m4-3",
+           "title": "Ночные смены и сон",
+           "file": null
+          },
+          {
+           "id": "hosp-m4-4",
+           "title": "Ноги, спина и скользкий пол",
+           "file": null
+          },
+          {
+           "id": "hosp-m4-5",
+           "title": "Команда в час пик",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Бакалавриат",
+   "description": "Четыре года: операции, инструменты бизнеса, доходы и люди, стратегия и исследование.",
+   "years": [
+    {
+     "title": "1 курс",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m5",
+         "number": 5,
+         "title": "Введение в гостеприимство",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Понятие, история, отрасли и основные модели.",
+         "lessons": [
+          {
+           "id": "hosp-m5-1",
+           "title": "Что такое гостеприимство",
+           "file": null
+          },
+          {
+           "id": "hosp-m5-2",
+           "title": "История гостеприимства",
+           "file": null
+          },
+          {
+           "id": "hosp-m5-3",
+           "title": "Отрасли индустрии",
+           "file": null
+          },
+          {
+           "id": "hosp-m5-4",
+           "title": "Свойства услуг",
+           "file": null
+          },
+          {
+           "id": "hosp-m5-5",
+           "title": "Качество сервиса: модель разрывов и SERVQUAL",
+           "file": null
+          },
+          {
+           "id": "hosp-m5-6",
+           "title": "Цепочка «услуга — прибыль»",
+           "file": null
+          },
+          {
+           "id": "hosp-m5-7",
+           "title": "Опыт гостя",
+           "file": null
+          },
+          {
+           "id": "hosp-m5-8",
+           "title": "Восстановление сервиса",
+           "file": null
+          },
+          {
+           "id": "hosp-m5-9",
+           "title": "Основные показатели отеля и ресторана",
+           "file": null
+          },
+          {
+           "id": "hosp-m5-10",
+           "title": "Карьера и гостеприимство в Казахстане",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m6",
+         "number": 6,
+         "title": "Операции питания и напитков",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Как устроены кухня и зал.",
+         "lessons": [
+          {
+           "id": "hosp-m6-1",
+           "title": "Типы заведений питания",
+           "file": null
+          },
+          {
+           "id": "hosp-m6-2",
+           "title": "Проектирование меню",
+           "file": null
+          },
+          {
+           "id": "hosp-m6-3",
+           "title": "Закупки и приёмка",
+           "file": null
+          },
+          {
+           "id": "hosp-m6-4",
+           "title": "Хранение и запасы",
+           "file": null
+          },
+          {
+           "id": "hosp-m6-5",
+           "title": "Организация кухни",
+           "file": null
+          },
+          {
+           "id": "hosp-m6-6",
+           "title": "Организация зала",
+           "file": null
+          },
+          {
+           "id": "hosp-m6-7",
+           "title": "Напитки и бариста",
+           "file": null
+          },
+          {
+           "id": "hosp-m6-8",
+           "title": "Контроль порций и потерь",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m7",
+         "number": 7,
+         "title": "Бизнес-математика и таблицы",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Расчёты для работы.",
+         "lessons": [
+          {
+           "id": "hosp-m7-1",
+           "title": "Проценты и доли",
+           "file": null
+          },
+          {
+           "id": "hosp-m7-2",
+           "title": "Наценка и маржа",
+           "file": null
+          },
+          {
+           "id": "hosp-m7-3",
+           "title": "Средние значения",
+           "file": null
+          },
+          {
+           "id": "hosp-m7-4",
+           "title": "Точка безубыточности",
+           "file": null
+          },
+          {
+           "id": "hosp-m7-5",
+           "title": "Таблицы и формулы",
+           "file": null
+          },
+          {
+           "id": "hosp-m7-6",
+           "title": "Графики",
+           "file": null
+          },
+          {
+           "id": "hosp-m7-7",
+           "title": "Прогноз спроса",
+           "file": null
+          },
+          {
+           "id": "hosp-m7-8",
+           "title": "Сложные проценты",
+           "file": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "2 семестр",
+       "modules": [
+        {
+         "id": "m8",
+         "number": 8,
+         "title": "Номерной фонд",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Фронт-офис и хозяйственная служба.",
+         "lessons": [
+          {
+           "id": "hosp-m8-1",
+           "title": "Структура отеля",
+           "file": null
+          },
+          {
+           "id": "hosp-m8-2",
+           "title": "Путь гостя в отеле",
+           "file": null
+          },
+          {
+           "id": "hosp-m8-3",
+           "title": "Бронирование",
+           "file": null
+          },
+          {
+           "id": "hosp-m8-4",
+           "title": "Заселение и выезд",
+           "file": null
+          },
+          {
+           "id": "hosp-m8-5",
+           "title": "Ночной аудит",
+           "file": null
+          },
+          {
+           "id": "hosp-m8-6",
+           "title": "Хозяйственная служба",
+           "file": null
+          },
+          {
+           "id": "hosp-m8-7",
+           "title": "Системы управления отелем",
+           "file": null
+          },
+          {
+           "id": "hosp-m8-8",
+           "title": "Безопасность гостей",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m9",
+         "number": 9,
+         "title": "Качество и дизайн сервиса",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Как проектировать услугу.",
+         "lessons": [
+          {
+           "id": "hosp-m9-1",
+           "title": "Карта пути гостя",
+           "file": null
+          },
+          {
+           "id": "hosp-m9-2",
+           "title": "Сервисный чертёж",
+           "file": null
+          },
+          {
+           "id": "hosp-m9-3",
+           "title": "Моменты истины",
+           "file": null
+          },
+          {
+           "id": "hosp-m9-4",
+           "title": "Стандарты сервиса",
+           "file": null
+          },
+          {
+           "id": "hosp-m9-5",
+           "title": "Измерение удовлетворённости",
+           "file": null
+          },
+          {
+           "id": "hosp-m9-6",
+           "title": "Отзывы гостей",
+           "file": null
+          },
+          {
+           "id": "hosp-m9-7",
+           "title": "Управление очередями",
+           "file": null
+          },
+          {
+           "id": "hosp-m9-8",
+           "title": "Непрерывное улучшение",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m10",
+         "number": 10,
+         "title": "Финансовый учёт",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Основы отчётности.",
+         "lessons": [
+          {
+           "id": "hosp-m10-1",
+           "title": "Баланс",
+           "file": null
+          },
+          {
+           "id": "hosp-m10-2",
+           "title": "Отчёт о прибылях и убытках",
+           "file": null
+          },
+          {
+           "id": "hosp-m10-3",
+           "title": "Движение денег",
+           "file": null
+          },
+          {
+           "id": "hosp-m10-4",
+           "title": "Двойная запись",
+           "file": null
+          },
+          {
+           "id": "hosp-m10-5",
+           "title": "Выручка и расходы",
+           "file": null
+          },
+          {
+           "id": "hosp-m10-6",
+           "title": "Амортизация",
+           "file": null
+          },
+          {
+           "id": "hosp-m10-7",
+           "title": "Отраслевая отчётность",
+           "file": null
+          },
+          {
+           "id": "hosp-m10-8",
+           "title": "Анализ отчётности",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "2 курс",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m11",
+         "number": 11,
+         "title": "Экономика гостеприимства",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Спрос, цены и рынки.",
+         "lessons": [
+          {
+           "id": "hosp-m11-1",
+           "title": "Спрос и предложение",
+           "file": null
+          },
+          {
+           "id": "hosp-m11-2",
+           "title": "Эластичность",
+           "file": null
+          },
+          {
+           "id": "hosp-m11-3",
+           "title": "Издержки",
+           "file": null
+          },
+          {
+           "id": "hosp-m11-4",
+           "title": "Структуры рынка",
+           "file": null
+          },
+          {
+           "id": "hosp-m11-5",
+           "title": "Сезонность",
+           "file": null
+          },
+          {
+           "id": "hosp-m11-6",
+           "title": "Макроэкономика и туризм",
+           "file": null
+          },
+          {
+           "id": "hosp-m11-7",
+           "title": "Обменный курс",
+           "file": null
+          },
+          {
+           "id": "hosp-m11-8",
+           "title": "Влияние туризма",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m12",
+         "number": 12,
+         "title": "Маркетинг услуг",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Как привлекать и удерживать гостей.",
+         "lessons": [
+          {
+           "id": "hosp-m12-1",
+           "title": "Маркетинг-микс услуг",
+           "file": null
+          },
+          {
+           "id": "hosp-m12-2",
+           "title": "Сегментация",
+           "file": null
+          },
+          {
+           "id": "hosp-m12-3",
+           "title": "Позиционирование",
+           "file": null
+          },
+          {
+           "id": "hosp-m12-4",
+           "title": "Поведение потребителя",
+           "file": null
+          },
+          {
+           "id": "hosp-m12-5",
+           "title": "Бренд",
+           "file": null
+          },
+          {
+           "id": "hosp-m12-6",
+           "title": "Лояльность",
+           "file": null
+          },
+          {
+           "id": "hosp-m12-7",
+           "title": "Ценность для клиента",
+           "file": null
+          },
+          {
+           "id": "hosp-m12-8",
+           "title": "Маркетинговый план",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m13",
+         "number": 13,
+         "title": "Организационное поведение",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Люди в организации.",
+         "lessons": [
+          {
+           "id": "hosp-m13-1",
+           "title": "Личность и восприятие",
+           "file": null
+          },
+          {
+           "id": "hosp-m13-2",
+           "title": "Мотивация",
+           "file": null
+          },
+          {
+           "id": "hosp-m13-3",
+           "title": "Команды",
+           "file": null
+          },
+          {
+           "id": "hosp-m13-4",
+           "title": "Лидерство",
+           "file": null
+          },
+          {
+           "id": "hosp-m13-5",
+           "title": "Коммуникация",
+           "file": null
+          },
+          {
+           "id": "hosp-m13-6",
+           "title": "Конфликты",
+           "file": null
+          },
+          {
+           "id": "hosp-m13-7",
+           "title": "Эмоциональный труд",
+           "file": null
+          },
+          {
+           "id": "hosp-m13-8",
+           "title": "Организационная культура",
+           "file": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "2 семестр",
+       "modules": [
+        {
+         "id": "m14",
+         "number": 14,
+         "title": "Управленческий учёт и food cost",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Контроль затрат.",
+         "lessons": [
+          {
+           "id": "hosp-m14-1",
+           "title": "Food cost",
+           "file": null
+          },
+          {
+           "id": "hosp-m14-2",
+           "title": "Себестоимость блюда",
+           "file": null
+          },
+          {
+           "id": "hosp-m14-3",
+           "title": "Инженерия меню",
+           "file": null
+          },
+          {
+           "id": "hosp-m14-4",
+           "title": "Постоянные и переменные затраты",
+           "file": null
+          },
+          {
+           "id": "hosp-m14-5",
+           "title": "Анализ безубыточности",
+           "file": null
+          },
+          {
+           "id": "hosp-m14-6",
+           "title": "Бюджет",
+           "file": null
+          },
+          {
+           "id": "hosp-m14-7",
+           "title": "Отклонения",
+           "file": null
+          },
+          {
+           "id": "hosp-m14-8",
+           "title": "Производительность труда",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m15",
+         "number": 15,
+         "title": "Статистика и анализ данных",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Данные для решений.",
+         "lessons": [
+          {
+           "id": "hosp-m15-1",
+           "title": "Описательная статистика",
+           "file": null
+          },
+          {
+           "id": "hosp-m15-2",
+           "title": "Вероятность",
+           "file": null
+          },
+          {
+           "id": "hosp-m15-3",
+           "title": "Выборки",
+           "file": null
+          },
+          {
+           "id": "hosp-m15-4",
+           "title": "Доверительные интервалы",
+           "file": null
+          },
+          {
+           "id": "hosp-m15-5",
+           "title": "Проверка гипотез",
+           "file": null
+          },
+          {
+           "id": "hosp-m15-6",
+           "title": "Корреляция",
+           "file": null
+          },
+          {
+           "id": "hosp-m15-7",
+           "title": "Регрессия",
+           "file": null
+          },
+          {
+           "id": "hosp-m15-8",
+           "title": "Опросы гостей",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m16",
+         "number": 16,
+         "title": "Практический проект на рабочем месте",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Замена стажировки: задания в своём кафе.",
+         "lessons": [
+          {
+           "id": "hosp-m16-1",
+           "title": "Наблюдение за сменой",
+           "file": null
+          },
+          {
+           "id": "hosp-m16-2",
+           "title": "Карта пути гостя своего кафе",
+           "file": null
+          },
+          {
+           "id": "hosp-m16-3",
+           "title": "Хронометраж обслуживания",
+           "file": null
+          },
+          {
+           "id": "hosp-m16-4",
+           "title": "Анализ меню",
+           "file": null
+          },
+          {
+           "id": "hosp-m16-5",
+           "title": "Анализ жалоб",
+           "file": null
+          },
+          {
+           "id": "hosp-m16-6",
+           "title": "Идея улучшения",
+           "file": null
+          },
+          {
+           "id": "hosp-m16-7",
+           "title": "Пробное внедрение",
+           "file": null
+          },
+          {
+           "id": "hosp-m16-8",
+           "title": "Отчёт о проекте",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "3 курс",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m17",
+         "number": 17,
+         "title": "Управление доходами",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Цена и загрузка.",
+         "lessons": [
+          {
+           "id": "hosp-m17-1",
+           "title": "Что такое управление доходами",
+           "file": null
+          },
+          {
+           "id": "hosp-m17-2",
+           "title": "Загрузка, ADR и RevPAR",
+           "file": null
+          },
+          {
+           "id": "hosp-m17-3",
+           "title": "Прогнозирование",
+           "file": null
+          },
+          {
+           "id": "hosp-m17-4",
+           "title": "Динамическое ценообразование",
+           "file": null
+          },
+          {
+           "id": "hosp-m17-5",
+           "title": "Каналы продаж",
+           "file": null
+          },
+          {
+           "id": "hosp-m17-6",
+           "title": "Управление вместимостью",
+           "file": null
+          },
+          {
+           "id": "hosp-m17-7",
+           "title": "Доходы ресторана",
+           "file": null
+          },
+          {
+           "id": "hosp-m17-8",
+           "title": "Этика цен",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m18",
+         "number": 18,
+         "title": "Управление персоналом",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Найм и развитие.",
+         "lessons": [
+          {
+           "id": "hosp-m18-1",
+           "title": "Планирование штата",
+           "file": null
+          },
+          {
+           "id": "hosp-m18-2",
+           "title": "Найм",
+           "file": null
+          },
+          {
+           "id": "hosp-m18-3",
+           "title": "Адаптация",
+           "file": null
+          },
+          {
+           "id": "hosp-m18-4",
+           "title": "Обучение",
+           "file": null
+          },
+          {
+           "id": "hosp-m18-5",
+           "title": "Оценка работы",
+           "file": null
+          },
+          {
+           "id": "hosp-m18-6",
+           "title": "Оплата и чаевые",
+           "file": null
+          },
+          {
+           "id": "hosp-m18-7",
+           "title": "Трудовое право",
+           "file": null
+          },
+          {
+           "id": "hosp-m18-8",
+           "title": "Удержание сотрудников",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m19",
+         "number": 19,
+         "title": "Операционный менеджмент услуг",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Процессы и мощности.",
+         "lessons": [
+          {
+           "id": "hosp-m19-1",
+           "title": "Процессы",
+           "file": null
+          },
+          {
+           "id": "hosp-m19-2",
+           "title": "Мощности",
+           "file": null
+          },
+          {
+           "id": "hosp-m19-3",
+           "title": "Расписания смен",
+           "file": null
+          },
+          {
+           "id": "hosp-m19-4",
+           "title": "Запасы",
+           "file": null
+          },
+          {
+           "id": "hosp-m19-5",
+           "title": "Качество",
+           "file": null
+          },
+          {
+           "id": "hosp-m19-6",
+           "title": "Бережливое производство",
+           "file": null
+          },
+          {
+           "id": "hosp-m19-7",
+           "title": "Цепочки поставок",
+           "file": null
+          },
+          {
+           "id": "hosp-m19-8",
+           "title": "Управление проектами",
+           "file": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "2 семестр",
+       "modules": [
+        {
+         "id": "m20",
+         "number": 20,
+         "title": "Финансовый менеджмент",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Инвестиции и финансирование.",
+         "lessons": [
+          {
+           "id": "hosp-m20-1",
+           "title": "Стоимость денег во времени",
+           "file": null
+          },
+          {
+           "id": "hosp-m20-2",
+           "title": "NPV и IRR",
+           "file": null
+          },
+          {
+           "id": "hosp-m20-3",
+           "title": "Риск и доходность",
+           "file": null
+          },
+          {
+           "id": "hosp-m20-4",
+           "title": "Стоимость капитала",
+           "file": null
+          },
+          {
+           "id": "hosp-m20-5",
+           "title": "Оборотный капитал",
+           "file": null
+          },
+          {
+           "id": "hosp-m20-6",
+           "title": "Источники финансирования",
+           "file": null
+          },
+          {
+           "id": "hosp-m20-7",
+           "title": "Оценка бизнеса",
+           "file": null
+          },
+          {
+           "id": "hosp-m20-8",
+           "title": "Финансовый план",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m21",
+         "number": 21,
+         "title": "Право и этика",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Правила индустрии.",
+         "lessons": [
+          {
+           "id": "hosp-m21-1",
+           "title": "Договоры",
+           "file": null
+          },
+          {
+           "id": "hosp-m21-2",
+           "title": "Права потребителей",
+           "file": null
+          },
+          {
+           "id": "hosp-m21-3",
+           "title": "Ответственность за гостя",
+           "file": null
+          },
+          {
+           "id": "hosp-m21-4",
+           "title": "Трудовые отношения",
+           "file": null
+          },
+          {
+           "id": "hosp-m21-5",
+           "title": "Персональные данные",
+           "file": null
+          },
+          {
+           "id": "hosp-m21-6",
+           "title": "Санитарный надзор",
+           "file": null
+          },
+          {
+           "id": "hosp-m21-7",
+           "title": "Деловая этика",
+           "file": null
+          },
+          {
+           "id": "hosp-m21-8",
+           "title": "Антикоррупция",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m22",
+         "number": 22,
+         "title": "Цифровой маркетинг и каналы продаж",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Онлайн-продажи.",
+         "lessons": [
+          {
+           "id": "hosp-m22-1",
+           "title": "Сайт и прямые брони",
+           "file": null
+          },
+          {
+           "id": "hosp-m22-2",
+           "title": "Онлайн-агрегаторы",
+           "file": null
+          },
+          {
+           "id": "hosp-m22-3",
+           "title": "Социальные сети",
+           "file": null
+          },
+          {
+           "id": "hosp-m22-4",
+           "title": "Контент",
+           "file": null
+          },
+          {
+           "id": "hosp-m22-5",
+           "title": "Репутация",
+           "file": null
+          },
+          {
+           "id": "hosp-m22-6",
+           "title": "Платная реклама",
+           "file": null
+          },
+          {
+           "id": "hosp-m22-7",
+           "title": "CRM",
+           "file": null
+          },
+          {
+           "id": "hosp-m22-8",
+           "title": "Аналитика",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "4 курс",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m23",
+         "number": 23,
+         "title": "Стратегический менеджмент",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Долгосрочные решения.",
+         "lessons": [
+          {
+           "id": "hosp-m23-1",
+           "title": "Миссия и цели",
+           "file": null
+          },
+          {
+           "id": "hosp-m23-2",
+           "title": "Внешний анализ",
+           "file": null
+          },
+          {
+           "id": "hosp-m23-3",
+           "title": "Внутренний анализ",
+           "file": null
+          },
+          {
+           "id": "hosp-m23-4",
+           "title": "Конкурентные стратегии",
+           "file": null
+          },
+          {
+           "id": "hosp-m23-5",
+           "title": "Франчайзинг и управление по договору",
+           "file": null
+          },
+          {
+           "id": "hosp-m23-6",
+           "title": "Рост и выход на рынки",
+           "file": null
+          },
+          {
+           "id": "hosp-m23-7",
+           "title": "Реализация стратегии",
+           "file": null
+          },
+          {
+           "id": "hosp-m23-8",
+           "title": "Разбор кейса",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m24",
+         "number": 24,
+         "title": "Методы исследования",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Как изучать индустрию.",
+         "lessons": [
+          {
+           "id": "hosp-m24-1",
+           "title": "Вопрос исследования",
+           "file": null
+          },
+          {
+           "id": "hosp-m24-2",
+           "title": "Обзор литературы",
+           "file": null
+          },
+          {
+           "id": "hosp-m24-3",
+           "title": "Дизайн исследования",
+           "file": null
+          },
+          {
+           "id": "hosp-m24-4",
+           "title": "Интервью",
+           "file": null
+          },
+          {
+           "id": "hosp-m24-5",
+           "title": "Анкеты",
+           "file": null
+          },
+          {
+           "id": "hosp-m24-6",
+           "title": "Анализ данных",
+           "file": null
+          },
+          {
+           "id": "hosp-m24-7",
+           "title": "Этика",
+           "file": null
+          },
+          {
+           "id": "hosp-m24-8",
+           "title": "Proposal",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m25",
+         "number": 25,
+         "title": "Устойчивое развитие",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Экология и общество.",
+         "lessons": [
+          {
+           "id": "hosp-m25-1",
+           "title": "Цели устойчивого развития",
+           "file": null
+          },
+          {
+           "id": "hosp-m25-2",
+           "title": "Пищевые отходы",
+           "file": null
+          },
+          {
+           "id": "hosp-m25-3",
+           "title": "Энергия",
+           "file": null
+          },
+          {
+           "id": "hosp-m25-4",
+           "title": "Вода",
+           "file": null
+          },
+          {
+           "id": "hosp-m25-5",
+           "title": "Местные поставщики",
+           "file": null
+          },
+          {
+           "id": "hosp-m25-6",
+           "title": "Ответственный туризм",
+           "file": null
+          },
+          {
+           "id": "hosp-m25-7",
+           "title": "Сертификации",
+           "file": null
+          },
+          {
+           "id": "hosp-m25-8",
+           "title": "Гринвошинг",
+           "file": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "2 семестр",
+       "modules": [
+        {
+         "id": "m26",
+         "number": 26,
+         "title": "Гостиничная недвижимость и активы",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Отель как актив.",
+         "lessons": [
+          {
+           "id": "hosp-m26-1",
+           "title": "Участники сделки",
+           "file": null
+          },
+          {
+           "id": "hosp-m26-2",
+           "title": "Технико-экономическое обоснование",
+           "file": null
+          },
+          {
+           "id": "hosp-m26-3",
+           "title": "Развитие проекта",
+           "file": null
+          },
+          {
+           "id": "hosp-m26-4",
+           "title": "Оценка отеля",
+           "file": null
+          },
+          {
+           "id": "hosp-m26-5",
+           "title": "Договоры управления",
+           "file": null
+          },
+          {
+           "id": "hosp-m26-6",
+           "title": "Франшиза",
+           "file": null
+          },
+          {
+           "id": "hosp-m26-7",
+           "title": "Управление активами",
+           "file": null
+          },
+          {
+           "id": "hosp-m26-8",
+           "title": "Реновация",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m27",
+         "number": 27,
+         "title": "Элективы",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Люкс, события, предпринимательство, кризисы, ИИ.",
+         "lessons": [
+          {
+           "id": "hosp-m27-1",
+           "title": "Люкс-сервис",
+           "file": null
+          },
+          {
+           "id": "hosp-m27-2",
+           "title": "Event-менеджмент",
+           "file": null
+          },
+          {
+           "id": "hosp-m27-3",
+           "title": "Предпринимательство",
+           "file": null
+          },
+          {
+           "id": "hosp-m27-4",
+           "title": "Бизнес-план кафе",
+           "file": null
+          },
+          {
+           "id": "hosp-m27-5",
+           "title": "Кризис-менеджмент",
+           "file": null
+          },
+          {
+           "id": "hosp-m27-6",
+           "title": "ИИ в гостеприимстве",
+           "file": null
+          },
+          {
+           "id": "hosp-m27-7",
+           "title": "Межкультурная коммуникация",
+           "file": null
+          },
+          {
+           "id": "hosp-m27-8",
+           "title": "Гостеприимство Казахстана",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m28",
+         "number": 28,
+         "title": "Дипломный проект",
+         "kind": "обязательная",
+         "basedOn": "EHL, Surrey, PolyU, Cornell",
+         "description": "Итоговая работа.",
+         "lessons": [
+          {
+           "id": "hosp-m28-1",
+           "title": "Выбор темы",
+           "file": null
+          },
+          {
+           "id": "hosp-m28-2",
+           "title": "Цели и вопросы",
+           "file": null
+          },
+          {
+           "id": "hosp-m28-3",
+           "title": "Обзор источников",
+           "file": null
+          },
+          {
+           "id": "hosp-m28-4",
+           "title": "Методология",
+           "file": null
+          },
+          {
+           "id": "hosp-m28-5",
+           "title": "Сбор данных",
+           "file": null
+          },
+          {
+           "id": "hosp-m28-6",
+           "title": "Анализ",
+           "file": null
+          },
+          {
+           "id": "hosp-m28-7",
+           "title": "Выводы",
+           "file": null
+          },
+          {
+           "id": "hosp-m28-8",
+           "title": "Защита",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Магистратура",
+   "description": "Стратегия, финансы, аналитика, люди, технологии и диссертация.",
+   "years": [
+    {
+     "title": "Магистратура",
+     "semesters": [
+      {
+       "title": "1 семестр",
+       "modules": [
+        {
+         "id": "m29",
+         "number": 29,
+         "title": "Стратегия и лидерство",
+         "kind": "обязательная",
+         "basedOn": "EHL/PolyU/Houston, Cornell MMH, Les Roches",
+         "description": "",
+         "lessons": [
+          {
+           "id": "hosp-m29-1",
+           "title": "Стратегический анализ",
+           "file": null
+          },
+          {
+           "id": "hosp-m29-2",
+           "title": "Корпоративная стратегия",
+           "file": null
+          },
+          {
+           "id": "hosp-m29-3",
+           "title": "Лидерство",
+           "file": null
+          },
+          {
+           "id": "hosp-m29-4",
+           "title": "Изменения",
+           "file": null
+          },
+          {
+           "id": "hosp-m29-5",
+           "title": "Интернационализация",
+           "file": null
+          },
+          {
+           "id": "hosp-m29-6",
+           "title": "Управление стейкхолдерами",
+           "file": null
+          },
+          {
+           "id": "hosp-m29-7",
+           "title": "Корпоративное управление",
+           "file": null
+          },
+          {
+           "id": "hosp-m29-8",
+           "title": "Стратегический кейс",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m30",
+         "number": 30,
+         "title": "Корпоративные финансы и инвестиции в недвижимость",
+         "kind": "обязательная",
+         "basedOn": "EHL/PolyU/Houston, Cornell MMH, Les Roches",
+         "description": "",
+         "lessons": [
+          {
+           "id": "hosp-m30-1",
+           "title": "Структура капитала",
+           "file": null
+          },
+          {
+           "id": "hosp-m30-2",
+           "title": "Инвестиционный анализ",
+           "file": null
+          },
+          {
+           "id": "hosp-m30-3",
+           "title": "Оценка активов",
+           "file": null
+          },
+          {
+           "id": "hosp-m30-4",
+           "title": "Финансирование отелей",
+           "file": null
+          },
+          {
+           "id": "hosp-m30-5",
+           "title": "REIT",
+           "file": null
+          },
+          {
+           "id": "hosp-m30-6",
+           "title": "Слияния и поглощения",
+           "file": null
+          },
+          {
+           "id": "hosp-m30-7",
+           "title": "Риски",
+           "file": null
+          },
+          {
+           "id": "hosp-m30-8",
+           "title": "Инвестиционный меморандум",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m31",
+         "number": 31,
+         "title": "Управление доходами и аналитика",
+         "kind": "обязательная",
+         "basedOn": "EHL/PolyU/Houston, Cornell MMH, Les Roches",
+         "description": "",
+         "lessons": [
+          {
+           "id": "hosp-m31-1",
+           "title": "Модели спроса",
+           "file": null
+          },
+          {
+           "id": "hosp-m31-2",
+           "title": "Оптимизация цен",
+           "file": null
+          },
+          {
+           "id": "hosp-m31-3",
+           "title": "Овербукинг",
+           "file": null
+          },
+          {
+           "id": "hosp-m31-4",
+           "title": "Total revenue management",
+           "file": null
+          },
+          {
+           "id": "hosp-m31-5",
+           "title": "Эксперименты",
+           "file": null
+          },
+          {
+           "id": "hosp-m31-6",
+           "title": "Прогнозные модели",
+           "file": null
+          },
+          {
+           "id": "hosp-m31-7",
+           "title": "Дашборды",
+           "file": null
+          },
+          {
+           "id": "hosp-m31-8",
+           "title": "Аналитический проект",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m32",
+         "number": 32,
+         "title": "Маркетинг услуг и опыт гостя",
+         "kind": "обязательная",
+         "basedOn": "EHL/PolyU/Houston, Cornell MMH, Les Roches",
+         "description": "",
+         "lessons": [
+          {
+           "id": "hosp-m32-1",
+           "title": "Дизайн опыта",
+           "file": null
+          },
+          {
+           "id": "hosp-m32-2",
+           "title": "Совместное создание ценности",
+           "file": null
+          },
+          {
+           "id": "hosp-m32-3",
+           "title": "Капитал бренда",
+           "file": null
+          },
+          {
+           "id": "hosp-m32-4",
+           "title": "Клиентская аналитика",
+           "file": null
+          },
+          {
+           "id": "hosp-m32-5",
+           "title": "Качество и лояльность",
+           "file": null
+          },
+          {
+           "id": "hosp-m32-6",
+           "title": "Репутация",
+           "file": null
+          },
+          {
+           "id": "hosp-m32-7",
+           "title": "Инновации сервиса",
+           "file": null
+          },
+          {
+           "id": "hosp-m32-8",
+           "title": "Маркетинговая стратегия",
+           "file": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "title": "2 семестр",
+       "modules": [
+        {
+         "id": "m33",
+         "number": 33,
+         "title": "Стратегическое управление людьми",
+         "kind": "обязательная",
+         "basedOn": "EHL/PolyU/Houston, Cornell MMH, Les Roches",
+         "description": "",
+         "lessons": [
+          {
+           "id": "hosp-m33-1",
+           "title": "HR-стратегия",
+           "file": null
+          },
+          {
+           "id": "hosp-m33-2",
+           "title": "Талант",
+           "file": null
+          },
+          {
+           "id": "hosp-m33-3",
+           "title": "Эмоциональный труд и выгорание",
+           "file": null
+          },
+          {
+           "id": "hosp-m33-4",
+           "title": "Вовлечённость",
+           "file": null
+          },
+          {
+           "id": "hosp-m33-5",
+           "title": "Разнообразие",
+           "file": null
+          },
+          {
+           "id": "hosp-m33-6",
+           "title": "Трудовые отношения",
+           "file": null
+          },
+          {
+           "id": "hosp-m33-7",
+           "title": "Оргдизайн",
+           "file": null
+          },
+          {
+           "id": "hosp-m33-8",
+           "title": "HR-аналитика",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m34",
+         "number": 34,
+         "title": "Технологии и инновации",
+         "kind": "обязательная",
+         "basedOn": "EHL/PolyU/Houston, Cornell MMH, Les Roches",
+         "description": "",
+         "lessons": [
+          {
+           "id": "hosp-m34-1",
+           "title": "Цифровая трансформация",
+           "file": null
+          },
+          {
+           "id": "hosp-m34-2",
+           "title": "Системы отеля",
+           "file": null
+          },
+          {
+           "id": "hosp-m34-3",
+           "title": "Автоматизация и роботы",
+           "file": null
+          },
+          {
+           "id": "hosp-m34-4",
+           "title": "ИИ и персонализация",
+           "file": null
+          },
+          {
+           "id": "hosp-m34-5",
+           "title": "Данные и приватность",
+           "file": null
+          },
+          {
+           "id": "hosp-m34-6",
+           "title": "Платформы",
+           "file": null
+          },
+          {
+           "id": "hosp-m34-7",
+           "title": "Управление инновациями",
+           "file": null
+          },
+          {
+           "id": "hosp-m34-8",
+           "title": "Бизнес-модели",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m35",
+         "number": 35,
+         "title": "Прикладные методы исследования",
+         "kind": "обязательная",
+         "basedOn": "EHL/PolyU/Houston, Cornell MMH, Les Roches",
+         "description": "",
+         "lessons": [
+          {
+           "id": "hosp-m35-1",
+           "title": "Дизайн",
+           "file": null
+          },
+          {
+           "id": "hosp-m35-2",
+           "title": "Литература",
+           "file": null
+          },
+          {
+           "id": "hosp-m35-3",
+           "title": "Опросы и шкалы",
+           "file": null
+          },
+          {
+           "id": "hosp-m35-4",
+           "title": "Регрессия",
+           "file": null
+          },
+          {
+           "id": "hosp-m35-5",
+           "title": "Факторный анализ",
+           "file": null
+          },
+          {
+           "id": "hosp-m35-6",
+           "title": "Интервью",
+           "file": null
+          },
+          {
+           "id": "hosp-m35-7",
+           "title": "Тематический анализ",
+           "file": null
+          },
+          {
+           "id": "hosp-m35-8",
+           "title": "Этика",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m36",
+         "number": 36,
+         "title": "Диссертация или бизнес-проект",
+         "kind": "обязательная",
+         "basedOn": "EHL/PolyU/Houston, Cornell MMH, Les Roches",
+         "description": "",
+         "lessons": [
+          {
+           "id": "hosp-m36-1",
+           "title": "Тема",
+           "file": null
+          },
+          {
+           "id": "hosp-m36-2",
+           "title": "Proposal",
+           "file": null
+          },
+          {
+           "id": "hosp-m36-3",
+           "title": "Обзор литературы",
+           "file": null
+          },
+          {
+           "id": "hosp-m36-4",
+           "title": "Методология",
+           "file": null
+          },
+          {
+           "id": "hosp-m36-5",
+           "title": "Данные",
+           "file": null
+          },
+          {
+           "id": "hosp-m36-6",
+           "title": "Анализ",
+           "file": null
+          },
+          {
+           "id": "hosp-m36-7",
+           "title": "Рекомендации",
+           "file": null
+          },
+          {
+           "id": "hosp-m36-8",
+           "title": "Защита",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "PhD",
+   "description": "Как проводить исследования. Приложение не выдаёт учёную степень.",
+   "years": [
+    {
+     "title": "PhD",
+     "semesters": [
+      {
+       "title": "Программа",
+       "modules": [
+        {
+         "id": "m37",
+         "number": 37,
+         "title": "Теории гостеприимства и философия науки",
+         "kind": "обязательная",
+         "basedOn": "PolyU, Cornell, Surrey",
+         "description": "",
+         "lessons": [
+          {
+           "id": "hosp-m37-1",
+           "title": "Парадигмы",
+           "file": null
+          },
+          {
+           "id": "hosp-m37-2",
+           "title": "Онтология и эпистемология",
+           "file": null
+          },
+          {
+           "id": "hosp-m37-3",
+           "title": "Социальная оптика гостеприимства",
+           "file": null
+          },
+          {
+           "id": "hosp-m37-4",
+           "title": "Теории сервиса",
+           "file": null
+          },
+          {
+           "id": "hosp-m37-5",
+           "title": "Построение теории",
+           "file": null
+          },
+          {
+           "id": "hosp-m37-6",
+           "title": "Концептуальная статья",
+           "file": null
+          },
+          {
+           "id": "hosp-m37-7",
+           "title": "Критические подходы",
+           "file": null
+          },
+          {
+           "id": "hosp-m37-8",
+           "title": "Обзор поля",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m38",
+         "number": 38,
+         "title": "Статистика и эконометрика",
+         "kind": "обязательная",
+         "basedOn": "PolyU, Cornell, Surrey",
+         "description": "",
+         "lessons": [
+          {
+           "id": "hosp-m38-1",
+           "title": "Линейные модели",
+           "file": null
+          },
+          {
+           "id": "hosp-m38-2",
+           "title": "Обобщённые модели",
+           "file": null
+          },
+          {
+           "id": "hosp-m38-3",
+           "title": "Панельные данные",
+           "file": null
+          },
+          {
+           "id": "hosp-m38-4",
+           "title": "Причинный вывод",
+           "file": null
+          },
+          {
+           "id": "hosp-m38-5",
+           "title": "Временные ряды",
+           "file": null
+          },
+          {
+           "id": "hosp-m38-6",
+           "title": "Инструментальные переменные",
+           "file": null
+          },
+          {
+           "id": "hosp-m38-7",
+           "title": "Мощность выборки",
+           "file": null
+          },
+          {
+           "id": "hosp-m38-8",
+           "title": "Воспроизводимость",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m39",
+         "number": 39,
+         "title": "Количественные методы",
+         "kind": "обязательная",
+         "basedOn": "PolyU, Cornell, Surrey",
+         "description": "",
+         "lessons": [
+          {
+           "id": "hosp-m39-1",
+           "title": "Измерение",
+           "file": null
+          },
+          {
+           "id": "hosp-m39-2",
+           "title": "CFA",
+           "file": null
+          },
+          {
+           "id": "hosp-m39-3",
+           "title": "SEM",
+           "file": null
+          },
+          {
+           "id": "hosp-m39-4",
+           "title": "Медиация и модерация",
+           "file": null
+          },
+          {
+           "id": "hosp-m39-5",
+           "title": "Многоуровневые модели",
+           "file": null
+          },
+          {
+           "id": "hosp-m39-6",
+           "title": "Эксперименты",
+           "file": null
+          },
+          {
+           "id": "hosp-m39-7",
+           "title": "Мета-анализ",
+           "file": null
+          },
+          {
+           "id": "hosp-m39-8",
+           "title": "Большие данные",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m40",
+         "number": 40,
+         "title": "Качественные методы",
+         "kind": "обязательная",
+         "basedOn": "PolyU, Cornell, Surrey",
+         "description": "",
+         "lessons": [
+          {
+           "id": "hosp-m40-1",
+           "title": "Этнография",
+           "file": null
+          },
+          {
+           "id": "hosp-m40-2",
+           "title": "Интервью",
+           "file": null
+          },
+          {
+           "id": "hosp-m40-3",
+           "title": "Кейс-стади",
+           "file": null
+          },
+          {
+           "id": "hosp-m40-4",
+           "title": "Обоснованная теория",
+           "file": null
+          },
+          {
+           "id": "hosp-m40-5",
+           "title": "Дискурс-анализ",
+           "file": null
+          },
+          {
+           "id": "hosp-m40-6",
+           "title": "Тематический анализ",
+           "file": null
+          },
+          {
+           "id": "hosp-m40-7",
+           "title": "Смешанные методы",
+           "file": null
+          },
+          {
+           "id": "hosp-m40-8",
+           "title": "Достоверность",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m41",
+         "number": 41,
+         "title": "Этика и исследовательские семинары",
+         "kind": "обязательная",
+         "basedOn": "PolyU, Cornell, Surrey",
+         "description": "",
+         "lessons": [
+          {
+           "id": "hosp-m41-1",
+           "title": "Этика исследований",
+           "file": null
+          },
+          {
+           "id": "hosp-m41-2",
+           "title": "Информированное согласие",
+           "file": null
+          },
+          {
+           "id": "hosp-m41-3",
+           "title": "Честность в науке",
+           "file": null
+          },
+          {
+           "id": "hosp-m41-4",
+           "title": "Академическое письмо",
+           "file": null
+          },
+          {
+           "id": "hosp-m41-5",
+           "title": "Рецензирование",
+           "file": null
+          },
+          {
+           "id": "hosp-m41-6",
+           "title": "Публикация",
+           "file": null
+          },
+          {
+           "id": "hosp-m41-7",
+           "title": "Доклад",
+           "file": null
+          },
+          {
+           "id": "hosp-m41-8",
+           "title": "Преподавание",
+           "file": null
+          }
+         ]
+        },
+        {
+         "id": "m42",
+         "number": 42,
+         "title": "Квалификационный экзамен, proposal и диссертация",
+         "kind": "обязательная",
+         "basedOn": "PolyU, Cornell, Surrey",
+         "description": "",
+         "lessons": [
+          {
+           "id": "hosp-m42-1",
+           "title": "Подготовка к экзамену",
+           "file": null
+          },
+          {
+           "id": "hosp-m42-2",
+           "title": "Обзор литературы",
+           "file": null
+          },
+          {
+           "id": "hosp-m42-3",
+           "title": "Исследовательский вопрос",
+           "file": null
+          },
+          {
+           "id": "hosp-m42-4",
+           "title": "Proposal",
+           "file": null
+          },
+          {
+           "id": "hosp-m42-5",
+           "title": "Сбор данных",
+           "file": null
+          },
+          {
+           "id": "hosp-m42-6",
+           "title": "Анализ",
+           "file": null
+          },
+          {
+           "id": "hosp-m42-7",
+           "title": "Написание диссертации",
+           "file": null
+          },
+          {
+           "id": "hosp-m42-8",
+           "title": "Защита",
+           "file": null
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
