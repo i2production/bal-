@@ -436,3 +436,12 @@ textarea.lab-code { min-height: 0; font: 16px/1.5 ui-monospace, Menlo, Consolas,
 .lab-flow button span { display: block; font-size: .74rem; font-weight: 600; color: var(--muted); }
 .lab-flow .k-ai span { color: var(--accent); } .lab-flow .k-human span { color: var(--good); }
 .lab-flow button.sel { border-color: var(--accent); background: var(--surface-2); }
+
+/* ---------- Урок дня ---------- */
+.daily-links { margin: 0 0 8px; }
+.daily h1 { margin: 14px 0 16px; }
+.daily p { font-size: 1.06rem; }
+.daily .eyebrow { font-size: .72rem; }
+.think summary { font-weight: 600; cursor: pointer; min-height: 28px; }
+.think p { margin: 12px 0 0; }
+.d-back { margin-top: 10px; }

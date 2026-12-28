@@ -16,7 +16,8 @@ TRUSTED = ('openstax.org', 'plato.stanford.edu', 'britannica.com', 'nasa.gov', '
            'cam.ac.uk', 'berkeley.edu', 'who.int', 'nih.gov', 'ncbi.nlm.nih.gov', 'pressbooks.pub', 'github.io', 'easternstate.org',
            'iupac.org', 'nist.gov', 'jstor.org', 'sciencedirect.com', 'nature.com', 'science.org', 'oecd.org', 'worldbank.org',
            'imf.org', 'un.org', 'unodc.org', 'bjs.ojp.gov', 'justice.gov', 'ojp.gov', 'loc.gov', 'gutenberg.org', 'arxiv.org',
-           'sqlite.org', 'postgresql.org', 'docs.python.org', 'developer.mozilla.org', 'owasp.org', 'anthropic.com', 'clauswilke.com')
+           'sqlite.org', 'postgresql.org', 'docs.python.org', 'developer.mozilla.org', 'owasp.org', 'anthropic.com', 'clauswilke.com',
+           'developers.google.com', 'scikit-learn.org', 'pytorch.org', 'huggingface.co', 'acm.org', 'washington.edu', 'rochester.edu', 'd2l.ai')
 errors, warns = [], []
 seen_hosts = set()
 def err(f, m): errors.append('ERROR %s: %s' % (f, m))
@@ -107,6 +108,41 @@ def check_link(f, url):
     except Exception as e:
         err(f, 'ссылка недоступна (%s): %s' % (type(e).__name__, url))
 
+def check_daily(links, only):
+    base = os.path.join(DATA, 'daily'); ip = os.path.join(base, 'index.json')
+    idx = load(ip) or {}; plan = load(os.path.join(base, 'plan.json')) or {}
+    ls = idx.get('lessons', []); ids = [l.get('id') for l in ls]; dates = [l.get('date', '') for l in ls]
+    if ids != ['day-%03d' % (i + 1) for i in range(len(ls))]: err(ip, 'id должны идти подряд: day-001, day-002, ...')
+    if dates != sorted(set(dates)) or not all(re.match(r'^\d{4}-\d\d-\d\d$', x) for x in dates): err(ip, 'даты должны быть ГГГГ-ММ-ДД, по возрастанию и без повторов')
+    for t in plan.get('topics', []):
+        if t.get('lesson') and t['lesson'] not in ids: err('daily/plan.json', 'тема %s ссылается на несуществующий урок %s' % (t.get('n'), t['lesson']))
+    for l in ls:
+        p = os.path.join(base, l.get('file') or '')
+        if not os.path.isfile(p): err(ip, 'файл урока не найден: %s' % l.get('file')); continue
+        if only and os.path.abspath(p) not in only: continue
+        f = os.path.relpath(p, ROOT); d = load(p)
+        if d is None: continue
+        for k in ('id', 'date', 'title', 'area', 'minutes'):
+            if not d.get(k) or d.get(k) != l.get(k): err(f, 'поле %s пусто или не совпадает с index.json' % k)
+        for k in ('why', 'goal', 'steps', 'example', 'terms', 'remember', 'test', 'sources'):
+            if not d.get(k): err(f, 'нет поля %s' % k)
+        if not 4 <= len(d.get('steps', [])) <= 6: warn(f, 'шагов должно быть 4-6')
+        for i, s in enumerate(d.get('steps', []), 1):
+            if not s.get('heading') or not s.get('paragraphs'): err(f, 'шаг %d без heading/paragraphs' % i)
+            if 'visual' in s: check_visual(f, s['visual'], 'шаг %d' % i)
+            if 'think' in s and not (s['think'].get('q') and s['think'].get('a')): err(f, 'шаг %d: think нужны q и a' % i)
+            if sum(len(x) for x in s.get('paragraphs', [])) > 900: warn(f, 'шаг %d длинный: сократите, это экран телефона' % i)
+        ex = d.get('example') or {}
+        if not (ex.get('title') and ex.get('paragraphs')): err(f, 'example без title/paragraphs')
+        if len(d.get('remember', [])) != 3: warn(f, 'в remember нужно 3 пункта')
+        for t in d.get('terms', []):
+            if not (t.get('term') and t.get('en') and t.get('definition')): err(f, 'термину нужны term, en, definition')
+        check_quiz(f, d.get('test'), 'test')
+        for s in d.get('sources', []):
+            if not s.get('label') or not s.get('url', '').startswith('https://'): err(f, 'источнику нужны label и https-ссылка')
+            elif links: check_link(f, s['url'])
+    return len(ls)
+
 def walk(o, out):
     if isinstance(o, dict):
         if 'id' in o and 'file' in o: out.append(o)
@@ -139,9 +175,11 @@ def main():
             used = set(os.path.basename(l['file']) for l in ls if l.get('file'))
             for fn in os.listdir(lessons_dir):
                 if fn.endswith('.json') and fn not in used: warn(os.path.relpath(os.path.join(lessons_dir, fn), ROOT), 'файл есть, но не подключён в course.json')
+    days = check_daily(links, only)
     for w in warns: print(w)
     for e in errors: print(e)
     print('\nНаписано уроков: ' + ', '.join('%s %d/%d' % (k, a, b) for k, (a, b) in stats.items()))
+    print('Уроков дня: %d' % days)
     print('Ошибок: %d, предупреждений: %d' % (len(errors), len(warns)))
     sys.exit(1 if errors else 0)
 

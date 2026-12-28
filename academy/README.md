@@ -111,3 +111,15 @@ python3 academy/tools/validate.py --links  # плюс проверка, что �
 ```
 
 Проверка запускается и на GitHub (`.github/workflows/academy-check.yml`): структура на каждый push, ссылки раз в неделю. Шаблон для автора урока (человека или агента): `tools/skill-academy-lesson/SKILL.md`.
+
+## Урок дня
+
+Отдельный раздел (`#/d`): одна короткая тема по ML и данным в день, тест в конце, архив оценок (`#/d/archive`).
+
+```
+data/daily/index.json              опубликованные уроки по порядку (последний показан на главной)
+data/daily/plan.json               план тем; "lesson" = id урока, когда тема написана
+data/daily/lessons/day-NNN.json    урок
+```
+
+Как писать урок: `tools/skill-daily-lesson/SKILL.md`. Оценки лежат в `scores` общего прогресса (`course: "daily"`).

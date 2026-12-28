@@ -19,6 +19,8 @@
   var S = null;                     // сохранённый прогресс
   var quiz = null;                  // текущий тест/квиз (в памяти)
   var reviewSession = null;
+  var DAILY = { lessons: [], byId: {} };   // «Урок дня»: data/daily/index.json
+  var DAILY_COURSE = { id: 'daily', title: 'Урок дня', color: '#c2571a' };
   var openState = {};
   var scrollTimer = null, searchTimer = null;
 
@@ -69,7 +71,7 @@
     if (cache[url]) return Promise.resolve(cache[url]);
     return new Promise(function (resolve, reject) {
       var x = new XMLHttpRequest();
-      var fresh = /courses\.json$|course\.json$/.test(url) ? '&t=' + Date.now() : '';
+      var fresh = /courses\.json$|course\.json$|daily\/(index|plan)\.json$/.test(url) ? '&t=' + Date.now() : '';
       x.open('GET', url + (url.indexOf('?') < 0 ? '?' : '&') + 'v=' + VERSION + fresh, true);
       x.onreadystatechange = function () {
         if (x.readyState !== 4) return;
@@ -84,7 +86,7 @@
 
   /* ---------------- сохранённый прогресс ---------------- */
   function defaultState() {
-    return { completed: {}, bookmarks: {}, reflections: {}, quiz: {}, scores: [], review: {}, last: null, placement: {},
+    return { completed: {}, bookmarks: {}, reflections: {}, quiz: {}, scores: [], review: {}, last: null, placement: {}, daily: {},
              settings: { theme: 'auto', size: 'm' } };
   }
   function fixState() {
@@ -193,7 +195,7 @@
 
   /* ---------------- маршрутизация ---------------- */
   function setTab(page) {
-    var map = { '': 'home', p: 'home', c: 'home', l: 'home', t: 'home', g: 'home', scores: 'home', search: 'search', review: 'review', saved: 'saved', settings: 'settings' };
+    var map = { '': 'home', p: 'home', c: 'home', l: 'home', t: 'home', g: 'home', d: 'home', scores: 'home', search: 'search', review: 'review', saved: 'saved', settings: 'settings' };
     var tab = map[page] || 'home';
     var links = document.querySelectorAll('#tabbar a');
     for (var i = 0; i < links.length; i++) links[i].className = links[i].getAttribute('data-tab') === tab ? 'active' : '';
@@ -213,6 +215,9 @@
       else if (page === 'l' && LESSONS[p[1]]) renderLesson(p[1], p[2] === 'resume');
       else if (page === 't' && MODULES[p[1] + '/' + p[2]]) renderTest(p[1], p[2]);
       else if (page === 'g' && COURSES[p[1]]) renderGlossary(p[1]);
+      else if (page === 'd' && p[1] === 'archive') renderDailyArchive();
+      else if (page === 'd' && DAILY.byId[p[1]]) { if (p[2] === 'test') renderDailyTest(p[1]); else renderDailyLesson(p[1]); }
+      else if (page === 'd') renderDaily();
       else if (page === 'scores') renderScores(p[1]);
       else if (page === 'search') renderSearch(decodeURIComponent(p[1] || ''));
       else if (page === 'review') renderReview();
@@ -239,7 +244,7 @@
   /* ---------------- главная ---------------- */
   function renderHome() {
     var h = '<header class="page-head"><p class="eyebrow">Ваш университет</p><h1>Что изучаем сегодня?</h1>' +
-      '<p class="lead">Выберите предмет и изучайте его как настоящую специальность: бакалавриат, магистратура и PhD.</p></header>';
+      '<p class="lead">Выберите предмет и изучайте его как настоящую специальность: бакалавриат, магистратура и PhD.</p></header>' + dailyHomeCard();
 
     if (S.last && LESSONS[S.last.lesson]) {
       var L = LESSONS[S.last.lesson], c = COURSES[L.courseId];
@@ -488,6 +493,7 @@
         '<p class="muted small" style="margin:6px 0 0">' + (sc === total ? 'Отлично — все ответы верны.' : 'Вопросы с ошибками добавлены в «Повтор».') + '</p>' +
         '<div class="btn-row"><button class="btn" data-action="retry">Пройти ещё раз</button></div></div>';
     }
+    if (quiz.extra.daily && quiz.submitted) h += '<div class="btn-row"><a class="btn btn-primary" href="#/d/archive">Открыть архив</a><a class="btn" href="#/d/' + quiz.extra.daily + '">Вернуться к уроку</a></div>';
     if (quiz.extra.placement && quiz.submitted) h = placementReport() + h;
     box.innerHTML = h;
   }
@@ -516,6 +522,7 @@
     } else {
       quiz.questions.forEach(function (q, i) { if (quiz.answers[i] !== q.answer) addReview(qid(i), q, quiz.courseId, q._lesson || null); });
       S.scores.push({ type: 'test', course: quiz.courseId, id: quiz.extra.moduleId, title: quiz.extra.title, score: sc, total: total, date: Date.now() });
+      if (quiz.extra.daily) { S.completed[quiz.extra.daily] = Date.now(); delete S.daily[quiz.extra.daily]; }
       if (quiz.extra.placement) S.placement[quiz.courseId] = { score: sc, total: total, date: Date.now(), areas: placementAreas() };
     }
     save();
@@ -554,6 +561,117 @@
       startQuiz(courseId + '/' + moduleId, courseId, qs, 'test', { moduleId: moduleId, title: title });
     }, showError);
   }
+
+  /* ---------------- урок дня ---------------- */
+  // Список: data/daily/index.json. Уроки: data/daily/lessons/day-NNN.json. План тем: data/daily/plan.json.
+  function loadDailyIndex() {
+    return getJSON('data/daily/index.json').then(function (d) {
+      DAILY.lessons = d.lessons || []; DAILY.byId = {};
+      DAILY.lessons.forEach(function (l, i) { l.n = i + 1; DAILY.byId[l.id] = l; });
+    }, function () { DAILY.lessons = []; DAILY.byId = {}; });   // без «Урока дня» остальное приложение работает
+  }
+  function loadDaily(id) { return getJSON('data/daily/' + DAILY.byId[id].file); }
+  function dayLabel(iso) {
+    var p = iso.split('-'), t = new Date(+p[0], +p[1] - 1, +p[2]).getTime();
+    return t === today() ? 'Сегодня' : dateStr(t);
+  }
+  function dailyAttempts(id) { return S.scores.filter(function (s) { return s.course === 'daily' && s.id === id; }); }
+  function bestOf(list) {
+    var b = null; list.forEach(function (s) { if (!b || pct(s.score, s.total) > pct(b.score, b.total)) b = s; }); return b;
+  }
+  function dailyCard(l, label) {
+    var best = bestOf(dailyAttempts(l.id));
+    return '<a class="card continue-card" style="--accent:' + DAILY_COURSE.color + '" href="#/d/' + l.id + '">' +
+      '<p class="eyebrow">' + label + '</p><h3>' + esc(l.title) + '</h3><p class="muted small" style="margin:0">' + esc(l.area) + ' &middot; ' +
+      (best ? '&#10003; лучший результат ' + best.score + '/' + best.total : nWord(l.minutes, 'минута', 'минуты', 'минут') + ' + короткий тест') + '</p></a>';
+  }
+  function dailyHomeCard() {
+    if (!DAILY.lessons.length) return '';
+    var l = DAILY.lessons[DAILY.lessons.length - 1];
+    return dailyCard(l, 'Урок дня &middot; ' + dayLabel(l.date)) +
+      '<p class="btn-row daily-links"><a class="btn" href="#/d">Все уроки дня</a><a class="btn" href="#/d/archive">Архив оценок</a></p>';
+  }
+  function dailyHead(title, lead) {
+    return '<header class="page-head"><p class="eyebrow">Урок дня</p><h1>' + title + '</h1><p class="lead">' + lead + '</p></header>';
+  }
+  function renderDaily() {
+    var ls = DAILY.lessons.slice().reverse(), h = crumbs([['Главная', '#/'], ['Урок дня']]) +
+      dailyHead('Одна идея в день', 'Машинное обучение и данные простыми словами. Пропустили день — ничего страшного: урок вас подождёт.');
+    if (!ls.length) { render(h + '<p class="empty">Первый урок скоро появится.</p>', DAILY_COURSE.color); return; }
+    h += dailyCard(ls[0], dayLabel(ls[0].date));
+    var missed = ls.slice(1).filter(function (l) { return !S.completed[l.id]; }), done = ls.slice(1).filter(function (l) { return S.completed[l.id]; });
+    if (missed.length) h += '<h2 class="section-title">Ещё не пройдены</h2>' + missed.map(function (l) { return dailyCard(l, dayLabel(l.date)); }).join('');
+    if (done.length) h += '<h2 class="section-title">Пройдены</h2>' + done.map(function (l) { return dailyCard(l, dayLabel(l.date)); }).join('');
+    h += '<p class="btn-row"><a class="btn" href="#/d/archive">Архив оценок</a></p><div id="d-plan"></div>';
+    render(h, DAILY_COURSE.color);
+    getJSON('data/daily/plan.json').then(function (p) {
+      var box = document.getElementById('d-plan'); if (!box) return;
+      var next = (p.topics || []).filter(function (t) { return !t.lesson; }).slice(0, 5);
+      if (next.length) box.innerHTML = '<div class="box"><h2>Что дальше</h2><ul>' + next.map(function (t) { return '<li>' + esc(t.title) + '</li>'; }).join('') +
+        '</ul><p class="muted small" style="margin:10px 0 0">Каждый седьмой урок — свежая тема из интернета.</p></div>';
+    }, function () {});
+  }
+  function renderDailyLesson(id) {
+    var l = DAILY.byId[id];
+    if (!cache['data/daily/' + l.file]) render('<div class="loading">Загружаем урок…</div>', DAILY_COURSE.color);
+    loadDaily(id).then(function (d) {
+      if (location.hash.replace(/^#\/?/, '') !== 'd/' + id) return;
+      var total = d.steps.length + 3, step = Math.max(0, Math.min(S.daily[id] || 0, total - 1)), vis = null;
+      var h = crumbs([['Главная', '#/'], ['Урок дня', '#/d'], ['Урок ' + l.n]]) +
+        '<div class="progress"><span style="width:' + pct(step + 1, total) + '%"></span></div><p class="muted small">Шаг ' + (step + 1) + ' из ' + total + '</p><article class="lesson daily">';
+      if (step === 0) {
+        h += '<p class="eyebrow">' + dayLabel(d.date) + ' &middot; ' + esc(d.area) + '</p><h1>' + esc(d.title) + '</h1><p>' + fmt(d.why) + '</p>' +
+          '<div class="box objectives"><p style="margin:0"><b>После урока вы сможете</b> ' + fmt(d.goal) + '.</p></div>' +
+          '<p class="muted small">Около ' + nWord(d.minutes, 'минуты', 'минут', 'минут') + '. Можно остановиться в любой момент: место сохранится.</p>';
+      } else if (step <= d.steps.length) {
+        var s = d.steps[step - 1];
+        h += '<h1>' + esc(s.heading) + '</h1>' + s.paragraphs.map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join('');
+        if (s.visual) { vis = s.visual; h += '<figure class="vz-slot" id="d-visual"></figure>'; }
+        if (s.think) h += '<details class="box think"><summary>' + fmt(s.think.q) + '</summary><p>' + fmt(s.think.a) + '</p></details>';
+      } else if (step === d.steps.length + 1) {
+        h += '<p class="eyebrow">Пример</p><h1>' + esc(d.example.title) + '</h1>' + d.example.paragraphs.map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join('');
+      } else {
+        h += '<h1>Запомнить</h1><div class="box summary"><ul>' + d.remember.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul></div>' +
+          '<div class="box terms"><h2>Слова урока</h2><dl>' + d.terms.map(function (t) {
+            return '<div class="term"><dt>' + esc(t.term) + ' <span class="ru">&middot; ' + esc(t.en) + '</span></dt><dd>' + fmt(t.definition) + '</dd></div>'; }).join('') + '</dl></div>' +
+          '<section class="reading sources"><h2>Источники</h2><ul>' + d.sources.map(function (x) {
+            return '<li class="small"><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.label) + '</a></li>'; }).join('') + '</ul></section>';
+      }
+      h += '</article><div class="complete-bar">' + (step === total - 1
+        ? '<a class="btn btn-primary btn-block" href="#/d/' + id + '/test">Пройти тест: ' + nWord(d.test.length, 'вопрос', 'вопроса', 'вопросов') + '</a>'
+        : '<button class="btn btn-primary btn-block" data-action="d-step" data-id="' + id + '" data-step="' + (step + 1) + '">Дальше</button>') +
+        (step ? '<button class="btn btn-block d-back" data-action="d-step" data-id="' + id + '" data-step="' + (step - 1) + '">Назад</button>' : '') + '</div>';
+      render(h, DAILY_COURSE.color);
+      if (vis && window.AcademyVisuals) window.AcademyVisuals.render(document.getElementById('d-visual'), vis);
+    }, showError);
+  }
+  function renderDailyTest(id) {
+    var l = DAILY.byId[id];
+    render('<div class="loading">Готовим тест…</div>', DAILY_COURSE.color);
+    loadDaily(id).then(function (d) {
+      if (location.hash.replace(/^#\/?/, '') !== 'd/' + id + '/test') return;
+      var qs = d.test.map(function (q, i) { var x = copyQ(q); x._qid = 'daily/' + id + '#' + i; x._lesson = id; return x; });
+      render(crumbs([['Главная', '#/'], ['Урок дня', '#/d'], ['Урок ' + l.n, '#/d/' + id], ['Тест']]) +
+        '<header class="page-head"><p class="eyebrow">Итоговый тест урока</p><h1>' + esc(d.title) + '</h1>' +
+        '<p class="lead">Времени сколько угодно, пройти можно ещё раз. Результат сохранится в архиве.</p></header><div id="quiz-box"></div>', DAILY_COURSE.color);
+      startQuiz('daily/' + id, 'daily', qs, 'test', { moduleId: id, title: d.title, daily: id });
+    }, showError);
+  }
+  function renderDailyArchive() {
+    var all = S.scores.filter(function (s) { return s.course === 'daily'; }), done = 0, sum = 0;
+    var rows = DAILY.lessons.slice().reverse().map(function (l) {
+      var at = dailyAttempts(l.id), best = bestOf(at);
+      if (!best) return '';
+      done++; sum += pct(best.score, best.total);
+      return '<div class="list-item score-row"><span class="pct">' + pct(best.score, best.total) + '%</span><a href="#/d/' + l.id + '"><b>' + esc(l.title) + '</b></a>' +
+        '<p class="snippet">Урок ' + l.n + ' &middot; ' + esc(l.area) + '</p>' + at.slice().reverse().map(function (s) {
+          return '<p class="snippet">' + dateStr(s.date) + ': ' + s.score + ' из ' + s.total + '</p>'; }).join('') + '</div>';
+    }).join('');
+    render(crumbs([['Главная', '#/'], ['Урок дня', '#/d'], ['Архив']]) + dailyHead('Архив оценок', done
+      ? 'Пройдено ' + done + ' из ' + nWord(DAILY.lessons.length, 'урока', 'уроков', 'уроков') + ' &middot; средний лучший результат ' + Math.round(sum / done) + '% &middot; ' + nWord(all.length, 'попытка', 'попытки', 'попыток')
+      : 'Здесь появится результат каждого теста.') + (rows || '<p class="empty">Пройдите первый тест, и оценка сохранится здесь.</p><a class="btn btn-primary" href="#/d">К урокам</a>'), DAILY_COURSE.color);
+  }
+
 
 
   /* ---------------- входной тест ---------------- */
@@ -621,7 +739,7 @@
         '<a class="btn" href="#/">На главную</a>';
       render(h); return;
     }
-    var key = rs.items[rs.i], it = S.review[key], q = it.q, c = COURSES[it.course];
+    var key = rs.items[rs.i], it = S.review[key], q = it.q, c = it.course === 'daily' ? DAILY_COURSE : COURSES[it.course];
     h += '<p class="muted small">Вопрос ' + (rs.i + 1) + ' из ' + rs.items.length + (c ? ' &middot; ' + esc(c.title) : '') + '</p>';
     h += '<div class="q" style="--accent:' + (c ? c.color : '') + '"><p class="q-text">' + fmt(q.q) + '</p>';
     q.options.forEach(function (o, oi) {
@@ -633,7 +751,8 @@
       var ok = rs.answered === q.answer;
       h += '<div class="q-feedback"><p class="' + (ok ? 'fb-good' : 'fb-bad') + '">' + (ok ? 'Верно.' : 'Не совсем.') + '</p>' +
         '<p>' + fmt(stripCorrect(q.options[q.answer].why)) + '</p>' +
-        (it.lesson && LESSONS[it.lesson] ? '<p><a href="#/l/' + it.lesson + '">Открыть урок: ' + esc(LESSONS[it.lesson].meta.title) + '</a></p>' : '') + '</div>';
+        (it.lesson && LESSONS[it.lesson] ? '<p><a href="#/l/' + it.lesson + '">Открыть урок: ' + esc(LESSONS[it.lesson].meta.title) + '</a></p>' : '') +
+        (it.lesson && DAILY.byId[it.lesson] ? '<p><a href="#/d/' + it.lesson + '">Открыть урок дня: ' + esc(DAILY.byId[it.lesson].title) + '</a></p>' : '') + '</div>';
     }
     h += '</div>';
     if (rs.answered != null) h += '<button class="btn btn-primary btn-block" data-action="review-next">Дальше</button>';
@@ -706,6 +825,15 @@
           searchDocs.push({ id: x.id, course: COURSE_IDS[ci], title: d.title, text: plain(parts.join(' • ')) });
         });
       });
+      return Promise.all(DAILY.lessons.map(function (l) { return loadDaily(l.id).then(null, function () { return null; }); }));
+    }).then(function (days) {
+      days.forEach(function (d) {
+        if (!d) return;
+        var parts = [d.title, d.why];
+        d.steps.forEach(function (s) { parts.push(s.heading); parts = parts.concat(s.paragraphs); });
+        d.terms.forEach(function (t) { parts.push(t.term + ' (' + t.en + '): ' + t.definition); });
+        searchDocs.push({ id: d.id, course: 'daily', title: d.title, text: plain(parts.concat(d.remember).join(' • ')) });
+      });
       return searchDocs;
     });
   }
@@ -735,10 +863,10 @@
       res.sort(function (a, b) { return b.s - a.s; });
       if (!res.length) { out.innerHTML = '<p class="empty">По запросу «' + esc(q) + '» ничего не найдено.</p>'; return; }
       out.innerHTML = '<p class="muted small">Найдено: ' + res.length + '</p>' + res.slice(0, 40).map(function (r) {
-        var c = COURSES[r.d.course], start = Math.max(0, r.pos - 70), snip = r.d.text.substr(start, 180);
+        var c = r.d.course === 'daily' ? DAILY_COURSE : COURSES[r.d.course], start = Math.max(0, r.pos - 70), snip = r.d.text.substr(start, 180);
         var html = esc((start ? '…' : '') + snip + '…');
         words.forEach(function (w) { if (w.length > 1) html = html.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); });
-        return '<a class="list-item" href="#/l/' + r.d.id + '"><span class="dot" style="background:' + c.color + '"></span><b>' + esc(r.d.title) +
+        return '<a class="list-item" href="#/' + (r.d.course === 'daily' ? 'd/' : 'l/') + r.d.id + '"><span class="dot" style="background:' + c.color + '"></span><b>' + esc(r.d.title) +
           '</b> <span class="tag">' + esc(c.title) + '</span><p class="snippet">' + html + '</p></a>';
       }).join('');
     }, function (e) { out.innerHTML = '<div class="error">' + esc(e.message) + '</div>'; });
@@ -771,7 +899,7 @@
     h += '</header>';
     if (!list.length) h += '<p class="empty">Пройдите квиз в уроке или итоговый тест, и результаты появятся здесь.</p>';
     h += list.map(function (s) {
-      var cc = COURSES[s.course] || { color: '', title: s.course };
+      var cc = s.course === 'daily' ? DAILY_COURSE : COURSES[s.course] || { color: '', title: s.course };
       var title = (s.type === 'lesson' && LESSONS[s.id]) ? LESSONS[s.id].meta.title : s.title;
       return '<div class="list-item score-row"><span class="pct">' + pct(s.score, s.total) + '%</span><span class="dot" style="background:' + cc.color + '"></span><b>' +
         esc(title) + '</b><span class="tag">' + (s.type === 'test' ? 'Итоговый тест' : 'Квиз урока') + '</span><p class="snippet">' +
@@ -818,6 +946,8 @@
       for (k = 0; k < ORDER[cid].length; k++) { var L = LESSONS[ORDER[cid][k]]; if (L.meta.file) urls.push('data/' + cid + '/' + L.meta.file); }
     }
     if (window.AcademyLabs) urls = urls.concat(window.AcademyLabs.files);   // движки SQL и Python
+    urls.push('data/daily/index.json', 'data/daily/plan.json');
+    DAILY.lessons.forEach(function (l) { urls.push('data/daily/' + l.file); });
     var done = 0, failed = 0; btn.disabled = true;
     function step() {
       if (done + failed >= urls.length) {
@@ -871,6 +1001,8 @@
       S.completed[id] = Date.now(); save(); drawComplete(id); toast('Урок пройден');
     } else if (a === 'uncomplete') {
       delete S.completed[id]; save(); drawComplete(id);
+    } else if (a === 'd-step') {
+      S.daily[id] = +el.getAttribute('data-step'); save(); renderDailyLesson(id);
     } else if (a === 'review-answer') {
       onReviewAnswer(+el.getAttribute('data-oi'));
     } else if (a === 'review-next') {
@@ -929,7 +1061,7 @@
       COURSE_IDS = list.courses || []; COMING = list.comingSoon || [];
       return Promise.all(COURSE_IDS.map(function (id) {
         return getJSON('data/' + id + '/course.json').then(function (c) { indexCourse(id, c); });
-      }));
+      }).concat([loadDailyIndex()]));
     }).then(function () {
       migrateLegacy();
       window.addEventListener('hashchange', route);
