@@ -1,0 +1,279 @@
+{
+ "id": "sk-m1-5",
+ "course": "aiskills",
+ "module": 1,
+ "title": "Оконные функции и мини-проект",
+ "minutes": 30,
+ "objectives": [
+  "Объяснить, чем окно отличается от группы.",
+  "Построить рейтинг и нарастающий итог.",
+  "Ответить на бизнес-вопрос полным запросом."
+ ],
+ "sections": [
+  {
+   "heading": "Окно не сворачивает строки",
+   "paragraphs": [
+    "`GROUP BY` превращает группу в одну строку. Оконная функция считает итог по группе, но **оставляет каждую строку на месте**. Рядом с блюдом можно сразу увидеть среднюю цену его категории.",
+    "Признак окна — слово `OVER`. `PARTITION BY` внутри него делит строки на части.",
+    "```\nAVG(price) OVER (PARTITION BY category)"
+   ],
+   "visual": {
+    "type": "sql",
+    "title": "Практика: SQL",
+    "task": "Покажите `name`, `price` и среднюю цену в категории этого блюда.",
+    "start": "SELECT name, price,\n  AVG(price) OVER ( ) AS category_avg\nFROM menu;",
+    "solution": "SELECT name, price, AVG(price) OVER (PARTITION BY category) AS category_avg FROM menu;",
+    "hint": "Внутри скобок: `PARTITION BY category`.",
+    "ordered": false
+   }
+  },
+  {
+   "heading": "Рейтинг внутри группы",
+   "paragraphs": [
+    "`ROW_NUMBER()` нумерует строки, `RANK()` даёт одинаковое место равным и затем делает пропуск: 1, 2, 2, 4. Порядок задаёт `ORDER BY` внутри `OVER`.",
+    "В `WHERE` оконную функцию писать нельзя. Сначала посчитайте её внутри `WITH`, потом отфильтруйте снаружи."
+   ],
+   "visual": {
+    "type": "sql",
+    "title": "Практика: SQL",
+    "task": "Найдите самое дорогое блюдо в каждой категории: `category`, `name`, `price`.",
+    "start": "WITH ranked AS (\n  SELECT category, name, price,\n    RANK() OVER (PARTITION BY category ORDER BY price DESC) AS place\n  FROM menu\n)\nSELECT category, name, price\nFROM ranked\n",
+    "solution": "WITH ranked AS (SELECT category, name, price, RANK() OVER (PARTITION BY category ORDER BY price DESC) AS place FROM menu) SELECT category, name, price FROM ranked WHERE place = 1;",
+    "hint": "Оставьте первое место: `WHERE place = 1`.",
+    "ordered": false
+   }
+  },
+  {
+   "heading": "Нарастающий итог",
+   "paragraphs": [
+    "Если в окне есть `ORDER BY`, сумма накапливается: от первой строки до текущей. Так видно, как росла выручка день за днём.",
+    "Тонкость: при одинаковых значениях сортировки строки попадают в сумму вместе. Поэтому сначала сведите данные к одной строке на день."
+   ],
+   "visual": {
+    "type": "sql",
+    "title": "Практика: SQL",
+    "task": "По дням покажите `day`, гостей за день и нарастающий итог гостей. Сортировка по дню.",
+    "start": "WITH d AS (\n  SELECT day, SUM(guests) AS guests\n  FROM orders\n  GROUP BY day\n)\nSELECT day, guests,\n\nFROM d\nORDER BY day;",
+    "solution": "WITH d AS (SELECT day, SUM(guests) AS guests FROM orders GROUP BY day) SELECT day, guests, SUM(guests) OVER (ORDER BY day) AS running FROM d ORDER BY day;",
+    "hint": "Третий столбец: `SUM(guests) OVER (ORDER BY day)`.",
+    "ordered": true
+   }
+  },
+  {
+   "heading": "Сравнение с прошлым днём",
+   "paragraphs": [
+    "`LAG(revenue)` берёт значение из предыдущей строки окна. Разность текущего и предыдущего показывает рост или падение. У первого дня предыдущего нет, поэтому там будет `NULL`.",
+    "Пять дней — это очень мало. Скачок между двумя днями обычно объясняется случайностью или днём недели, а не вашим решением."
+   ],
+   "visual": {
+    "type": "sql",
+    "title": "Практика: SQL",
+    "task": "Для каждого дня покажите `day`, выручку и разницу с предыдущим днём.",
+    "start": "WITH d AS (\n  SELECT o.day, SUM(i.qty * m.price) AS revenue\n  FROM orders o\n  JOIN order_items i ON i.order_id = o.id\n  JOIN menu m ON m.id = i.menu_id\n  GROUP BY o.day\n)\nSELECT day, revenue\nFROM d\nORDER BY day;",
+    "solution": "WITH d AS (SELECT o.day, SUM(i.qty * m.price) AS revenue FROM orders o JOIN order_items i ON i.order_id = o.id JOIN menu m ON m.id = i.menu_id GROUP BY o.day) SELECT day, revenue, revenue - LAG(revenue) OVER (ORDER BY day) AS diff FROM d ORDER BY day;",
+    "hint": "`revenue - LAG(revenue) OVER (ORDER BY day)`.",
+    "ordered": true
+   }
+  },
+  {
+   "heading": "Мини-проект: какой чек приносит каждый",
+   "paragraphs": [
+    "Владелец спрашивает: «У кого из сотрудников выше средний чек?» Разбейте на шаги: сумма каждого заказа, привязка к сотруднику, среднее, сортировка.",
+    "Перед выводом посмотрите на число заказов. Средний чек по семи заказам легко меняется от одной большой компании, и он зависит от того, какие столы кому достались. Это повод присмотреться, а не повод наказывать."
+   ],
+   "visual": {
+    "type": "sql",
+    "title": "Мини-проект",
+    "task": "Покажите имя сотрудника, число заказов и средний чек. Сначала самый высокий средний чек.",
+    "start": "WITH checks AS (\n  SELECT i.order_id, SUM(i.qty * m.price) AS total\n  FROM order_items i\n  JOIN menu m ON m.id = i.menu_id\n  GROUP BY i.order_id\n)\nSELECT ",
+    "solution": "WITH checks AS (SELECT i.order_id, SUM(i.qty * m.price) AS total FROM order_items i JOIN menu m ON m.id = i.menu_id GROUP BY i.order_id) SELECT s.name, COUNT(*) AS n, AVG(c.total) AS avg_check FROM checks c JOIN orders o ON o.id = c.order_id JOIN staff s ON s.id = o.staff_id GROUP BY s.id, s.name ORDER BY avg_check DESC;",
+    "hint": "Соедините `checks c` с `orders o`, затем со `staff s`; группируйте по сотруднику.",
+    "ordered": true
+   }
+  }
+ ],
+ "keyTerms": [
+  {
+   "term": "Оконная функция",
+   "en": "window function",
+   "definition": "Расчёт по набору строк без их сворачивания."
+  },
+  {
+   "term": "Раздел окна",
+   "en": "partition",
+   "definition": "Часть строк, внутри которой идёт расчёт."
+  },
+  {
+   "term": "Ранг",
+   "en": "rank",
+   "definition": "Место строки; равные значения делят место."
+  },
+  {
+   "term": "Нарастающий итог",
+   "en": "running total",
+   "definition": "Сумма от начала до текущей строки."
+  },
+  {
+   "term": "LAG",
+   "en": "LAG",
+   "definition": "Функция, берущая значение из предыдущей строки."
+  },
+  {
+   "term": "Малая выборка",
+   "en": "small sample",
+   "definition": "Мало наблюдений, и результат сильно зависит от случая."
+  }
+ ],
+ "caseStudy": {
+  "title": "Лучший официант месяца",
+  "paragraphs": [
+   "Учебная ситуация: премию решили дать за самый высокий средний чек. Победил сотрудник с семью заказами, хотя у коллеги четырнадцать заказов и выше общая выручка."
+  ],
+  "question": "Какие показатели вы покажете рядом со средним чеком, чтобы решение было честным?"
+ },
+ "quiz": [
+  {
+   "q": "Главное отличие окна от GROUP BY?",
+   "options": [
+    {
+     "text": "Исходные строки остаются",
+     "why": "Итог появляется рядом с каждой строкой."
+    },
+    {
+     "text": "Окно не умеет считать среднее",
+     "why": "AVG … OVER отлично работает."
+    },
+    {
+     "text": "Окно меняет таблицу",
+     "why": "Запрос только читает данные."
+    },
+    {
+     "text": "Окно работает только с текстом",
+     "why": "Чаще всего как раз с числами."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Цены 100, 90, 90, 80 по убыванию. Какие места даст RANK()?",
+   "options": [
+    {
+     "text": "1, 2, 3, 4",
+     "why": "Так нумерует ROW_NUMBER()."
+    },
+    {
+     "text": "1, 2, 2, 4",
+     "why": "Равные делят место, затем идёт пропуск."
+    },
+    {
+     "text": "4, 2, 2, 1",
+     "why": "Это обратный порядок."
+    },
+    {
+     "text": "1, 2, 2, 3",
+     "why": "Так работает DENSE_RANK()."
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Как оставить только первое место рейтинга?",
+   "options": [
+    {
+     "text": "Написать LIMIT 1",
+     "why": "Останется одна строка на всё, а не на категорию."
+    },
+    {
+     "text": "Написать WHERE RANK() = 1",
+     "why": "Будет ошибка."
+    },
+    {
+     "text": "Посчитать место в WITH и отфильтровать снаружи",
+     "why": "Оконные функции нельзя писать в WHERE."
+    },
+    {
+     "text": "Написать GROUP BY RANK()",
+     "why": "Группировать по окну нельзя."
+    }
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Что вернёт LAG для самой первой строки?",
+   "options": [
+    {
+     "text": "Ошибку",
+     "why": "Запрос выполнится."
+    },
+    {
+     "text": "Значение этой же строки",
+     "why": "LAG смотрит назад."
+    },
+    {
+     "text": "0",
+     "why": "Ноль был бы выдуманным значением."
+    },
+    {
+     "text": "NULL",
+     "why": "Предыдущей строки нет."
+    }
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Выручка сегодня ниже вчерашней. Какой вывод обоснован?",
+   "options": [
+    {
+     "text": "Официанты работали хуже",
+     "why": "Данные об этом не говорят."
+    },
+    {
+     "text": "Новое меню провалилось",
+     "why": "Два дня этого не доказывают."
+    },
+    {
+     "text": "Сам по себе этот факт причины не показывает",
+     "why": "Нужны больше дней и сравнение одинаковых дней недели."
+    },
+    {
+     "text": "Завтра упадёт ещё",
+     "why": "Два дня не задают тенденцию."
+    }
+   ],
+   "answer": 2
+  }
+ ],
+ "reflection": [
+  "Какой рейтинг на вашей работе несправедлив и чего в нём не хватает?",
+  "Какой вопрос вы теперь можете сами задать базе от начала до конца?"
+ ],
+ "summary": [
+  "Окно считает итог и сохраняет строки.",
+  "PARTITION BY делит данные, ORDER BY задаёт порядок.",
+  "Фильтр по окну делают в следующем шаге.",
+  "SUM … OVER (ORDER BY …) даёт нарастающий итог.",
+  "Рядом со средним всегда показывайте количество."
+ ],
+ "reading": [
+  {
+   "author": "Alan Beaulieu",
+   "year": "2020",
+   "title": "Learning SQL, 3rd edition",
+   "note": "Последовательный учебник по SQL для начинающих."
+  }
+ ],
+ "sources": [
+  {
+   "label": "PostgreSQL Tutorial: Window Functions",
+   "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+  },
+  {
+   "label": "SQLite: Window Functions",
+   "url": "https://sqlite.org/windowfunctions.html"
+  },
+  {
+   "label": "SQLite: документация SELECT",
+   "url": "https://www.sqlite.org/lang_select.html"
+  }
+ ]
+}

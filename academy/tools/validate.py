@@ -9,13 +9,14 @@ from urllib.parse import urlparse
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DATA = os.path.join(ROOT, 'data')
-VISUALS = {'limit', 'epsdelta', 'ppf', 'accuracy', 'sampling', 'decay', 'venn3', 'timeline', 'strata', 'secant', 'histogram', 'market', 'riemann'}
+VISUALS = {'limit', 'epsdelta', 'ppf', 'accuracy', 'sampling', 'decay', 'venn3', 'timeline', 'strata', 'secant', 'histogram', 'market', 'riemann', 'sql', 'python', 'flow', 'baseline'}
 # Надёжные домены для источников. Всё остальное — предупреждение, чтобы человек посмотрел глазами.
 TRUSTED = ('openstax.org', 'plato.stanford.edu', 'britannica.com', 'nasa.gov', 'esa.int', 'bipm.org', 'doi.org', 'apa.org',
            'americananthro.org', 'inferentialthinking.com', 'ocw.mit.edu', 'mit.edu', 'stanford.edu', 'harvard.edu', 'ox.ac.uk',
            'cam.ac.uk', 'berkeley.edu', 'who.int', 'nih.gov', 'ncbi.nlm.nih.gov', 'pressbooks.pub', 'github.io', 'easternstate.org',
            'iupac.org', 'nist.gov', 'jstor.org', 'sciencedirect.com', 'nature.com', 'science.org', 'oecd.org', 'worldbank.org',
-           'imf.org', 'un.org', 'unodc.org', 'bjs.ojp.gov', 'justice.gov', 'ojp.gov', 'loc.gov', 'gutenberg.org', 'arxiv.org')
+           'imf.org', 'un.org', 'unodc.org', 'bjs.ojp.gov', 'justice.gov', 'ojp.gov', 'loc.gov', 'gutenberg.org', 'arxiv.org',
+           'sqlite.org', 'postgresql.org', 'docs.python.org', 'developer.mozilla.org', 'owasp.org', 'anthropic.com', 'clauswilke.com')
 errors, warns = [], []
 seen_hosts = set()
 def err(f, m): errors.append('ERROR %s: %s' % (f, m))
@@ -46,6 +47,12 @@ def check_visual(f, v, where):
     if t not in VISUALS: err(f, '%s: неизвестный тип визуализации %r' % (where, t)); return
     if t == 'venn3' and not (len(v.get('items', [])) == 3 and v.get('center')): err(f, '%s: venn3 нужны items (3 шт.) и center' % where)
     if t == 'timeline' and len(v.get('items', [])) < 3: err(f, '%s: timeline нужно не меньше 3 событий' % where)
+    if t in ('sql', 'python'):
+        for k in ('task', 'solution', 'hint'):
+            if not v.get(k): err(f, '%s: %s без поля %s' % (where, t, k))
+    if t == 'flow' and not all(i.get('kind') in ('trigger', 'rule', 'ai', 'human', 'action') and i.get('title') and i.get('text') for i in v.get('items', [{}])):
+        err(f, '%s: у шага flow нужны kind, title и text' % where)
+    if t == 'baseline' and not (v.get('a') and v.get('b') and v.get('min')): err(f, '%s: baseline нужны a, b и min' % where)
     if t == 'strata' and len(v.get('layers', [])) < 3: err(f, '%s: strata нужно не меньше 3 слоёв' % where)
 
 def check_lesson(path, course, lid, links):

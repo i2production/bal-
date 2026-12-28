@@ -2,7 +2,7 @@
    Стратегия: сначала сеть (чтобы всегда были свежие уроки), а если сети нет или она очень медленная,
    берём сохранённую копию. Всё, что вы открывали, сохраняется автоматически. */
 var CACHE = 'academy-v4';
-var SHELL = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/visuals.js', 'manifest.json',
+var SHELL = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/visuals.js', 'js/labs.js', 'manifest.json',
   'icons/icon-180.png', 'icons/icon-512.png', 'data/courses.json'];
 
 function keyOf(url) { var u = new URL(url, self.location.href); u.search = ''; u.hash = ''; return u.toString(); }

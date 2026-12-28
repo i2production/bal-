@@ -1,5 +1,6 @@
 /* Academy: интерактивные схемы и анимации внутри уроков (ES5, без библиотек).
    В уроке: "visual": { "type": "...", "title": "...", "caption": "...", ... } внутри раздела (section).
+   Практика с кодом (sql, python, flow, baseline) лежит в js/labs.js.
    Типы: limit, epsdelta, ppf, accuracy, sampling, decay, venn3, timeline, strata, secant, histogram, market, riemann. */
 (function () {
   'use strict';
@@ -459,7 +460,7 @@
   var TYPES = { limit: limit, epsdelta: epsdelta, ppf: ppf, accuracy: accuracy, sampling: sampling, decay: decay, venn3: venn3, timeline: timeline, strata: strata, secant: secant, histogram: histogram, market: market, riemann: riemann };
   window.AcademyVisuals = {
     render: function (el, v) {
-      try { var f = v && TYPES[v.type]; if (f) f(el, v); else el.style.display = 'none'; }
+      try { var f = v && (TYPES[v.type] || (window.AcademyLabs && window.AcademyLabs[v.type])); if (f) f(el, v); else el.style.display = 'none'; }
       catch (e) { el.style.display = 'none'; if (window.console) console.error('visual', e); }
     }
   };

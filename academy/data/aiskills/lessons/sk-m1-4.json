@@ -1,0 +1,279 @@
+{
+ "id": "sk-m1-4",
+ "course": "aiskills",
+ "module": 1,
+ "title": "NULL, CASE и запрос по шагам: WITH",
+ "minutes": 25,
+ "objectives": [
+  "Правильно работать с пустыми значениями.",
+  "Разложить строки по своим категориям.",
+  "Разбить сложный запрос на понятные шаги."
+ ],
+ "sections": [
+  {
+   "heading": "NULL — это «неизвестно»",
+   "paragraphs": [
+    "`NULL` не равен нулю и не равен пустой строке. Он означает, что значения нет или его не записали. Заказ с `tip = 0` — гость не оставил чаевых. Заказ с `tip = NULL` — мы не знаем.",
+    "Сравнение с неизвестным даёт неизвестное, поэтому `tip = NULL` никогда не бывает истинным. Правильно: `tip IS NULL` и `tip IS NOT NULL`."
+   ],
+   "visual": {
+    "type": "sql",
+    "title": "Практика: SQL",
+    "task": "Сколько заказов без записанных чаевых? Верните одно число.",
+    "start": "SELECT COUNT(*)\nFROM orders\nWHERE tip = NULL;",
+    "solution": "SELECT COUNT(*) FROM orders WHERE tip IS NULL;",
+    "hint": "Замените `= NULL` на `IS NULL` и сравните результат.",
+    "ordered": false
+   }
+  },
+  {
+   "heading": "COALESCE: запасное значение",
+   "paragraphs": [
+    "`COALESCE(tip, 0)` возвращает первое непустое значение: чаевые, а если их нет — ноль.",
+    "Это решение, а не техническая мелочь. Заменив `NULL` на 0, вы утверждаете: «не записано» значит «не было». Если официанты просто забывают вносить чаевые, такая замена исказит картину."
+   ],
+   "visual": {
+    "type": "sql",
+    "title": "Практика: SQL",
+    "task": "Покажите `id` заказа и чаевые, где вместо пустого значения стоит 0. Только за `'2026-12-02'`.",
+    "start": "SELECT id, tip\nFROM orders\nWHERE day = '2026-12-02';",
+    "solution": "SELECT id, COALESCE(tip, 0) AS tip FROM orders WHERE day = '2026-12-02';",
+    "hint": "Замените `tip` на `COALESCE(tip, 0)`.",
+    "ordered": false
+   }
+  },
+  {
+   "heading": "CASE: свои категории",
+   "paragraphs": [
+    "`CASE` проверяет условия сверху вниз и берёт первое подходящее. Так из часов получаются «утро», «день» и «вечер».",
+    "```\nCASE\n  WHEN hour < 12 THEN 'утро'\n  WHEN hour < 18 THEN 'день'\n  ELSE 'вечер'\nEND",
+    "Порядок важен. Если поставить `hour < 18` первым, утро станет «днём»."
+   ],
+   "visual": {
+    "type": "sql",
+    "title": "Практика: SQL",
+    "task": "Посчитайте заказы по частям дня: `утро` (до 12), `день` (до 18), `вечер`. Столбцы: часть дня и количество.",
+    "start": "SELECT\n  CASE\n    WHEN hour < 12 THEN 'утро'\n\n  END AS part,\n  COUNT(*) AS n\nFROM orders\nGROUP BY part;",
+    "solution": "SELECT CASE WHEN hour < 12 THEN 'утро' WHEN hour < 18 THEN 'день' ELSE 'вечер' END AS part, COUNT(*) AS n FROM orders GROUP BY part;",
+    "hint": "Добавьте `WHEN hour < 18 THEN 'день'` и `ELSE 'вечер'`.",
+    "ordered": false
+   }
+  },
+  {
+   "heading": "WITH: сначала одно, потом другое",
+   "paragraphs": [
+    "Вопрос «какой средний чек?» состоит из двух шагов: сначала посчитать сумму каждого заказа, потом среднее по заказам. `WITH` даёт имя промежуточному результату, и дальше он работает как таблица.",
+    "Такой блок называют CTE. Его можно запустить отдельно и проверить. Это главный приём и для себя, и для проверки запросов от ИИ."
+   ],
+   "visual": {
+    "type": "sql",
+    "title": "Практика: SQL",
+    "task": "Найдите средний чек. Первый шаг уже написан, допишите второй.",
+    "start": "WITH checks AS (\n  SELECT i.order_id, SUM(i.qty * m.price) AS total\n  FROM order_items i\n  JOIN menu m ON m.id = i.menu_id\n  GROUP BY i.order_id\n)\nSELECT ",
+    "solution": "WITH checks AS (SELECT i.order_id, SUM(i.qty * m.price) AS total FROM order_items i JOIN menu m ON m.id = i.menu_id GROUP BY i.order_id) SELECT AVG(total) AS avg_check FROM checks;",
+    "hint": "`SELECT AVG(total) FROM checks;`",
+    "ordered": false
+   }
+  },
+  {
+   "heading": "Сравнить с собственным средним",
+   "paragraphs": [
+    "Запрос внутри запроса называют подзапросом. Он может вернуть одно число, с которым удобно сравнивать: `WHERE total > (SELECT AVG(total) FROM checks)`.",
+    "Так ищут всё необычное: чеки выше среднего, дни ниже нормы, блюда лучше своей категории."
+   ],
+   "visual": {
+    "type": "sql",
+    "title": "Итоговая задача",
+    "task": "Покажите заказы с чеком **выше среднего**: `order_id` и `total`, от большего к меньшему, при равенстве по `order_id`.",
+    "start": "WITH checks AS (\n  SELECT i.order_id, SUM(i.qty * m.price) AS total\n  FROM order_items i\n  JOIN menu m ON m.id = i.menu_id\n  GROUP BY i.order_id\n)\nSELECT order_id, total\nFROM checks\n",
+    "solution": "WITH checks AS (SELECT i.order_id, SUM(i.qty * m.price) AS total FROM order_items i JOIN menu m ON m.id = i.menu_id GROUP BY i.order_id) SELECT order_id, total FROM checks WHERE total > (SELECT AVG(total) FROM checks) ORDER BY total DESC, order_id;",
+    "hint": "Условие: `WHERE total > (SELECT AVG(total) FROM checks)`.",
+    "ordered": true
+   }
+  }
+ ],
+ "keyTerms": [
+  {
+   "term": "Пустое значение",
+   "en": "NULL",
+   "definition": "Значение отсутствует или неизвестно."
+  },
+  {
+   "term": "COALESCE",
+   "en": "COALESCE",
+   "definition": "Функция, которая возвращает первое непустое значение."
+  },
+  {
+   "term": "Условное выражение",
+   "en": "CASE expression",
+   "definition": "Выбор значения по первому верному условию."
+  },
+  {
+   "term": "Общее табличное выражение",
+   "en": "CTE (common table expression)",
+   "definition": "Именованный промежуточный результат после WITH."
+  },
+  {
+   "term": "Подзапрос",
+   "en": "subquery",
+   "definition": "Запрос внутри другого запроса."
+  },
+  {
+   "term": "Средний чек",
+   "en": "average check",
+   "definition": "Выручка, делённая на число заказов."
+  }
+ ],
+ "caseStudy": {
+  "title": "Ноль или неизвестно?",
+  "paragraphs": [
+   "Учебная ситуация: в новой смене чаевые почти никогда не вносят в программу. Менеджер заменил пустые значения нулями и заключил, что эта смена обслуживает хуже."
+  ],
+  "question": "Что на самом деле показали данные и что надо выяснить до вывода?"
+ },
+ "quiz": [
+  {
+   "q": "Что вернёт условие `tip = NULL`?",
+   "options": [
+    {
+     "text": "Все строки без чаевых",
+     "why": "Для этого нужно IS NULL."
+    },
+    {
+     "text": "Все строки таблицы",
+     "why": "Условие не выполняется ни для одной."
+    },
+    {
+     "text": "Строки, где tip = 0",
+     "why": "Ноль и NULL — разные вещи."
+    },
+    {
+     "text": "Ни одной строки",
+     "why": "Сравнение с NULL никогда не бывает истинным."
+    }
+   ],
+   "answer": 3
+  },
+  {
+   "q": "Что делает COALESCE(tip, 0)?",
+   "options": [
+    {
+     "text": "Удаляет строки без чаевых",
+     "why": "Строки остаются на месте."
+    },
+    {
+     "text": "Ставит 0 там, где чаевые пустые",
+     "why": "Берётся первое непустое значение."
+    },
+    {
+     "text": "Меняет данные в таблице",
+     "why": "SELECT таблицу не меняет."
+    },
+    {
+     "text": "Округляет чаевые",
+     "why": "Для этого есть ROUND."
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "q": "В каком порядке CASE проверяет условия?",
+   "options": [
+    {
+     "text": "Сверху вниз до первого верного",
+     "why": "Поэтому узкие условия ставят раньше."
+    },
+    {
+     "text": "Снизу вверх",
+     "why": "ELSE внизу срабатывает последним."
+    },
+    {
+     "text": "Случайно",
+     "why": "Порядок строго определён."
+    },
+    {
+     "text": "Все сразу и берёт последнее",
+     "why": "После первого совпадения проверка прекращается."
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Зачем нужен WITH?",
+   "options": [
+    {
+     "text": "Отсортировать ответ",
+     "why": "Сортирует ORDER BY."
+    },
+    {
+     "text": "Соединить таблицы",
+     "why": "Соединяет JOIN."
+    },
+    {
+     "text": "Дать имя промежуточному шагу",
+     "why": "Запрос легче читать и проверять."
+    },
+    {
+     "text": "Навсегда создать таблицу",
+     "why": "CTE живёт только внутри одного запроса."
+    }
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Как проще всего проверить длинный запрос от ИИ?",
+   "options": [
+    {
+     "text": "Запустить каждый шаг WITH отдельно",
+     "why": "Ошибка обычно видна в одном из шагов."
+    },
+    {
+     "text": "Посмотреть только на последнюю цифру",
+     "why": "По ней не видно, где ошибка."
+    },
+    {
+     "text": "Проверить, что запрос длинный",
+     "why": "Длина ничего не говорит о точности."
+    },
+    {
+     "text": "Попросить ИИ подтвердить, что всё верно",
+     "why": "Он может уверенно подтвердить ошибку."
+    }
+   ],
+   "answer": 0
+  }
+ ],
+ "reflection": [
+  "Где на вашей работе «не записали» путают с «не было»?",
+  "Какую задачу вы могли бы разбить на два-три проверяемых шага?"
+ ],
+ "summary": [
+  "NULL означает «неизвестно», а не ноль.",
+  "Пустоту проверяют через IS NULL.",
+  "COALESCE — это решение о смысле данных.",
+  "CASE берёт первое верное условие.",
+  "WITH разбивает запрос на проверяемые шаги."
+ ],
+ "reading": [
+  {
+   "author": "Alan Beaulieu",
+   "year": "2020",
+   "title": "Learning SQL, 3rd edition",
+   "note": "Последовательный учебник по SQL для начинающих."
+  }
+ ],
+ "sources": [
+  {
+   "label": "SQLite: документация SELECT",
+   "url": "https://www.sqlite.org/lang_select.html"
+  },
+  {
+   "label": "SQLite: выражения SQL",
+   "url": "https://www.sqlite.org/lang_expr.html"
+  },
+  {
+   "label": "SQLite: агрегатные функции",
+   "url": "https://www.sqlite.org/lang_aggfunc.html"
+  }
+ ]
+}

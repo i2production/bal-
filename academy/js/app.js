@@ -29,8 +29,14 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function fmt(s) {
-    return esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    // `код` в обратных кавычках: звёздочки внутри (SELECT *) не превращаются в курсив
+    return esc(s).split('`').map(function (part, i, all) {
+      if (i % 2 && i < all.length - 1) return '<code>' + part + '</code>';
+      return (i % 2 ? '`' : '') + part.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    }).join('');
   }
+  // Абзац, который начинается с ```, показывается как блок кода.
+  function para(p) { return p.slice(0, 3) === '```' ? '<pre class="code">' + esc(p.replace(/^```\n?|\n?```$/g, '')) + '</pre>' : '<p>' + fmt(p) + '</p>'; }
   function plain(s) { return String(s == null ? '' : s).replace(/\*/g, ''); }
   function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
   function today() { var d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
@@ -352,7 +358,7 @@
       (d.sections || []).forEach(function (s, si) {
         var at = s.visual && typeof s.visual.at === 'number' ? Math.min(s.visual.at, s.paragraphs.length) : s.paragraphs.length;
         h += '<section class="text-sec"><h2>' + esc(s.heading) + '</h2>' +
-          s.paragraphs.map(function (p, pi) { return (s.visual && pi === at ? '<figure class="vz-slot" data-vz-slot="' + si + '"></figure>' : '') + '<p>' + fmt(p) + '</p>'; }).join('') +
+          s.paragraphs.map(function (p, pi) { return (s.visual && pi === at ? '<figure class="vz-slot" data-vz-slot="' + si + '"></figure>' : '') + para(p); }).join('') +
           (s.visual && at >= s.paragraphs.length ? '<figure class="vz-slot" data-vz-slot="' + si + '"></figure>' : '') + '</section>';
       });
 
@@ -366,7 +372,7 @@
 
       if (d.caseStudy) {
         h += '<div class="box case"><p class="box-label">Кейс</p><h2>' + esc(d.caseStudy.title) + '</h2>' +
-          d.caseStudy.paragraphs.map(function (p) { return '<p>' + fmt(p) + '</p>'; }).join('') +
+          d.caseStudy.paragraphs.map(para).join('') +
           (d.caseStudy.question ? '<p class="case-q">Подумайте: ' + fmt(d.caseStudy.question) + '</p>' : '') + '</div>';
       }
 
@@ -811,6 +817,7 @@
       var cid = COURSE_IDS[i]; urls.push('data/' + cid + '/course.json');
       for (k = 0; k < ORDER[cid].length; k++) { var L = LESSONS[ORDER[cid][k]]; if (L.meta.file) urls.push('data/' + cid + '/' + L.meta.file); }
     }
+    if (window.AcademyLabs) urls = urls.concat(window.AcademyLabs.files);   // движки SQL и Python
     var done = 0, failed = 0; btn.disabled = true;
     function step() {
       if (done + failed >= urls.length) {
