@@ -1151,7 +1151,7 @@ function gSubscribe(){for(const id in SEC){db.collection(SEC[id].coll).onSnapsho
 
 /* ---------- Focus calendar ---------- */
 /* One document per month, focus/YYYY-MM: {goals:[{id,t,done}], days:{"YYYY-MM-DD":[{id,t,done}]}} */
-let fcM={},fcCur=today.slice(0,7),fcSel=today,fcN=0;
+let fcM={},fcCur=today.slice(0,7),fcSel=null,fcN=0;
 const fcId=()=>"f"+Date.now().toString(36)+(fcN++);
 const fcDoc=()=>fcM[fcCur]||(fcM[fcCur]={goals:[],days:{},updated:0});
 const fcList=k=>fcDoc().days[k]||[];
@@ -1182,8 +1182,9 @@ function calPush(gone){if(!fcReady||!day||day.date!==today)return;const m=fcM[to
  if(ch)fcSave(today.slice(0,7))}
 async function fcSave(k=fcCur){const m=fcM[k]||(fcM[k]={goals:[],days:{},updated:0});m.updated=Date.now();if(k===today.slice(0,7))calPull();if(!db){status("Storage isn't available here, so this isn't saved.");return}
  try{await db.doc("focus/"+k).set(m);status("Saved")}catch(e){status("Couldn't save. The phone's storage may be full.")}}
-function fcOpen(){fcCur=today.slice(0,7);fcSel=today;fcRender()}
-function fcGo(n){const d=fcD(fcCur+"-01");d.setMonth(d.getMonth()+n);fcCur=key(d).slice(0,7);fcSel=fcCur===today.slice(0,7)?today:null;fcRender()}
+/* No day is open until it is tapped; a second tap closes it. */
+function fcOpen(){fcCur=today.slice(0,7);fcSel=null;fcRender()}
+function fcGo(n){const d=fcD(fcCur+"-01");d.setMonth(d.getMonth()+n);fcCur=key(d).slice(0,7);fcSel=null;fcRender()}
 function fcRender(){const d=fcD(fcCur+"-01"),m=d.toLocaleDateString("en-GB",{month:"long"});$("#fcTitle").innerHTML=`${m} <span>${d.getFullYear()}</span>`;$("#fcGT").textContent=`Main goals of ${m}`;$("#fcNow").hidden=fcCur===today.slice(0,7);fcGoals();fcGrid()}
 const fcRow=(x,what)=>`<div class="fc-row${x.done?" done":""}" data-id="${esc(x.id)}"><button class="fc-ck" data-ck aria-pressed="${!!x.done}" aria-label="${what} done"><i>${CHK}</i></button><textarea rows="1" maxlength="160" aria-label="${what}" enterkeyhint="done">${esc(x.t)}</textarea><button class="fc-del" data-rm aria-label="Delete ${what.toLowerCase()}">×</button></div>`;
 function fcGoals(){const g=fcDoc().goals;$("#fcGoals").innerHTML=g.map(x=>fcRow(x,"Goal")).join("");$("#fcGoals").querySelectorAll("textarea").forEach(fcFit);
