@@ -287,38 +287,42 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .dayr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
 .dayr b{white-space:nowrap;text-align:right;min-width:5.6em}.dayr b.zero{color:var(--mute);font-weight:600}
 .day2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.day2 div{background:var(--panel2);border-radius:16px;padding:12px 14px}.day2 b{display:block;font-size:22px;font-weight:800;white-space:nowrap}.day2 span{font-size:13px;color:var(--mute)}
-/* ---------- Focus calendar: white month view ---------- */
-body.light{color-scheme:light;--bg:#fff;--panel:#fff;--panel2:#f5f5f6;--line:#e9e9ec;--ink:#17171a;--mute:#74747d;--gold:#c2441a}
-.light .burger{background:#f5f5f6}.light .bnav{background:rgba(255,255,255,.94)}.light .bnav button[aria-current=true]{background:#f2f2f4}
-.light .drawer nav{background:#fff}.light .drawer .scrim{background:rgba(20,20,25,.28)}.light .drawer .ni{background:#f5f5f6}.light .drawer nav button[aria-current=true]{background:#f2f2f4}
-.light #soundBtn{display:none}.light .toast:not(.show){box-shadow:none}.light .nowchip{background:#fff}.light .toast{color:#fff}
+/* ---------- Focus calendar ---------- */
 .bnav{grid-template-columns:repeat(5,minmax(0,1fr))}
-.fc-top{display:flex;align-items:center;gap:4px;margin:10px 0 20px}
+.fc-top{display:flex;align-items:center;gap:4px;margin:10px 0 16px}
 .fc-top h2{flex:1;font-size:30px;letter-spacing:-.02em;line-height:1.1}.fc-top h2 span{color:var(--mute);font-weight:400}
 .fc-top button{border:0;background:none;padding:0;width:44px;border-radius:50%;display:grid;place-items:center}
 .fc-top #fcNow{width:auto;padding:0 10px;font-size:14px;color:var(--gold)}.fc-top #fcNow[hidden]{display:none}
-.fc-h{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.fc-goals{position:relative;border-radius:26px;padding:18px 8px 8px 18px;background:radial-gradient(120% 130% at 100% 0,rgba(255,209,102,.17),rgba(239,131,84,.05) 46%,rgba(0,0,0,0) 72%),var(--panel);border:1px solid rgba(255,209,102,.3)}
+.fc-gh{display:flex;align-items:center;gap:10px;padding-right:10px;color:var(--gold)}
+.fc-gh h3{flex:1;margin:0;font-size:15px;font-weight:700}.fc-gh span{display:grid}.fc-gh b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.fc-seg{display:flex;gap:4px;margin:14px 10px 8px 0}.fc-seg i{flex:1;height:4px;border-radius:2px;background:rgba(255,209,102,.18)}.fc-seg i.on{background:var(--gold)}.fc-seg:empty{display:none}
 .fc-row{display:flex;align-items:flex-start}
-.fc-row textarea,.fc-day textarea{flex:1;display:block;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:17px;line-height:24px;padding:10px 0;resize:none;overflow:hidden;outline:0;border-radius:0}
-.fc-row textarea{font-weight:600}.fc-row.done textarea,.fc-day.done textarea{color:var(--mute);text-decoration:line-through}
-.fc textarea::placeholder{color:#82828b;font-weight:400;opacity:1}
-.fc-ck{flex:none;width:36px;min-height:44px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:flex-start}
-.fc-ck i{width:22px;height:22px;border-radius:50%;border:1.5px solid #b9b9c1;display:grid;place-items:center}
-.fc-ck svg{opacity:0}.fc-ck path{stroke:#fff}.fc-ck[aria-pressed=true] i{background:var(--ink);border-color:var(--ink)}.fc-ck[aria-pressed=true] svg{opacity:1}
-.fc-plus{flex:none;width:36px;height:44px;display:flex;align-items:center;color:var(--mute);font-size:24px;font-weight:300;line-height:1;padding-left:4px}
-.fc-del{flex:none;width:44px;padding:0;border:0;background:none;color:#85858e;font-size:20px;font-weight:400}
+.fc textarea{flex:1;display:block;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;line-height:24px;padding:10px 0;resize:none;overflow:hidden;outline:0;border-radius:0}
+.fc textarea::placeholder{color:var(--mute);font-weight:400;opacity:1}
+.fc .fc-goals textarea{font-size:20px;line-height:26px;font-weight:800;letter-spacing:-.01em}.fc .fc-goals #fcAdd{font-size:16px;font-weight:600;letter-spacing:0;line-height:24px}
+.fc .fc-row.done textarea{color:var(--mute);text-decoration:line-through}
+.fc-ck,.fc-plus{flex:none;width:36px;min-height:44px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:flex-start}
+.fc-goals .fc-ck{min-height:46px}
+.fc-ck i,.fc-plus i{width:24px;height:24px;border-radius:50%;border:1.5px solid #5c5c66;display:grid;place-items:center}
+.fc-ck svg{opacity:0}.fc-ck path{stroke:#141414}.fc-ck[aria-pressed=true] svg{opacity:1}.fc-ck[aria-pressed=true] i{background:var(--ink);border-color:var(--ink)}
+.fc-goals .fc-ck i{border-color:var(--gold)}.fc-goals .fc-ck[aria-pressed=true] i{background:var(--gold)}
+.fc-plus i{border:0;background:var(--panel2);color:var(--ink);font-style:normal}.fc-goals .fc-plus i{background:rgba(255,209,102,.16);color:var(--gold)}
+.fc-del{flex:none;width:44px;padding:0;border:0;background:none;color:var(--mute);font-size:20px;font-weight:400}
 .fc-wd,.fc-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.fc-cal{margin:22px -8px 0}.fc-wd span{text-align:center;font-size:12px;font-weight:600;color:var(--mute);padding-bottom:8px}
+.fc-cal{margin:24px -10px 0}.fc-wd span{text-align:center;font-size:12px;font-weight:600;color:var(--mute);padding-bottom:8px}
 .fc-wk{border-top:1px solid var(--line)}
-.fc-c{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:80px;padding:5px 2px 6px;border:0;border-radius:12px;background:none;font-weight:400}
-.fc-c b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
-.fc-c span{width:100%;font-size:10.5px;line-height:13px;text-align:center;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
-.fc-c.past b{color:var(--mute);font-weight:400}.fc-c.now b{background:var(--gold);color:#fff}.fc-c.sel{background:#f2f2f4}
-.fc-c.done span{color:var(--mute);text-decoration:line-through}
-.fc-day{border-top:1px solid var(--line);margin-top:4px;padding-top:16px;scroll-margin-bottom:110px}
-.fc-day textarea{font-size:20px;line-height:28px;font-weight:600;padding:8px 0}.fc-day .fc-ck{min-height:44px}
-.fc textarea:focus-visible{box-shadow:0 1.5px 0 var(--ink)}
-@media(min-width:600px){.fc-c{min-height:96px}.fc-c span{font-size:12px;line-height:15px}}
+.fc-c{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;min-height:72px;padding:5px 1.5px 7px;border:0;border-radius:12px;background:none;font-weight:400}
+.fc-c:active{transform:none}
+.fc-c b{align-self:center;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.fc-c span{display:flex;flex-direction:column;gap:3px}
+.fc-c em{font-style:normal;font-size:10px;letter-spacing:-.015em;line-height:13px;text-align:left;padding:2px;border-radius:5px;background:#222228;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
+.fc-c em.done{color:var(--mute);background:#131316;text-decoration:line-through}
+.fc-c.past b{color:var(--mute);font-weight:400}.fc-c.now b{background:var(--gold);color:#1a1300}.fc-c.sel{background:#17171b;box-shadow:inset 0 0 0 1px #34343c}
+.fc-day{margin:6px 0 12px;padding:14px 4px 6px 16px;border-radius:20px;background:#17171b;scroll-margin:16px 0 110px}
+.fc-dh{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.fc textarea:focus-visible{box-shadow:0 1.5px 0 var(--gold)}
+@media(min-width:600px){.fc-c{min-height:88px}.fc-c em{font-size:12px;line-height:15px;padding:3px 5px}}
 </style>
 </head>
 <body>
@@ -439,11 +443,13 @@ body.light{color-scheme:light;--bg:#fff;--panel:#fff;--panel2:#f5f5f6;--line:#e9
   </div>
   <div id="vFocus" class="fc" hidden>
     <div class="fc-top"><h2 id="fcTitle" aria-live="polite"></h2><button id="fcNow">Today</button><button id="fcPrev" aria-label="Previous month"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="fcNext" aria-label="Next month"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    <div class="fc-h"><span>Main goals</span><span id="fcCount"></span></div>
-    <div id="fcGoals"></div>
-    <div class="fc-row"><span class="fc-plus" aria-hidden="true">+</span><textarea id="fcAdd" rows="1" maxlength="120" placeholder="Add a goal" aria-label="Add a goal for this month" enterkeyhint="done"></textarea></div>
-    <div class="fc-cal"><div class="fc-wd" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div id="fcGrid" lang="en"></div></div>
-    <div class="fc-day" id="fcDay"><div class="fc-h"><span id="fcDate"></span></div><div class="fc-row"><button class="fc-ck" id="fcDone" aria-label="Task done"></button><textarea id="fcTask" rows="1" maxlength="160" placeholder="What is the task for this day?" aria-label="Task for the selected day" enterkeyhint="next"></textarea></div></div>
+    <section class="fc-goals" aria-labelledby="fcGT">
+      <div class="fc-gh"><span data-ic="flag"></span><h3 id="fcGT"></h3><b id="fcCount"></b></div>
+      <div class="fc-seg" id="fcSeg" aria-hidden="true"></div>
+      <div id="fcGoals"></div>
+      <div class="fc-row"><button class="fc-plus" id="fcPlus" aria-label="Add goal"><i>+</i></button><textarea id="fcAdd" rows="1" maxlength="120" aria-label="Add a goal for this month" enterkeyhint="done"></textarea></div>
+    </section>
+    <div class="fc-cal"><div class="fc-wd" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div id="fcGrid"></div></div>
   </div>
   <div id="vHabits" hidden>
     <div class="sect" style="margin-top:6px">
@@ -806,7 +812,7 @@ $("#metric").addEventListener("click",e=>{const b=e.target.closest("[data-m]");i
 $("#range").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;statR=+b.dataset.r;$("#range").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));drawChart()});
 const statRO=new ResizeObserver(()=>renderStats());statRO.observe($("#chart"));
 
-function showView(v){const GV=Object.keys(SEC||{});if(!["today","focus","habits","plan","money","stats",...GV].includes(v))v="today";curView=v;$("#vGen").hidden=!GV.includes(v);$("#vToday").hidden=v!=="today";$("#vHabits").hidden=v!=="habits";$("#vFocus").hidden=v!=="focus";document.body.classList.toggle("light",v==="focus");document.querySelector("meta[name=theme-color]").content=v==="focus"?"#ffffff":"#0e0f12";document.querySelectorAll("#bnav [data-go]").forEach(b=>b.setAttribute("aria-current",b.dataset.go===v||(b.dataset.go==="menu"&&!["today","focus","stats","money"].includes(v))));$("#vPlan").hidden=v!=="plan";$("#vMoney").hidden=v!=="money";$("#vStats").hidden=v!=="stats";
+function showView(v){const GV=Object.keys(SEC||{});if(!["today","focus","habits","plan","money","stats",...GV].includes(v))v="today";curView=v;$("#vGen").hidden=!GV.includes(v);$("#vToday").hidden=v!=="today";$("#vHabits").hidden=v!=="habits";$("#vFocus").hidden=v!=="focus";document.querySelectorAll("#bnav [data-go]").forEach(b=>b.setAttribute("aria-current",b.dataset.go===v||(b.dataset.go==="menu"&&!["today","focus","stats","money"].includes(v))));$("#vPlan").hidden=v!=="plan";$("#vMoney").hidden=v!=="money";$("#vStats").hidden=v!=="stats";
  document.querySelectorAll("#drawer [data-view]").forEach(b=>b.setAttribute("aria-current",b.dataset.view===v));$("#viewTitle").textContent=(VT&&VT[v])||"Daily Quest";closeMenu();if(GV.includes(v))genRender(v);
  try{history.replaceState(null,"",v==="today"?location.pathname+location.search:"#"+v)}catch(_){}
  window.scrollTo({top:0});if(v==="stats")renderStats();if(v==="plan")renderPlan();if(v==="focus")fcOpen();if(v==="money")renderMoney();if(v==="habits")renderHabits();if(v==="stats")renderTime();updTimerUI()}
@@ -1142,46 +1148,65 @@ function gSubscribe(){for(const id in SEC){db.collection(SEC[id].coll).onSnapsho
   gData[id]=nx;updCounts();if(curView===id&&!$("#sheet").classList.contains("show")&&document.activeElement?.id!=="gQ")genRender(id)},()=>{})}}
 
 /* ---------- Focus calendar ---------- */
-/* One document per month, focus/YYYY-MM: {goals:[{id,t,done}], days:{"YYYY-MM-DD":{t,done}}} */
-let fcM={},fcCur=today.slice(0,7),fcSel=today;
+/* One document per month, focus/YYYY-MM: {goals:[{id,t,done}], days:{"YYYY-MM-DD":[{id,t,done}]}} */
+let fcM={},fcCur=today.slice(0,7),fcSel=today,fcN=0;
+const fcId=()=>"f"+Date.now().toString(36)+(fcN++);
 const fcDoc=()=>fcM[fcCur]||(fcM[fcCur]={goals:[],days:{},updated:0});
+const fcList=k=>fcDoc().days[k]||[];
 const fcD=k=>new Date(k+"T12:00:00");
+const fcTxt=v=>v.replace(/\n/g," ").trim();
 const fcFit=t=>{t.style.height="auto";t.style.height=t.scrollHeight+"px"};
-function fcLoad(sn){for(const d of sn.docs||[]){const v=d.data(),c=fcM[d.id];if(v&&(!c||(+v.updated||0)>=c.updated))fcM[d.id]={goals:Array.isArray(v.goals)?v.goals:[],days:v.days||{},updated:+v.updated||0}}if(!$("#vFocus").hidden)fcRender()}
+/* the first version kept one task per day as an object, so wrap it in a list */
+function fcNorm(v){const days={};for(const k in v.days||{}){const a=[].concat(v.days[k]).filter(x=>x&&x.t).map(x=>({id:x.id||fcId(),t:x.t,done:!!x.done}));if(a.length)days[k]=a}return{goals:Array.isArray(v.goals)?v.goals:[],days,updated:+v.updated||0}}
+function fcLoad(sn){for(const d of sn.docs||[]){const v=d.data(),c=fcM[d.id];if(v&&(!c||(+v.updated||0)>=c.updated))fcM[d.id]=fcNorm(v)}if(!$("#vFocus").hidden)fcRender()}
 async function fcSave(){const k=fcCur,m=fcDoc();m.updated=Date.now();if(!db){status("Storage isn't available here, so this isn't saved.");return}
  try{await db.doc("focus/"+k).set(m);status("Saved")}catch(e){status("Couldn't save. The phone's storage may be full.")}}
 function fcOpen(){fcCur=today.slice(0,7);fcSel=today;fcRender()}
-function fcGo(n){const d=fcD(fcCur+"-01");d.setMonth(d.getMonth()+n);fcCur=key(d).slice(0,7);fcSel=fcCur===today.slice(0,7)?today:fcCur+"-01";fcRender()}
-function fcRender(){const d=fcD(fcCur+"-01");$("#fcTitle").innerHTML=`${d.toLocaleDateString("en-GB",{month:"long"})} <span>${d.getFullYear()}</span>`;$("#fcNow").hidden=fcCur===today.slice(0,7);fcGoals();fcGrid();fcPanel()}
-function fcCnt(){const g=fcDoc().goals;$("#fcCount").textContent=g.length?`${g.filter(x=>x.done).length} of ${g.length}`:""}
-function fcGoals(){$("#fcGoals").innerHTML=fcDoc().goals.map(g=>`<div class="fc-row${g.done?" done":""}" data-g="${esc(g.id)}"><button class="fc-ck" data-ck aria-pressed="${!!g.done}" aria-label="Goal done"><i>${CHK}</i></button><textarea rows="1" maxlength="120" aria-label="Goal" enterkeyhint="done">${esc(g.t)}</textarea><button class="fc-del" data-rm aria-label="Delete goal">×</button></div>`).join("");$("#fcGoals").querySelectorAll("textarea").forEach(fcFit);fcCnt()}
-function fcGrid(){const f=fcD(fcCur+"-01"),pad=(f.getDay()+6)%7,n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),D=fcDoc().days;let h="";
- for(let i=0;i<pad+n;i++){if(i%7===0)h+=(i?"</div>":"")+'<div class="fc-wk">';if(i<pad){h+="<i></i>";continue}
-  const k=`${fcCur}-${String(i-pad+1).padStart(2,"0")}`,x=D[k]||{};
-  h+=`<button class="fc-c${k<today?" past":""}${k===today?" now":""}${k===fcSel?" sel":""}${x.done?" done":""}" data-k="${k}" aria-pressed="${k===fcSel}"${k===today?' aria-current="date"':""}><b>${i-pad+1}</b><span>${esc(x.t||"")}</span></button>`}
- $("#fcGrid").innerHTML=h+"</div>"}
-function fcPanel(){const x=fcDoc().days[fcSel]||{},t=$("#fcTask");$("#fcDate").textContent=(fcSel===today?"Today, ":"")+fcD(fcSel).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});t.value=x.t||"";fcFit(t);fcMark()}
-function fcMark(){const x=fcDoc().days[fcSel]||{},b=$("#fcDone");b.innerHTML=`<i>${CHK}</i>`;b.setAttribute("aria-pressed",!!x.done);b.disabled=!x.t;$("#fcDay").classList.toggle("done",!!x.done)}
+function fcGo(n){const d=fcD(fcCur+"-01");d.setMonth(d.getMonth()+n);fcCur=key(d).slice(0,7);fcSel=fcCur===today.slice(0,7)?today:null;fcRender()}
+function fcRender(){const d=fcD(fcCur+"-01"),m=d.toLocaleDateString("en-GB",{month:"long"});$("#fcTitle").innerHTML=`${m} <span>${d.getFullYear()}</span>`;$("#fcGT").textContent=`Main goals of ${m}`;$("#fcNow").hidden=fcCur===today.slice(0,7);fcGoals();fcGrid()}
+const fcRow=(x,what)=>`<div class="fc-row${x.done?" done":""}" data-id="${esc(x.id)}"><button class="fc-ck" data-ck aria-pressed="${!!x.done}" aria-label="${what} done"><i>${CHK}</i></button><textarea rows="1" maxlength="160" aria-label="${what}" enterkeyhint="done">${esc(x.t)}</textarea><button class="fc-del" data-rm aria-label="Delete ${what.toLowerCase()}">×</button></div>`;
+function fcGoals(){const g=fcDoc().goals;$("#fcGoals").innerHTML=g.map(x=>fcRow(x,"Goal")).join("");$("#fcGoals").querySelectorAll("textarea").forEach(fcFit);
+ const n=g.filter(x=>x.done).length;$("#fcCount").textContent=g.length?`${n} of ${g.length}`:"";$("#fcSeg").innerHTML=g.map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("");$("#fcAdd").placeholder=g.length?"Add another goal":"Add your first goal"}
+const fcChips=k=>fcList(k).map(x=>`<em lang="${/[а-яё]/i.test(x.t)?"ru":"en"}"${x.done?' class="done"':""}>${esc(x.t)}</em>`).join("");
+function fcCell(k){const e=$(`#fcGrid [data-k="${k}"] span`);if(e)e.innerHTML=fcChips(k)}
+function fcTasks(){const b=$("#fcTasks");if(!b)return;b.innerHTML=fcList(fcSel).map(x=>fcRow(x,"Task")).join("");b.querySelectorAll("textarea").forEach(fcFit);$("#fcTask").placeholder=fcList(fcSel).length?"Add another task":"Add a task"}
+function fcGrid(){const f=fcD(fcCur+"-01"),pad=(f.getDay()+6)%7,n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();let h="";
+ for(let w=0;w<pad+n;w+=7){let open=false;h+='<div class="fc-wk">';
+  for(let i=w;i<w+7&&i<pad+n;i++){if(i<pad){h+="<i></i>";continue}
+   const k=`${fcCur}-${String(i-pad+1).padStart(2,"0")}`,on=k===fcSel;open=open||on;
+   h+=`<button class="fc-c${k<today?" past":""}${k===today?" now":""}${on?" sel":""}" data-k="${k}" aria-expanded="${on}"${k===today?' aria-current="date"':""}><b>${i-pad+1}</b><span>${fcChips(k)}</span></button>`}
+  h+="</div>";
+  if(open)h+=`<div class="fc-day" id="fcDay"><div class="fc-dh">${fcSel===today?"Today, ":""}${fcD(fcSel).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</div><div id="fcTasks"></div><div class="fc-row"><button class="fc-plus" id="fcTPlus" aria-label="Add task"><i>+</i></button><textarea id="fcTask" rows="1" maxlength="160" aria-label="Add a task for this day" enterkeyhint="done"></textarea></div></div>`}
+ $("#fcGrid").innerHTML=h;fcTasks()}
 $("#fcPrev").addEventListener("click",()=>fcGo(-1));
 $("#fcNext").addEventListener("click",()=>fcGo(1));
 $("#fcNow").addEventListener("click",fcOpen);
-$("#fcGrid").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;fcSel=b.dataset.k;fcGrid();fcPanel();$("#fcDay").scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"})});
-$("#fcTask").addEventListener("input",e=>{const t=e.target,v=t.value.replace(/\n/g," "),D=fcDoc().days;if(v.trim())D[fcSel]={t:v,done:!!(D[fcSel]&&D[fcSel].done)};else delete D[fcSel];fcFit(t);fcGrid();fcMark();fcSave()});
-$("#fcTask").addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing)return;e.preventDefault();const d=fcD(fcSel);d.setDate(d.getDate()+1);const k=key(d);if(k.slice(0,7)!==fcCur){e.target.blur();return}fcSel=k;fcGrid();fcPanel()});
-$("#fcDone").addEventListener("click",()=>{const x=fcDoc().days[fcSel];if(!x)return;x.done=!x.done;if(x.done)tone(988,0,.12,.07,"sine");fcGrid();fcMark();fcSave()});
-function fcAddGoal(){const a=$("#fcAdd"),t=a.value.replace(/\n/g," ").trim();if(!t)return;fcDoc().goals.push({id:"g"+Date.now().toString(36),t,done:false});a.value="";fcFit(a);fcGoals();fcSave()}
-$("#fcAdd").addEventListener("input",e=>fcFit(e.target));
-$("#fcAdd").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();fcAddGoal()}});
-$("#fcAdd").addEventListener("blur",fcAddGoal);
-$("#fcGoals").addEventListener("input",e=>{const r=e.target.closest("[data-g]"),g=r&&fcDoc().goals.find(x=>x.id===r.dataset.g);if(!g)return;const v=e.target.value.replace(/\n/g," ");fcFit(e.target);if(v.trim()){g.t=v;fcSave()}});
-$("#fcGoals").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&e.target.tagName==="TEXTAREA"){e.preventDefault();e.target.blur()}});
-$("#fcGoals").addEventListener("focusout",e=>{if(e.target.tagName==="TEXTAREA"&&!e.target.value.trim()){const g=fcDoc().goals.find(x=>x.id===e.target.closest("[data-g]").dataset.g);if(g){e.target.value=g.t;fcFit(e.target)}}});
-$("#fcGoals").addEventListener("click",e=>{const r=e.target.closest("[data-g]");if(!r)return;const m=fcDoc(),g=m.goals.find(x=>x.id===r.dataset.g);if(!g)return;
- if(e.target.closest("[data-rm]")){m.goals=m.goals.filter(x=>x!==g)}else if(e.target.closest("[data-ck]")){g.done=!g.done;if(g.done)tone(988,0,.12,.07,"sine")}else return;fcGoals();fcSave()});
+/* Adding: the text is stored at once; after a blur the redraw waits so the layout doesn't jump under the finger. */
+function fcAddGoal(){const a=$("#fcAdd"),t=fcTxt(a.value);if(!t)return false;fcDoc().goals.push({id:fcId(),t,done:false});a.value="";fcFit(a);fcSave();return true}
+function fcAddTask(){const a=$("#fcTask"),t=a&&fcSel?fcTxt(a.value):"";if(!t)return false;const D=fcDoc().days;(D[fcSel]=D[fcSel]||[]).push({id:fcId(),t,done:false});a.value="";fcFit(a);fcSave();return true}
+const fcDrawDay=()=>{if(fcSel)fcCell(fcSel);fcTasks()};
+$("#vFocus").addEventListener("mousedown",e=>{if(e.target.closest(".fc-plus"))e.preventDefault()});
+$("#vFocus").addEventListener("keydown",e=>{const t=e.target;if(t.tagName!=="TEXTAREA"||e.key!=="Enter"||e.isComposing)return;e.preventDefault();
+ if(t.id==="fcAdd"){if(fcAddGoal())fcGoals()}else if(t.id==="fcTask"){if(fcAddTask())fcDrawDay()}else t.blur()});
+$("#vFocus").addEventListener("focusout",e=>{const t=e.target;if(t.tagName!=="TEXTAREA")return;
+ if(t.id==="fcAdd"){if(fcAddGoal())setTimeout(fcGoals,250)}
+ else if(t.id==="fcTask"){if(fcAddTask()){const k=fcSel;setTimeout(()=>{fcCell(k);if(fcSel===k)fcTasks()},250)}}
+ else if(!t.value.trim()){const x=fcFind(t);if(x){t.value=x.t;fcFit(t)}}});
+function fcFind(el){const r=el.closest("[data-id]");if(!r)return null;return(r.closest("#fcGoals")?fcDoc().goals:fcList(fcSel)).find(x=>x.id===r.dataset.id)||null}
+$("#vFocus").addEventListener("input",e=>{const t=e.target;if(t.tagName!=="TEXTAREA")return;fcFit(t);const x=fcFind(t),v=fcTxt(t.value);if(!x||!v)return;x.t=v;if(t.closest("#fcTasks"))fcCell(fcSel);fcSave()});
+$("#vFocus").addEventListener("click",e=>{const q=s=>e.target.closest(s);
+ if(q("#fcPlus")){if(fcAddGoal())fcGoals();$("#fcAdd").focus();return}
+ if(q("#fcTPlus")){if(fcAddTask())fcDrawDay();$("#fcTask").focus();return}
+ const c=q("[data-k]");if(c){fcSel=fcSel===c.dataset.k?null:c.dataset.k;fcGrid();if(fcSel)$("#fcDay").scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"});return}
+ const x=fcFind(e.target);if(!x)return;const goal=!!q("#fcGoals"),L=goal?fcDoc().goals:fcList(fcSel);
+ if(q("[data-rm]")){L.splice(L.indexOf(x),1);if(!goal&&!L.length)delete fcDoc().days[fcSel]}
+ else if(q("[data-ck]")){x.done=!x.done;if(x.done){const b=q("[data-ck]").getBoundingClientRect();tone(988,0,.12,.07,"sine");if(goal)burst(b.left+12,b.top+22,18,1.4,5)}}
+ else return;
+ goal?fcGoals():fcDrawDay();fcSave()});
 addEventListener("resize",()=>{if(!$("#vFocus").hidden)document.querySelectorAll("#vFocus textarea").forEach(fcFit)});
 
 {const h=location.hash.slice(1);showView(h||"today")}
-setInterval(()=>{const k=key(new Date());if(k!==today){today=k;day=days[today]||newDay();applyDaily(day);days[today]=day;if(!$("#vMoney").hidden)renderMoney();if(!$("#vFocus").hidden)fcGrid()}render()},30000);
+setInterval(()=>{const k=key(new Date());if(k!==today){today=k;day=days[today]||newDay();applyDaily(day);days[today]=day;if(!$("#vMoney").hidden)renderMoney();if(!$("#vFocus").hidden&&!document.activeElement.closest("#vFocus textarea"))fcGrid()}render()},30000);
 
 day=newDay();days[today]=day;render();
 (async()=>{
